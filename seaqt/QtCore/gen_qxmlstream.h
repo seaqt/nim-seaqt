@@ -73,7 +73,6 @@ VirtualQXmlStreamEntityResolver* vdata_QXmlStreamEntityResolver(void* vdata);
 
 VirtualQXmlStreamEntityResolver* QXmlStreamEntityResolver_new(const QXmlStreamEntityResolver_VTable* vtbl, size_t vdata);
 
-struct seaqt_string QXmlStreamEntityResolver_resolveEntity(QXmlStreamEntityResolver* self, struct seaqt_string publicId, struct seaqt_string systemId);
 struct seaqt_string QXmlStreamEntityResolver_resolveUndeclaredEntity(QXmlStreamEntityResolver* self, struct seaqt_string name);
 
 struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(VirtualQXmlStreamEntityResolver* self, struct seaqt_string name);

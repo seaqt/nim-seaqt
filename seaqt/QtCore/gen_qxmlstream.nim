@@ -98,7 +98,6 @@ proc fcQXmlStreamNotationDeclaration_new(): ptr cQXmlStreamNotationDeclaration {
 proc fcQXmlStreamNotationDeclaration_new2(fromVal: pointer): ptr cQXmlStreamNotationDeclaration {.importc: "QXmlStreamNotationDeclaration_new_from".}
 proc fcQXmlStreamEntityDeclaration_new(): ptr cQXmlStreamEntityDeclaration {.importc: "QXmlStreamEntityDeclaration_new".}
 proc fcQXmlStreamEntityDeclaration_new2(fromVal: pointer): ptr cQXmlStreamEntityDeclaration {.importc: "QXmlStreamEntityDeclaration_new_from".}
-proc fcQXmlStreamEntityResolver_resolveEntity(self: pointer, publicId: struct_seaqt_string, systemId: struct_seaqt_string): struct_seaqt_string {.importc: "QXmlStreamEntityResolver_resolveEntity".}
 proc fcQXmlStreamEntityResolver_resolveUndeclaredEntity(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QXmlStreamEntityResolver_resolveUndeclaredEntity".}
 proc fcQXmlStreamEntityResolver_vdata(self: pointer): ptr pointer {.importc: "QXmlStreamEntityResolver_vdata".}
 proc fvdata_cQXmlStreamEntityResolver(self: pointer): pointer {.importc: "vdata_QXmlStreamEntityResolver".}
@@ -242,12 +241,6 @@ proc create*(T: type gen_qxmlstream_types.QXmlStreamEntityDeclaration,
     fromVal: gen_qxmlstream_types.QXmlStreamEntityDeclaration): gen_qxmlstream_types.QXmlStreamEntityDeclaration =
   let tmp = gen_qxmlstream_types.QXmlStreamEntityDeclaration(h: fcQXmlStreamEntityDeclaration_new2(fromVal.h), owned: true)
   tmp
-proc resolveEntity*(self: gen_qxmlstream_types.QXmlStreamEntityResolver, publicId: openArray[char], systemId: openArray[char]): string =
-  let v_ms = fcQXmlStreamEntityResolver_resolveEntity(self.h, struct_seaqt_string(data: if len(publicId) > 0: addr publicId[0] else: nil, len: csize_t(len(publicId))), struct_seaqt_string(data: if len(systemId) > 0: addr systemId[0] else: nil, len: csize_t(len(systemId))))
-  let vx_ret = string.fromBytes(v_ms)
-  c_free(v_ms.data)
-  vx_ret
-
 proc resolveUndeclaredEntity*(self: gen_qxmlstream_types.QXmlStreamEntityResolver, name: openArray[char]): string =
   let v_ms = fcQXmlStreamEntityResolver_resolveUndeclaredEntity(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
   let vx_ret = string.fromBytes(v_ms)
