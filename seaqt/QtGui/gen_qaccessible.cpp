@@ -37,6 +37,7 @@
 #ifndef SEAQT_ALIGNED_SIZEOF
 #define SEAQT_ALIGNED_SIZEOF 1
 #include <cstddef>
+#include <new>
 template<typename T>
 static constexpr std::size_t seaqt_aligned_sizeof() {
 	constexpr auto alignment = sizeof(std::max_align_t);
@@ -165,10 +166,6 @@ void* QAccessibleInterface_interface_cast(QAccessibleInterface* self, int param1
 	return self->interface_cast(static_cast<QAccessible::InterfaceType>(param1));
 }
 
-void QAccessibleInterface_operatorAssign(QAccessibleInterface* self, QAccessibleInterface* from) {
-	self->operator=(*from);
-}
-
 void QAccessibleTextInterface_selection(const QAccessibleTextInterface* self, int selectionIndex, int* startOffset, int* endOffset) {
 	self->selection(static_cast<int>(selectionIndex), static_cast<int*>(startOffset), static_cast<int*>(endOffset));
 }
@@ -268,10 +265,6 @@ struct seaqt_string QAccessibleTextInterface_attributes(const QAccessibleTextInt
 	return _ms;
 }
 
-void QAccessibleTextInterface_operatorAssign(QAccessibleTextInterface* self, QAccessibleTextInterface* from) {
-	self->operator=(*from);
-}
-
 void QAccessibleTextInterface_delete(QAccessibleTextInterface* self) {
 	delete self;
 }
@@ -288,10 +281,6 @@ void QAccessibleEditableTextInterface_insertText(QAccessibleEditableTextInterfac
 void QAccessibleEditableTextInterface_replaceText(QAccessibleEditableTextInterface* self, int startOffset, int endOffset, struct seaqt_string text) {
 	QString text_QString = QString::fromUtf8(text.data, text.len);
 	self->replaceText(static_cast<int>(startOffset), static_cast<int>(endOffset), text_QString);
-}
-
-void QAccessibleEditableTextInterface_operatorAssign(QAccessibleEditableTextInterface* self, QAccessibleEditableTextInterface* from) {
-	self->operator=(*from);
 }
 
 void QAccessibleEditableTextInterface_delete(QAccessibleEditableTextInterface* self) {
@@ -316,10 +305,6 @@ QVariant* QAccessibleValueInterface_minimumValue(const QAccessibleValueInterface
 
 QVariant* QAccessibleValueInterface_minimumStepSize(const QAccessibleValueInterface* self) {
 	return new QVariant(self->minimumStepSize());
-}
-
-void QAccessibleValueInterface_operatorAssign(QAccessibleValueInterface* self, QAccessibleValueInterface* from) {
-	self->operator=(*from);
 }
 
 void QAccessibleValueInterface_delete(QAccessibleValueInterface* self) {
@@ -374,10 +359,6 @@ int QAccessibleTableCellInterface_rowExtent(const QAccessibleTableCellInterface*
 
 QAccessibleInterface* QAccessibleTableCellInterface_table(const QAccessibleTableCellInterface* self) {
 	return self->table();
-}
-
-void QAccessibleTableCellInterface_operatorAssign(QAccessibleTableCellInterface* self, QAccessibleTableCellInterface* from) {
-	self->operator=(*from);
 }
 
 void QAccessibleTableCellInterface_delete(QAccessibleTableCellInterface* self) {
@@ -503,10 +484,6 @@ bool QAccessibleTableInterface_unselectColumn(QAccessibleTableInterface* self, i
 
 void QAccessibleTableInterface_modelChange(QAccessibleTableInterface* self, QAccessibleTableModelChangeEvent* event) {
 	self->modelChange(event);
-}
-
-void QAccessibleTableInterface_operatorAssign(QAccessibleTableInterface* self, QAccessibleTableInterface* from) {
-	self->operator=(*from);
 }
 
 void QAccessibleTableInterface_delete(QAccessibleTableInterface* self) {
@@ -726,10 +703,6 @@ struct seaqt_string QAccessibleActionInterface_previousPageAction() {
 	return _ms;
 }
 
-void QAccessibleActionInterface_operatorAssign(QAccessibleActionInterface* self, QAccessibleActionInterface* from) {
-	self->operator=(*from);
-}
-
 struct seaqt_string QAccessibleActionInterface_tr_sourceText_disambiguation(const char* sourceText, const char* disambiguation) {
 	QString _ret = QAccessibleActionInterface::tr(sourceText, disambiguation);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -775,10 +748,6 @@ QPoint* QAccessibleImageInterface_imagePosition(const QAccessibleImageInterface*
 	return new QPoint(self->imagePosition());
 }
 
-void QAccessibleImageInterface_operatorAssign(QAccessibleImageInterface* self, QAccessibleImageInterface* from) {
-	self->operator=(*from);
-}
-
 void QAccessibleImageInterface_delete(QAccessibleImageInterface* self) {
 	delete self;
 }
@@ -815,10 +784,6 @@ int QAccessibleHyperlinkInterface_endIndex(const QAccessibleHyperlinkInterface* 
 
 bool QAccessibleHyperlinkInterface_isValid(const QAccessibleHyperlinkInterface* self) {
 	return self->isValid();
-}
-
-void QAccessibleHyperlinkInterface_operatorAssign(QAccessibleHyperlinkInterface* self, QAccessibleHyperlinkInterface* from) {
-	self->operator=(*from);
 }
 
 void QAccessibleHyperlinkInterface_delete(QAccessibleHyperlinkInterface* self) {
@@ -866,10 +831,6 @@ bool QAccessibleSelectionInterface_clear(QAccessibleSelectionInterface* self) {
 	return self->clear();
 }
 
-void QAccessibleSelectionInterface_operatorAssign(QAccessibleSelectionInterface* self, QAccessibleSelectionInterface* from) {
-	self->operator=(*from);
-}
-
 void QAccessibleSelectionInterface_delete(QAccessibleSelectionInterface* self) {
 	delete self;
 }
@@ -890,10 +851,6 @@ struct seaqt_array /* of int */  QAccessibleAttributesInterface_attributeKeys(co
 
 QVariant* QAccessibleAttributesInterface_attributeValue(const QAccessibleAttributesInterface* self, int key) {
 	return new QVariant(self->attributeValue(static_cast<QAccessible::Attribute>(key)));
-}
-
-void QAccessibleAttributesInterface_operatorAssign(QAccessibleAttributesInterface* self, QAccessibleAttributesInterface* from) {
-	self->operator=(*from);
 }
 
 void QAccessibleAttributesInterface_delete(QAccessibleAttributesInterface* self) {

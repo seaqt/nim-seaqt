@@ -65,7 +65,6 @@ void QXmlStreamEntityDeclaration_delete(QXmlStreamEntityDeclaration* self);
 typedef struct VirtualQXmlStreamEntityResolver VirtualQXmlStreamEntityResolver;
 typedef struct QXmlStreamEntityResolver_VTable{
 	void (*destructor)(VirtualQXmlStreamEntityResolver* self);
-	struct seaqt_string (*resolveEntity)(VirtualQXmlStreamEntityResolver* self, struct seaqt_string publicId, struct seaqt_string systemId);
 	struct seaqt_string (*resolveUndeclaredEntity)(VirtualQXmlStreamEntityResolver* self, struct seaqt_string name);
 }QXmlStreamEntityResolver_VTable;
 
@@ -74,10 +73,8 @@ VirtualQXmlStreamEntityResolver* vdata_QXmlStreamEntityResolver(void* vdata);
 
 VirtualQXmlStreamEntityResolver* QXmlStreamEntityResolver_new(const QXmlStreamEntityResolver_VTable* vtbl, size_t vdata);
 
-struct seaqt_string QXmlStreamEntityResolver_resolveEntity(QXmlStreamEntityResolver* self, struct seaqt_string publicId, struct seaqt_string systemId);
 struct seaqt_string QXmlStreamEntityResolver_resolveUndeclaredEntity(QXmlStreamEntityResolver* self, struct seaqt_string name);
 
-struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveEntity(VirtualQXmlStreamEntityResolver* self, struct seaqt_string publicId, struct seaqt_string systemId);
 struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(VirtualQXmlStreamEntityResolver* self, struct seaqt_string name);
 
 void QXmlStreamEntityResolver_delete(QXmlStreamEntityResolver* self);

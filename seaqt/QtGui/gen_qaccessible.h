@@ -108,7 +108,6 @@ QAccessibleSelectionInterface* QAccessibleInterface_selectionInterface(QAccessib
 QAccessibleAttributesInterface* QAccessibleInterface_attributesInterface(QAccessibleInterface* self);
 void QAccessibleInterface_virtual_hook(QAccessibleInterface* self, int id, void* data);
 void* QAccessibleInterface_interface_cast(QAccessibleInterface* self, int param1);
-void QAccessibleInterface_operatorAssign(QAccessibleInterface* self, QAccessibleInterface* from);
 
 
 void QAccessibleTextInterface_selection(const QAccessibleTextInterface* self, int selectionIndex, int* startOffset, int* endOffset);
@@ -127,14 +126,12 @@ QRect* QAccessibleTextInterface_characterRect(const QAccessibleTextInterface* se
 int QAccessibleTextInterface_offsetAtPoint(const QAccessibleTextInterface* self, QPoint* point);
 void QAccessibleTextInterface_scrollToSubstring(QAccessibleTextInterface* self, int startIndex, int endIndex);
 struct seaqt_string QAccessibleTextInterface_attributes(const QAccessibleTextInterface* self, int offset, int* startOffset, int* endOffset);
-void QAccessibleTextInterface_operatorAssign(QAccessibleTextInterface* self, QAccessibleTextInterface* from);
 
 void QAccessibleTextInterface_delete(QAccessibleTextInterface* self);
 
 void QAccessibleEditableTextInterface_deleteText(QAccessibleEditableTextInterface* self, int startOffset, int endOffset);
 void QAccessibleEditableTextInterface_insertText(QAccessibleEditableTextInterface* self, int offset, struct seaqt_string text);
 void QAccessibleEditableTextInterface_replaceText(QAccessibleEditableTextInterface* self, int startOffset, int endOffset, struct seaqt_string text);
-void QAccessibleEditableTextInterface_operatorAssign(QAccessibleEditableTextInterface* self, QAccessibleEditableTextInterface* from);
 
 void QAccessibleEditableTextInterface_delete(QAccessibleEditableTextInterface* self);
 
@@ -143,7 +140,6 @@ void QAccessibleValueInterface_setCurrentValue(QAccessibleValueInterface* self, 
 QVariant* QAccessibleValueInterface_maximumValue(const QAccessibleValueInterface* self);
 QVariant* QAccessibleValueInterface_minimumValue(const QAccessibleValueInterface* self);
 QVariant* QAccessibleValueInterface_minimumStepSize(const QAccessibleValueInterface* self);
-void QAccessibleValueInterface_operatorAssign(QAccessibleValueInterface* self, QAccessibleValueInterface* from);
 
 void QAccessibleValueInterface_delete(QAccessibleValueInterface* self);
 
@@ -155,7 +151,6 @@ int QAccessibleTableCellInterface_rowIndex(const QAccessibleTableCellInterface* 
 int QAccessibleTableCellInterface_columnExtent(const QAccessibleTableCellInterface* self);
 int QAccessibleTableCellInterface_rowExtent(const QAccessibleTableCellInterface* self);
 QAccessibleInterface* QAccessibleTableCellInterface_table(const QAccessibleTableCellInterface* self);
-void QAccessibleTableCellInterface_operatorAssign(QAccessibleTableCellInterface* self, QAccessibleTableCellInterface* from);
 
 void QAccessibleTableCellInterface_delete(QAccessibleTableCellInterface* self);
 
@@ -179,7 +174,6 @@ bool QAccessibleTableInterface_selectColumn(QAccessibleTableInterface* self, int
 bool QAccessibleTableInterface_unselectRow(QAccessibleTableInterface* self, int row);
 bool QAccessibleTableInterface_unselectColumn(QAccessibleTableInterface* self, int column);
 void QAccessibleTableInterface_modelChange(QAccessibleTableInterface* self, QAccessibleTableModelChangeEvent* event);
-void QAccessibleTableInterface_operatorAssign(QAccessibleTableInterface* self, QAccessibleTableInterface* from);
 
 void QAccessibleTableInterface_delete(QAccessibleTableInterface* self);
 
@@ -201,7 +195,6 @@ struct seaqt_string QAccessibleActionInterface_scrollUpAction();
 struct seaqt_string QAccessibleActionInterface_scrollDownAction();
 struct seaqt_string QAccessibleActionInterface_nextPageAction();
 struct seaqt_string QAccessibleActionInterface_previousPageAction();
-void QAccessibleActionInterface_operatorAssign(QAccessibleActionInterface* self, QAccessibleActionInterface* from);
 struct seaqt_string QAccessibleActionInterface_tr_sourceText_disambiguation(const char* sourceText, const char* disambiguation);
 struct seaqt_string QAccessibleActionInterface_tr_sourceText_disambiguation_n(const char* sourceText, const char* disambiguation, int n);
 
@@ -210,7 +203,6 @@ void QAccessibleActionInterface_delete(QAccessibleActionInterface* self);
 struct seaqt_string QAccessibleImageInterface_imageDescription(const QAccessibleImageInterface* self);
 QSize* QAccessibleImageInterface_imageSize(const QAccessibleImageInterface* self);
 QPoint* QAccessibleImageInterface_imagePosition(const QAccessibleImageInterface* self);
-void QAccessibleImageInterface_operatorAssign(QAccessibleImageInterface* self, QAccessibleImageInterface* from);
 
 void QAccessibleImageInterface_delete(QAccessibleImageInterface* self);
 
@@ -219,7 +211,6 @@ struct seaqt_string QAccessibleHyperlinkInterface_anchorTarget(const QAccessible
 int QAccessibleHyperlinkInterface_startIndex(const QAccessibleHyperlinkInterface* self);
 int QAccessibleHyperlinkInterface_endIndex(const QAccessibleHyperlinkInterface* self);
 bool QAccessibleHyperlinkInterface_isValid(const QAccessibleHyperlinkInterface* self);
-void QAccessibleHyperlinkInterface_operatorAssign(QAccessibleHyperlinkInterface* self, QAccessibleHyperlinkInterface* from);
 
 void QAccessibleHyperlinkInterface_delete(QAccessibleHyperlinkInterface* self);
 
@@ -231,13 +222,11 @@ bool QAccessibleSelectionInterface_select(QAccessibleSelectionInterface* self, Q
 bool QAccessibleSelectionInterface_unselect(QAccessibleSelectionInterface* self, QAccessibleInterface* childItem);
 bool QAccessibleSelectionInterface_selectAll(QAccessibleSelectionInterface* self);
 bool QAccessibleSelectionInterface_clear(QAccessibleSelectionInterface* self);
-void QAccessibleSelectionInterface_operatorAssign(QAccessibleSelectionInterface* self, QAccessibleSelectionInterface* from);
 
 void QAccessibleSelectionInterface_delete(QAccessibleSelectionInterface* self);
 
 struct seaqt_array /* of int */  QAccessibleAttributesInterface_attributeKeys(const QAccessibleAttributesInterface* self);
 QVariant* QAccessibleAttributesInterface_attributeValue(const QAccessibleAttributesInterface* self, int key);
-void QAccessibleAttributesInterface_operatorAssign(QAccessibleAttributesInterface* self, QAccessibleAttributesInterface* from);
 
 void QAccessibleAttributesInterface_delete(QAccessibleAttributesInterface* self);
 

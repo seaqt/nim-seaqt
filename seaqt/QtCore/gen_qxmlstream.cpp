@@ -20,6 +20,7 @@
 #ifndef SEAQT_ALIGNED_SIZEOF
 #define SEAQT_ALIGNED_SIZEOF 1
 #include <cstddef>
+#include <new>
 template<typename T>
 static constexpr std::size_t seaqt_aligned_sizeof() {
 	constexpr auto alignment = sizeof(std::max_align_t);
@@ -113,35 +114,6 @@ public:
 	virtual ~VirtualQXmlStreamEntityResolver() override { if(vtbl->destructor) vtbl->destructor(this); }
 
 	void operator delete(void* p) { ::operator delete(p); }
-	virtual QString resolveEntity(const QString& publicId, const QString& systemId) override {
-		if (vtbl->resolveEntity == 0) {
-			return QXmlStreamEntityResolver::resolveEntity(publicId, systemId);
-		}
-
-		const QString publicId_ret = publicId;
-		// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
-		QByteArray publicId_b = publicId_ret.toUtf8();
-		struct seaqt_string publicId_ms;
-		publicId_ms.len = publicId_b.length();
-		publicId_ms.data = static_cast<char*>(malloc(publicId_ms.len));
-		memcpy(publicId_ms.data, publicId_b.data(), publicId_ms.len);
-		struct seaqt_string sigval1 = publicId_ms;
-		const QString systemId_ret = systemId;
-		// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
-		QByteArray systemId_b = systemId_ret.toUtf8();
-		struct seaqt_string systemId_ms;
-		systemId_ms.len = systemId_b.length();
-		systemId_ms.data = static_cast<char*>(malloc(systemId_ms.len));
-		memcpy(systemId_ms.data, systemId_b.data(), systemId_ms.len);
-		struct seaqt_string sigval2 = systemId_ms;
-		struct seaqt_string callback_return_value = vtbl->resolveEntity(this, sigval1, sigval2);
-		QString callback_return_value_QString = QString::fromUtf8(callback_return_value.data, callback_return_value.len);
-		free(callback_return_value.data);
-		return callback_return_value_QString;
-	}
-
-	friend struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveEntity(VirtualQXmlStreamEntityResolver* self, struct seaqt_string publicId, struct seaqt_string systemId);
-
 	virtual QString resolveUndeclaredEntity(const QString& name) override {
 		if (vtbl->resolveUndeclaredEntity == 0) {
 			return QXmlStreamEntityResolver::resolveUndeclaredEntity(name);
@@ -170,19 +142,6 @@ VirtualQXmlStreamEntityResolver* QXmlStreamEntityResolver_new(const QXmlStreamEn
 	return _mem_ ? new (_mem_)VirtualQXmlStreamEntityResolver(vtbl) : nullptr;
 }
 
-struct seaqt_string QXmlStreamEntityResolver_resolveEntity(QXmlStreamEntityResolver* self, struct seaqt_string publicId, struct seaqt_string systemId) {
-	QString publicId_QString = QString::fromUtf8(publicId.data, publicId.len);
-	QString systemId_QString = QString::fromUtf8(systemId.data, systemId.len);
-	QString _ret = self->resolveEntity(publicId_QString, systemId_QString);
-	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
-	QByteArray _b = _ret.toUtf8();
-	struct seaqt_string _ms;
-	_ms.len = _b.length();
-	_ms.data = static_cast<char*>(malloc(_ms.len));
-	memcpy(_ms.data, _b.data(), _ms.len);
-	return _ms;
-}
-
 struct seaqt_string QXmlStreamEntityResolver_resolveUndeclaredEntity(QXmlStreamEntityResolver* self, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	QString _ret = self->resolveUndeclaredEntity(name_QString);
@@ -197,20 +156,6 @@ struct seaqt_string QXmlStreamEntityResolver_resolveUndeclaredEntity(QXmlStreamE
 
 void* QXmlStreamEntityResolver_vdata(VirtualQXmlStreamEntityResolver* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQXmlStreamEntityResolver>()); }
 VirtualQXmlStreamEntityResolver* vdata_QXmlStreamEntityResolver(void* vdata) { return reinterpret_cast<VirtualQXmlStreamEntityResolver*>(reinterpret_cast<char*>(vdata) - seaqt_aligned_sizeof<VirtualQXmlStreamEntityResolver>()); }
-
-struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveEntity(VirtualQXmlStreamEntityResolver* self, struct seaqt_string publicId, struct seaqt_string systemId) {
-	QString publicId_QString = QString::fromUtf8(publicId.data, publicId.len);
-	QString systemId_QString = QString::fromUtf8(systemId.data, systemId.len);
-
-	QString _ret = self->QXmlStreamEntityResolver::resolveEntity(publicId_QString, systemId_QString);
-	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
-	QByteArray _b = _ret.toUtf8();
-	struct seaqt_string _ms;
-	_ms.len = _b.length();
-	_ms.data = static_cast<char*>(malloc(_ms.len));
-	memcpy(_ms.data, _b.data(), _ms.len);
-	return _ms;
-}
 
 struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(VirtualQXmlStreamEntityResolver* self, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
