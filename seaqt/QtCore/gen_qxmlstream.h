@@ -91,7 +91,6 @@ bool QXmlStreamEntityDeclaration_operatorNotEqual(const QXmlStreamEntityDeclarat
 
 void QXmlStreamEntityDeclaration_delete(QXmlStreamEntityDeclaration* self);
 
-struct seaqt_string QXmlStreamEntityResolver_resolveEntity(QXmlStreamEntityResolver* self, struct seaqt_string publicId, struct seaqt_string systemId);
 struct seaqt_string QXmlStreamEntityResolver_resolveUndeclaredEntity(QXmlStreamEntityResolver* self, struct seaqt_string name);
 
 void QXmlStreamEntityResolver_delete(QXmlStreamEntityResolver* self);
