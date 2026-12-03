@@ -89,16 +89,13 @@ proc fcQXmlStreamNotationDeclaration_new(): ptr cQXmlStreamNotationDeclaration {
 proc fcQXmlStreamNotationDeclaration_new2(fromVal: pointer): ptr cQXmlStreamNotationDeclaration {.importc: "QXmlStreamNotationDeclaration_new_from".}
 proc fcQXmlStreamEntityDeclaration_new(): ptr cQXmlStreamEntityDeclaration {.importc: "QXmlStreamEntityDeclaration_new".}
 proc fcQXmlStreamEntityDeclaration_new2(fromVal: pointer): ptr cQXmlStreamEntityDeclaration {.importc: "QXmlStreamEntityDeclaration_new_from".}
-proc fcQXmlStreamEntityResolver_resolveEntity(self: pointer, publicId: struct_seaqt_string, systemId: struct_seaqt_string): struct_seaqt_string {.importc: "QXmlStreamEntityResolver_resolveEntity".}
 proc fcQXmlStreamEntityResolver_resolveUndeclaredEntity(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QXmlStreamEntityResolver_resolveUndeclaredEntity".}
 proc fcQXmlStreamEntityResolver_vdata(self: pointer): ptr pointer {.importc: "QXmlStreamEntityResolver_vdata".}
 proc fvdata_cQXmlStreamEntityResolver(self: pointer): pointer {.importc: "vdata_QXmlStreamEntityResolver".}
 
 type cQXmlStreamEntityResolverVTable {.pure.} = object
   destructor*: proc(self: pointer) {.cdecl, raises:[], gcsafe.}
-  resolveEntity*: proc(self: pointer, publicId: struct_seaqt_string, systemId: struct_seaqt_string): struct_seaqt_string {.cdecl, raises: [], gcsafe.}
   resolveUndeclaredEntity*: proc(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.cdecl, raises: [], gcsafe.}
-proc fcQXmlStreamEntityResolver_virtualbase_resolveEntity(self: pointer, publicId: struct_seaqt_string, systemId: struct_seaqt_string): struct_seaqt_string {.importc: "QXmlStreamEntityResolver_virtualbase_resolveEntity".}
 proc fcQXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity".}
 proc fcQXmlStreamEntityResolver_new(vtbl: pointer, vdata: csize_t): ptr cQXmlStreamEntityResolver {.importc: "QXmlStreamEntityResolver_new".}
 proc fcQXmlStreamReader_setDevice(self: pointer, device: pointer): void {.importc: "QXmlStreamReader_setDevice".}
@@ -226,31 +223,17 @@ proc create*(T: type gen_qxmlstream_types.QXmlStreamEntityDeclaration,
     fromVal: gen_qxmlstream_types.QXmlStreamEntityDeclaration): gen_qxmlstream_types.QXmlStreamEntityDeclaration =
   let tmp = gen_qxmlstream_types.QXmlStreamEntityDeclaration(h: fcQXmlStreamEntityDeclaration_new2(fromVal.h), owned: true)
   tmp
-proc resolveEntity*(self: gen_qxmlstream_types.QXmlStreamEntityResolver, publicId: openArray[char], systemId: openArray[char]): string =
-  let v_ms = fcQXmlStreamEntityResolver_resolveEntity(self.h, struct_seaqt_string(data: if len(publicId) > 0: addr publicId[0] else: nil, len: csize_t(len(publicId))), struct_seaqt_string(data: if len(systemId) > 0: addr systemId[0] else: nil, len: csize_t(len(systemId))))
-  let vx_ret = string.fromBytes(v_ms)
-  c_free(v_ms.data)
-  vx_ret
-
 proc resolveUndeclaredEntity*(self: gen_qxmlstream_types.QXmlStreamEntityResolver, name: openArray[char]): string =
   let v_ms = fcQXmlStreamEntityResolver_resolveUndeclaredEntity(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
   let vx_ret = string.fromBytes(v_ms)
   c_free(v_ms.data)
   vx_ret
 
-type QXmlStreamEntityResolverresolveEntityProc* = proc(self: QXmlStreamEntityResolver, publicId: openArray[char], systemId: openArray[char]): string {.raises: [], gcsafe.}
 type QXmlStreamEntityResolverresolveUndeclaredEntityProc* = proc(self: QXmlStreamEntityResolver, name: openArray[char]): string {.raises: [], gcsafe.}
 
 type QXmlStreamEntityResolverVTable* {.inheritable, pure.} = object
   vtbl: cQXmlStreamEntityResolverVTable
-  resolveEntity*: QXmlStreamEntityResolverresolveEntityProc
   resolveUndeclaredEntity*: QXmlStreamEntityResolverresolveUndeclaredEntityProc
-
-proc QXmlStreamEntityResolverresolveEntity*(self: gen_qxmlstream_types.QXmlStreamEntityResolver, publicId: openArray[char], systemId: openArray[char]): string =
-  let v_ms = fcQXmlStreamEntityResolver_virtualbase_resolveEntity(self.h, struct_seaqt_string(data: if len(publicId) > 0: addr publicId[0] else: nil, len: csize_t(len(publicId))), struct_seaqt_string(data: if len(systemId) > 0: addr systemId[0] else: nil, len: csize_t(len(systemId))))
-  let vx_ret = string.fromBytes(v_ms)
-  c_free(v_ms.data)
-  vx_ret
 
 proc QXmlStreamEntityResolverresolveUndeclaredEntity*(self: gen_qxmlstream_types.QXmlStreamEntityResolver, name: openArray[char]): string =
   let v_ms = fcQXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
@@ -258,22 +241,6 @@ proc QXmlStreamEntityResolverresolveUndeclaredEntity*(self: gen_qxmlstream_types
   c_free(v_ms.data)
   vx_ret
 
-
-proc fcQXmlStreamEntityResolver_vtable_callback_resolveEntity(self: pointer, publicId: struct_seaqt_string, systemId: struct_seaqt_string): struct_seaqt_string {.cdecl.} =
-  let vtbl = cast[ptr QXmlStreamEntityResolverVTable](fcQXmlStreamEntityResolver_vdata(self)[])
-  let self = QXmlStreamEntityResolver(h: self)
-  let vpublicId_ms = publicId
-  let vpublicIdx_ret = string.fromBytes(vpublicId_ms)
-  c_free(vpublicId_ms.data)
-  let slotval1 = vpublicIdx_ret
-  let vsystemId_ms = systemId
-  let vsystemIdx_ret = string.fromBytes(vsystemId_ms)
-  c_free(vsystemId_ms.data)
-  let slotval2 = vsystemIdx_ret
-  var virtualReturn = vtbl[].resolveEntity(self, slotval1, slotval2)
-  var virtualReturn_copy = if len(virtualReturn) > 0: c_malloc(csize_t(len(virtualReturn))) else: nil
-  if len(virtualReturn) > 0: copyMem(virtualReturn_copy, addr virtualReturn[0], csize_t(len(virtualReturn)))
-  struct_seaqt_string(data: virtualReturn_copy, len: csize_t(len(virtualReturn)))
 
 proc fcQXmlStreamEntityResolver_vtable_callback_resolveUndeclaredEntity(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.cdecl.} =
   let vtbl = cast[ptr QXmlStreamEntityResolverVTable](fcQXmlStreamEntityResolver_vdata(self)[])
@@ -290,25 +257,8 @@ proc fcQXmlStreamEntityResolver_vtable_callback_resolveUndeclaredEntity(self: po
 type VirtualQXmlStreamEntityResolver* {.inheritable.} = ref object of QXmlStreamEntityResolver
   vtbl*: cQXmlStreamEntityResolverVTable
 
-method resolveEntity*(self: VirtualQXmlStreamEntityResolver, publicId: openArray[char], systemId: openArray[char]): string {.base.} =
-  QXmlStreamEntityResolverresolveEntity(self[], publicId, systemId)
 method resolveUndeclaredEntity*(self: VirtualQXmlStreamEntityResolver, name: openArray[char]): string {.base.} =
   QXmlStreamEntityResolverresolveUndeclaredEntity(self[], name)
-
-proc fcQXmlStreamEntityResolver_method_callback_resolveEntity(self: pointer, publicId: struct_seaqt_string, systemId: struct_seaqt_string): struct_seaqt_string {.cdecl.} =
-  let inst = cast[VirtualQXmlStreamEntityResolver](fcQXmlStreamEntityResolver_vdata(self)[])
-  let vpublicId_ms = publicId
-  let vpublicIdx_ret = string.fromBytes(vpublicId_ms)
-  c_free(vpublicId_ms.data)
-  let slotval1 = vpublicIdx_ret
-  let vsystemId_ms = systemId
-  let vsystemIdx_ret = string.fromBytes(vsystemId_ms)
-  c_free(vsystemId_ms.data)
-  let slotval2 = vsystemIdx_ret
-  var virtualReturn = inst.resolveEntity(slotval1, slotval2)
-  var virtualReturn_copy = if len(virtualReturn) > 0: c_malloc(csize_t(len(virtualReturn))) else: nil
-  if len(virtualReturn) > 0: copyMem(virtualReturn_copy, addr virtualReturn[0], csize_t(len(virtualReturn)))
-  struct_seaqt_string(data: virtualReturn_copy, len: csize_t(len(virtualReturn)))
 
 proc fcQXmlStreamEntityResolver_method_callback_resolveUndeclaredEntity(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.cdecl.} =
   let inst = cast[VirtualQXmlStreamEntityResolver](fcQXmlStreamEntityResolver_vdata(self)[])
@@ -329,8 +279,6 @@ proc create*(T: type gen_qxmlstream_types.QXmlStreamEntityResolver,
   vtbl[].vtbl.destructor = proc(self: pointer) {.cdecl.} =
     let vtbl = cast[ref QXmlStreamEntityResolverVTable](fcQXmlStreamEntityResolver_vdata(self)[])
     GC_unref(vtbl)
-  if not isNil(vtbl[].resolveEntity):
-    vtbl[].vtbl.resolveEntity = fcQXmlStreamEntityResolver_vtable_callback_resolveEntity
   if not isNil(vtbl[].resolveUndeclaredEntity):
     vtbl[].vtbl.resolveUndeclaredEntity = fcQXmlStreamEntityResolver_vtable_callback_resolveUndeclaredEntity
   let tmp = gen_qxmlstream_types.QXmlStreamEntityResolver(h: fcQXmlStreamEntityResolver_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
@@ -342,7 +290,6 @@ const cQXmlStreamEntityResolver_mvtbl = cQXmlStreamEntityResolverVTable(
     inst[].h = nil
     inst[].owned = false,
 
-  resolveEntity: fcQXmlStreamEntityResolver_method_callback_resolveEntity,
   resolveUndeclaredEntity: fcQXmlStreamEntityResolver_method_callback_resolveUndeclaredEntity,
 )
 proc create*(T: type gen_qxmlstream_types.QXmlStreamEntityResolver,
