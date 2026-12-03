@@ -112,7 +112,6 @@ proc fcQAccessibleInterface_hyperlinkInterface(self: pointer): pointer {.importc
 proc fcQAccessibleInterface_selectionInterface(self: pointer): pointer {.importc: "QAccessibleInterface_selectionInterface".}
 proc fcQAccessibleInterface_virtualHook(self: pointer, id: cint, data: pointer): void {.importc: "QAccessibleInterface_virtual_hook".}
 proc fcQAccessibleInterface_interfaceCast(self: pointer, param1: cint): pointer {.importc: "QAccessibleInterface_interface_cast".}
-proc fcQAccessibleInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleInterface_operatorAssign".}
 proc fcQAccessibleTextInterface_selection(self: pointer, selectionIndex: cint, startOffset: ptr cint, endOffset: ptr cint): void {.importc: "QAccessibleTextInterface_selection".}
 proc fcQAccessibleTextInterface_selectionCount(self: pointer): cint {.importc: "QAccessibleTextInterface_selectionCount".}
 proc fcQAccessibleTextInterface_addSelection(self: pointer, startOffset: cint, endOffset: cint): void {.importc: "QAccessibleTextInterface_addSelection".}
@@ -129,17 +128,14 @@ proc fcQAccessibleTextInterface_characterRect(self: pointer, offset: cint): poin
 proc fcQAccessibleTextInterface_offsetAtPoint(self: pointer, point: pointer): cint {.importc: "QAccessibleTextInterface_offsetAtPoint".}
 proc fcQAccessibleTextInterface_scrollToSubstring(self: pointer, startIndex: cint, endIndex: cint): void {.importc: "QAccessibleTextInterface_scrollToSubstring".}
 proc fcQAccessibleTextInterface_attributes(self: pointer, offset: cint, startOffset: ptr cint, endOffset: ptr cint): struct_seaqt_string {.importc: "QAccessibleTextInterface_attributes".}
-proc fcQAccessibleTextInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleTextInterface_operatorAssign".}
 proc fcQAccessibleEditableTextInterface_deleteText(self: pointer, startOffset: cint, endOffset: cint): void {.importc: "QAccessibleEditableTextInterface_deleteText".}
 proc fcQAccessibleEditableTextInterface_insertText(self: pointer, offset: cint, text: struct_seaqt_string): void {.importc: "QAccessibleEditableTextInterface_insertText".}
 proc fcQAccessibleEditableTextInterface_replaceText(self: pointer, startOffset: cint, endOffset: cint, text: struct_seaqt_string): void {.importc: "QAccessibleEditableTextInterface_replaceText".}
-proc fcQAccessibleEditableTextInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleEditableTextInterface_operatorAssign".}
 proc fcQAccessibleValueInterface_currentValue(self: pointer): pointer {.importc: "QAccessibleValueInterface_currentValue".}
 proc fcQAccessibleValueInterface_setCurrentValue(self: pointer, value: pointer): void {.importc: "QAccessibleValueInterface_setCurrentValue".}
 proc fcQAccessibleValueInterface_maximumValue(self: pointer): pointer {.importc: "QAccessibleValueInterface_maximumValue".}
 proc fcQAccessibleValueInterface_minimumValue(self: pointer): pointer {.importc: "QAccessibleValueInterface_minimumValue".}
 proc fcQAccessibleValueInterface_minimumStepSize(self: pointer): pointer {.importc: "QAccessibleValueInterface_minimumStepSize".}
-proc fcQAccessibleValueInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleValueInterface_operatorAssign".}
 proc fcQAccessibleTableCellInterface_isSelected(self: pointer): bool {.importc: "QAccessibleTableCellInterface_isSelected".}
 proc fcQAccessibleTableCellInterface_columnHeaderCells(self: pointer): struct_seaqt_array {.importc: "QAccessibleTableCellInterface_columnHeaderCells".}
 proc fcQAccessibleTableCellInterface_rowHeaderCells(self: pointer): struct_seaqt_array {.importc: "QAccessibleTableCellInterface_rowHeaderCells".}
@@ -148,7 +144,6 @@ proc fcQAccessibleTableCellInterface_rowIndex(self: pointer): cint {.importc: "Q
 proc fcQAccessibleTableCellInterface_columnExtent(self: pointer): cint {.importc: "QAccessibleTableCellInterface_columnExtent".}
 proc fcQAccessibleTableCellInterface_rowExtent(self: pointer): cint {.importc: "QAccessibleTableCellInterface_rowExtent".}
 proc fcQAccessibleTableCellInterface_table(self: pointer): pointer {.importc: "QAccessibleTableCellInterface_table".}
-proc fcQAccessibleTableCellInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleTableCellInterface_operatorAssign".}
 proc fcQAccessibleTableInterface_caption(self: pointer): pointer {.importc: "QAccessibleTableInterface_caption".}
 proc fcQAccessibleTableInterface_summary(self: pointer): pointer {.importc: "QAccessibleTableInterface_summary".}
 proc fcQAccessibleTableInterface_cellAt(self: pointer, row: cint, column: cint): pointer {.importc: "QAccessibleTableInterface_cellAt".}
@@ -169,7 +164,6 @@ proc fcQAccessibleTableInterface_selectColumn(self: pointer, column: cint): bool
 proc fcQAccessibleTableInterface_unselectRow(self: pointer, row: cint): bool {.importc: "QAccessibleTableInterface_unselectRow".}
 proc fcQAccessibleTableInterface_unselectColumn(self: pointer, column: cint): bool {.importc: "QAccessibleTableInterface_unselectColumn".}
 proc fcQAccessibleTableInterface_modelChange(self: pointer, event: pointer): void {.importc: "QAccessibleTableInterface_modelChange".}
-proc fcQAccessibleTableInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleTableInterface_operatorAssign".}
 proc fcQAccessibleActionInterface_trSourceText(sourceText: cstring): struct_seaqt_string {.importc: "QAccessibleActionInterface_tr_sourceText".}
 proc fcQAccessibleActionInterface_actionNames(self: pointer): struct_seaqt_array {.importc: "QAccessibleActionInterface_actionNames".}
 proc fcQAccessibleActionInterface_localizedActionName(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QAccessibleActionInterface_localizedActionName".}
@@ -188,19 +182,16 @@ proc fcQAccessibleActionInterface_scrollUpAction(): struct_seaqt_string {.import
 proc fcQAccessibleActionInterface_scrollDownAction(): struct_seaqt_string {.importc: "QAccessibleActionInterface_scrollDownAction".}
 proc fcQAccessibleActionInterface_nextPageAction(): struct_seaqt_string {.importc: "QAccessibleActionInterface_nextPageAction".}
 proc fcQAccessibleActionInterface_previousPageAction(): struct_seaqt_string {.importc: "QAccessibleActionInterface_previousPageAction".}
-proc fcQAccessibleActionInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleActionInterface_operatorAssign".}
 proc fcQAccessibleActionInterface_trSourceTextDisambiguation(sourceText: cstring, disambiguation: cstring): struct_seaqt_string {.importc: "QAccessibleActionInterface_tr_sourceText_disambiguation".}
 proc fcQAccessibleActionInterface_trSourceTextDisambiguationN(sourceText: cstring, disambiguation: cstring, n: cint): struct_seaqt_string {.importc: "QAccessibleActionInterface_tr_sourceText_disambiguation_n".}
 proc fcQAccessibleImageInterface_imageDescription(self: pointer): struct_seaqt_string {.importc: "QAccessibleImageInterface_imageDescription".}
 proc fcQAccessibleImageInterface_imageSize(self: pointer): pointer {.importc: "QAccessibleImageInterface_imageSize".}
 proc fcQAccessibleImageInterface_imagePosition(self: pointer): pointer {.importc: "QAccessibleImageInterface_imagePosition".}
-proc fcQAccessibleImageInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleImageInterface_operatorAssign".}
 proc fcQAccessibleHyperlinkInterface_anchor(self: pointer): struct_seaqt_string {.importc: "QAccessibleHyperlinkInterface_anchor".}
 proc fcQAccessibleHyperlinkInterface_anchorTarget(self: pointer): struct_seaqt_string {.importc: "QAccessibleHyperlinkInterface_anchorTarget".}
 proc fcQAccessibleHyperlinkInterface_startIndex(self: pointer): cint {.importc: "QAccessibleHyperlinkInterface_startIndex".}
 proc fcQAccessibleHyperlinkInterface_endIndex(self: pointer): cint {.importc: "QAccessibleHyperlinkInterface_endIndex".}
 proc fcQAccessibleHyperlinkInterface_isValid(self: pointer): bool {.importc: "QAccessibleHyperlinkInterface_isValid".}
-proc fcQAccessibleHyperlinkInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleHyperlinkInterface_operatorAssign".}
 proc fcQAccessibleSelectionInterface_selectedItemCount(self: pointer): cint {.importc: "QAccessibleSelectionInterface_selectedItemCount".}
 proc fcQAccessibleSelectionInterface_selectedItems(self: pointer): struct_seaqt_array {.importc: "QAccessibleSelectionInterface_selectedItems".}
 proc fcQAccessibleSelectionInterface_selectedItem(self: pointer, selectionIndex: cint): pointer {.importc: "QAccessibleSelectionInterface_selectedItem".}
@@ -209,7 +200,6 @@ proc fcQAccessibleSelectionInterface_select(self: pointer, childItem: pointer): 
 proc fcQAccessibleSelectionInterface_unselect(self: pointer, childItem: pointer): bool {.importc: "QAccessibleSelectionInterface_unselect".}
 proc fcQAccessibleSelectionInterface_selectAll(self: pointer): bool {.importc: "QAccessibleSelectionInterface_selectAll".}
 proc fcQAccessibleSelectionInterface_clear(self: pointer): bool {.importc: "QAccessibleSelectionInterface_clear".}
-proc fcQAccessibleSelectionInterface_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessibleSelectionInterface_operatorAssign".}
 proc fcQAccessibleEvent_typeX(self: pointer): cint {.importc: "QAccessibleEvent_type".}
 proc fcQAccessibleEvent_objectX(self: pointer): pointer {.importc: "QAccessibleEvent_object".}
 proc fcQAccessibleEvent_uniqueId(self: pointer): cuint {.importc: "QAccessibleEvent_uniqueId".}
@@ -425,9 +415,6 @@ proc virtualHook*(self: gen_qaccessible_types.QAccessibleInterface, id: cint, da
 proc interfaceCast*(self: gen_qaccessible_types.QAccessibleInterface, param1: cint): pointer =
   fcQAccessibleInterface_interfaceCast(self.h, cint(param1))
 
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleInterface, fromVal: gen_qaccessible_types.QAccessibleInterface): void =
-  fcQAccessibleInterface_operatorAssign(self.h, fromVal.h)
-
 proc selection*(self: gen_qaccessible_types.QAccessibleTextInterface, selectionIndex: cint, startOffset: ptr cint, endOffset: ptr cint): void =
   fcQAccessibleTextInterface_selection(self.h, selectionIndex, startOffset, endOffset)
 
@@ -491,9 +478,6 @@ proc attributes*(self: gen_qaccessible_types.QAccessibleTextInterface, offset: c
   c_free(v_ms.data)
   vx_ret
 
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleTextInterface, fromVal: gen_qaccessible_types.QAccessibleTextInterface): void =
-  fcQAccessibleTextInterface_operatorAssign(self.h, fromVal.h)
-
 proc deleteText*(self: gen_qaccessible_types.QAccessibleEditableTextInterface, startOffset: cint, endOffset: cint): void =
   fcQAccessibleEditableTextInterface_deleteText(self.h, startOffset, endOffset)
 
@@ -502,9 +486,6 @@ proc insertText*(self: gen_qaccessible_types.QAccessibleEditableTextInterface, o
 
 proc replaceText*(self: gen_qaccessible_types.QAccessibleEditableTextInterface, startOffset: cint, endOffset: cint, text: openArray[char]): void =
   fcQAccessibleEditableTextInterface_replaceText(self.h, startOffset, endOffset, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))))
-
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleEditableTextInterface, fromVal: gen_qaccessible_types.QAccessibleEditableTextInterface): void =
-  fcQAccessibleEditableTextInterface_operatorAssign(self.h, fromVal.h)
 
 proc currentValue*(self: gen_qaccessible_types.QAccessibleValueInterface): gen_qvariant_types.QVariant =
   gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_currentValue(self.h), owned: true)
@@ -520,9 +501,6 @@ proc minimumValue*(self: gen_qaccessible_types.QAccessibleValueInterface): gen_q
 
 proc minimumStepSize*(self: gen_qaccessible_types.QAccessibleValueInterface): gen_qvariant_types.QVariant =
   gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_minimumStepSize(self.h), owned: true)
-
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleValueInterface, fromVal: gen_qaccessible_types.QAccessibleValueInterface): void =
-  fcQAccessibleValueInterface_operatorAssign(self.h, fromVal.h)
 
 proc isSelected*(self: gen_qaccessible_types.QAccessibleTableCellInterface): bool =
   fcQAccessibleTableCellInterface_isSelected(self.h)
@@ -559,9 +537,6 @@ proc rowExtent*(self: gen_qaccessible_types.QAccessibleTableCellInterface): cint
 
 proc table*(self: gen_qaccessible_types.QAccessibleTableCellInterface): gen_qaccessible_types.QAccessibleInterface =
   gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableCellInterface_table(self.h), owned: false)
-
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleTableCellInterface, fromVal: gen_qaccessible_types.QAccessibleTableCellInterface): void =
-  fcQAccessibleTableCellInterface_operatorAssign(self.h, fromVal.h)
 
 proc caption*(self: gen_qaccessible_types.QAccessibleTableInterface): gen_qaccessible_types.QAccessibleInterface =
   gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableInterface_caption(self.h), owned: false)
@@ -646,9 +621,6 @@ proc unselectColumn*(self: gen_qaccessible_types.QAccessibleTableInterface, colu
 
 proc modelChange*(self: gen_qaccessible_types.QAccessibleTableInterface, event: gen_qaccessible_types.QAccessibleTableModelChangeEvent): void =
   fcQAccessibleTableInterface_modelChange(self.h, event.h)
-
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleTableInterface, fromVal: gen_qaccessible_types.QAccessibleTableInterface): void =
-  fcQAccessibleTableInterface_operatorAssign(self.h, fromVal.h)
 
 proc tr*(_: type gen_qaccessible_types.QAccessibleActionInterface, sourceText: cstring): string =
   let v_ms = fcQAccessibleActionInterface_trSourceText(sourceText)
@@ -767,9 +739,6 @@ proc previousPageAction*(_: type gen_qaccessible_types.QAccessibleActionInterfac
   c_free(v_ms.data)
   vx_ret
 
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleActionInterface, fromVal: gen_qaccessible_types.QAccessibleActionInterface): void =
-  fcQAccessibleActionInterface_operatorAssign(self.h, fromVal.h)
-
 proc tr*(_: type gen_qaccessible_types.QAccessibleActionInterface, sourceText: cstring, disambiguation: cstring): string =
   let v_ms = fcQAccessibleActionInterface_trSourceTextDisambiguation(sourceText, disambiguation)
   let vx_ret = string.fromBytes(v_ms)
@@ -794,9 +763,6 @@ proc imageSize*(self: gen_qaccessible_types.QAccessibleImageInterface): gen_qsiz
 proc imagePosition*(self: gen_qaccessible_types.QAccessibleImageInterface): gen_qpoint_types.QPoint =
   gen_qpoint_types.QPoint(h: fcQAccessibleImageInterface_imagePosition(self.h), owned: true)
 
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleImageInterface, fromVal: gen_qaccessible_types.QAccessibleImageInterface): void =
-  fcQAccessibleImageInterface_operatorAssign(self.h, fromVal.h)
-
 proc anchor*(self: gen_qaccessible_types.QAccessibleHyperlinkInterface): string =
   let v_ms = fcQAccessibleHyperlinkInterface_anchor(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -817,9 +783,6 @@ proc endIndex*(self: gen_qaccessible_types.QAccessibleHyperlinkInterface): cint 
 
 proc isValid*(self: gen_qaccessible_types.QAccessibleHyperlinkInterface): bool =
   fcQAccessibleHyperlinkInterface_isValid(self.h)
-
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleHyperlinkInterface, fromVal: gen_qaccessible_types.QAccessibleHyperlinkInterface): void =
-  fcQAccessibleHyperlinkInterface_operatorAssign(self.h, fromVal.h)
 
 proc selectedItemCount*(self: gen_qaccessible_types.QAccessibleSelectionInterface): cint =
   fcQAccessibleSelectionInterface_selectedItemCount(self.h)
@@ -850,9 +813,6 @@ proc selectAll*(self: gen_qaccessible_types.QAccessibleSelectionInterface): bool
 
 proc clear*(self: gen_qaccessible_types.QAccessibleSelectionInterface): bool =
   fcQAccessibleSelectionInterface_clear(self.h)
-
-proc operatorAssign*(self: gen_qaccessible_types.QAccessibleSelectionInterface, fromVal: gen_qaccessible_types.QAccessibleSelectionInterface): void =
-  fcQAccessibleSelectionInterface_operatorAssign(self.h, fromVal.h)
 
 proc typeX*(self: gen_qaccessible_types.QAccessibleEvent): cint =
   cint(fcQAccessibleEvent_typeX(self.h))
