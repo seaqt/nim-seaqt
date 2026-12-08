@@ -83,7 +83,6 @@ proc fcQWebEngineUrlScheme_new(): ptr cQWebEngineUrlScheme {.importc: "QWebEngin
 proc fcQWebEngineUrlScheme_new2(name: struct_seaqt_string): ptr cQWebEngineUrlScheme {.importc: "QWebEngineUrlScheme_new_name".}
 proc fcQWebEngineUrlScheme_new3(fromVal: pointer): ptr cQWebEngineUrlScheme {.importc: "QWebEngineUrlScheme_new_from".}
 proc fcQWebEngineUrlScheme_staticMetaObject(): pointer {.importc: "QWebEngineUrlScheme_staticMetaObject".}
-proc fcQWebEngineUrlScheme_delete(self: pointer) {.importc: "QWebEngineUrlScheme_delete".}
 
 proc operatorAssign*(self: gen_qwebengineurlscheme_types.QWebEngineUrlScheme, fromVal: gen_qwebengineurlscheme_types.QWebEngineUrlScheme): void =
   fcQWebEngineUrlScheme_operatorAssign(self.h, fromVal.h)
@@ -125,20 +124,18 @@ proc registerScheme*(_: type gen_qwebengineurlscheme_types.QWebEngineUrlScheme, 
   fcQWebEngineUrlScheme_registerScheme(scheme.h)
 
 proc schemeByName*(_: type gen_qwebengineurlscheme_types.QWebEngineUrlScheme, name: openArray[byte]): gen_qwebengineurlscheme_types.QWebEngineUrlScheme =
-  gen_qwebengineurlscheme_types.QWebEngineUrlScheme(h: fcQWebEngineUrlScheme_schemeByName(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  gen_qwebengineurlscheme_types.QWebEngineUrlScheme(h: fcQWebEngineUrlScheme_schemeByName(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
 
 proc create*(T: type gen_qwebengineurlscheme_types.QWebEngineUrlScheme): gen_qwebengineurlscheme_types.QWebEngineUrlScheme =
-  let tmp = gen_qwebengineurlscheme_types.QWebEngineUrlScheme(h: fcQWebEngineUrlScheme_new())
+  let tmp = gen_qwebengineurlscheme_types.QWebEngineUrlScheme(h: fcQWebEngineUrlScheme_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebengineurlscheme_types.QWebEngineUrlScheme,
     name: openArray[byte]): gen_qwebengineurlscheme_types.QWebEngineUrlScheme =
-  let tmp = gen_qwebengineurlscheme_types.QWebEngineUrlScheme(h: fcQWebEngineUrlScheme_new2(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  let tmp = gen_qwebengineurlscheme_types.QWebEngineUrlScheme(h: fcQWebEngineUrlScheme_new2(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
   tmp
 proc create*(T: type gen_qwebengineurlscheme_types.QWebEngineUrlScheme,
     fromVal: gen_qwebengineurlscheme_types.QWebEngineUrlScheme): gen_qwebengineurlscheme_types.QWebEngineUrlScheme =
-  let tmp = gen_qwebengineurlscheme_types.QWebEngineUrlScheme(h: fcQWebEngineUrlScheme_new3(fromVal.h))
+  let tmp = gen_qwebengineurlscheme_types.QWebEngineUrlScheme(h: fcQWebEngineUrlScheme_new3(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qwebengineurlscheme_types.QWebEngineUrlScheme): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineUrlScheme_staticMetaObject())
-proc delete*(self: gen_qwebengineurlscheme_types.QWebEngineUrlScheme) =
-  fcQWebEngineUrlScheme_delete(self.h)

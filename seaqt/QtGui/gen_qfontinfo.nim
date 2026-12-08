@@ -66,7 +66,6 @@ proc fcQFontInfo_legacyWeight(self: pointer): cint {.importc: "QFontInfo_legacyW
 proc fcQFontInfo_exactMatch(self: pointer): bool {.importc: "QFontInfo_exactMatch".}
 proc fcQFontInfo_new(param1: pointer): ptr cQFontInfo {.importc: "QFontInfo_new_QFont".}
 proc fcQFontInfo_new2(fromVal: pointer): ptr cQFontInfo {.importc: "QFontInfo_new_QFontInfo".}
-proc fcQFontInfo_delete(self: pointer) {.importc: "QFontInfo_delete".}
 
 proc operatorAssign*(self: gen_qfontinfo_types.QFontInfo, fromVal: gen_qfontinfo_types.QFontInfo): void =
   fcQFontInfo_operatorAssign(self.h, fromVal.h)
@@ -127,7 +126,7 @@ proc variableAxes*(self: gen_qfontinfo_types.QFontInfo): seq[gen_qfontvariableax
   var vx_ret = newSeq[gen_qfontvariableaxis_types.QFontVariableAxis](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qfontvariableaxis_types.QFontVariableAxis(h: v_outCast[i])
+    vx_ret[i] = gen_qfontvariableaxis_types.QFontVariableAxis(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -139,11 +138,9 @@ proc exactMatch*(self: gen_qfontinfo_types.QFontInfo): bool =
 
 proc create*(T: type gen_qfontinfo_types.QFontInfo,
     param1: gen_qfont_types.QFont): gen_qfontinfo_types.QFontInfo =
-  let tmp = gen_qfontinfo_types.QFontInfo(h: fcQFontInfo_new(param1.h))
+  let tmp = gen_qfontinfo_types.QFontInfo(h: fcQFontInfo_new(param1.h), owned: true)
   tmp
 proc create*(T: type gen_qfontinfo_types.QFontInfo,
     fromVal: gen_qfontinfo_types.QFontInfo): gen_qfontinfo_types.QFontInfo =
-  let tmp = gen_qfontinfo_types.QFontInfo(h: fcQFontInfo_new2(fromVal.h))
+  let tmp = gen_qfontinfo_types.QFontInfo(h: fcQFontInfo_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qfontinfo_types.QFontInfo) =
-  fcQFontInfo_delete(self.h)

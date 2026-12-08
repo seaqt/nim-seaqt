@@ -103,10 +103,9 @@ proc fcQVideoFrameInput_new2(vtbl: pointer, vdata: csize_t, format: pointer): pt
 proc fcQVideoFrameInput_new3(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQVideoFrameInput {.importc: "QVideoFrameInput_new_parent".}
 proc fcQVideoFrameInput_new4(vtbl: pointer, vdata: csize_t, format: pointer, parent: pointer): ptr cQVideoFrameInput {.importc: "QVideoFrameInput_new_format_parent".}
 proc fcQVideoFrameInput_staticMetaObject(): pointer {.importc: "QVideoFrameInput_staticMetaObject".}
-proc fcQVideoFrameInput_delete(self: pointer) {.importc: "QVideoFrameInput_delete".}
 
 proc metaObject*(self: gen_qvideoframeinput_types.QVideoFrameInput): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQVideoFrameInput_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQVideoFrameInput_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qvideoframeinput_types.QVideoFrameInput, param1: cstring): pointer =
   fcQVideoFrameInput_metacast(self.h, param1)
@@ -124,10 +123,10 @@ proc sendVideoFrame*(self: gen_qvideoframeinput_types.QVideoFrameInput, frame: g
   fcQVideoFrameInput_sendVideoFrame(self.h, frame.h)
 
 proc format*(self: gen_qvideoframeinput_types.QVideoFrameInput): gen_qvideoframeformat_types.QVideoFrameFormat =
-  gen_qvideoframeformat_types.QVideoFrameFormat(h: fcQVideoFrameInput_format(self.h))
+  gen_qvideoframeformat_types.QVideoFrameFormat(h: fcQVideoFrameInput_format(self.h), owned: true)
 
 proc captureSession*(self: gen_qvideoframeinput_types.QVideoFrameInput): gen_qmediacapturesession_types.QMediaCaptureSession =
-  gen_qmediacapturesession_types.QMediaCaptureSession(h: fcQVideoFrameInput_captureSession(self.h))
+  gen_qmediacapturesession_types.QMediaCaptureSession(h: fcQVideoFrameInput_captureSession(self.h), owned: false)
 
 proc readyToSendVideoFrame*(self: gen_qvideoframeinput_types.QVideoFrameInput): void =
   fcQVideoFrameInput_readyToSendVideoFrame(self.h)
@@ -169,7 +168,8 @@ type QVideoFrameInputchildEventProc* = proc(self: QVideoFrameInput, event: gen_q
 type QVideoFrameInputcustomEventProc* = proc(self: QVideoFrameInput, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QVideoFrameInputconnectNotifyProc* = proc(self: QVideoFrameInput, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QVideoFrameInputdisconnectNotifyProc* = proc(self: QVideoFrameInput, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QVideoFrameInputVTable* = object
+
+type QVideoFrameInputVTable* {.inheritable, pure.} = object
   vtbl: cQVideoFrameInputVTable
   metaObject*: QVideoFrameInputmetaObjectProc
   metacast*: QVideoFrameInputmetacastProc
@@ -183,7 +183,7 @@ type QVideoFrameInputVTable* = object
   disconnectNotify*: QVideoFrameInputdisconnectNotifyProc
 
 proc QVideoFrameInputmetaObject*(self: gen_qvideoframeinput_types.QVideoFrameInput): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQVideoFrameInput_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQVideoFrameInput_virtualbase_metaObject(self.h), owned: false)
 
 proc QVideoFrameInputmetacast*(self: gen_qvideoframeinput_types.QVideoFrameInput, param1: cstring): pointer =
   fcQVideoFrameInput_virtualbase_metacast(self.h, param1)
@@ -217,7 +217,10 @@ proc fcQVideoFrameInput_vtable_callback_metaObject(self: pointer): pointer {.cde
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
   let self = QVideoFrameInput(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQVideoFrameInput_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
@@ -238,46 +241,46 @@ proc fcQVideoFrameInput_vtable_callback_metacall(self: pointer, param1: cint, pa
 proc fcQVideoFrameInput_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
   let self = QVideoFrameInput(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQVideoFrameInput_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
   let self = QVideoFrameInput(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQVideoFrameInput_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
   let self = QVideoFrameInput(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQVideoFrameInput_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
   let self = QVideoFrameInput(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQVideoFrameInput_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
   let self = QVideoFrameInput(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQVideoFrameInput_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
   let self = QVideoFrameInput(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQVideoFrameInput_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QVideoFrameInputVTable](fcQVideoFrameInput_vdata(self)[])
   let self = QVideoFrameInput(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQVideoFrameInput* {.inheritable.} = ref object of QVideoFrameInput
@@ -307,7 +310,10 @@ method disconnectNotify*(self: VirtualQVideoFrameInput, signal: gen_qmetaobject_
 proc fcQVideoFrameInput_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQVideoFrameInput_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
@@ -325,45 +331,45 @@ proc fcQVideoFrameInput_method_callback_metacall(self: pointer, param1: cint, pa
 
 proc fcQVideoFrameInput_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQVideoFrameInput_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQVideoFrameInput_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQVideoFrameInput_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQVideoFrameInput_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQVideoFrameInput_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQVideoFrameInput_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQVideoFrameInput](fcQVideoFrameInput_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qvideoframeinput_types.QVideoFrameInput): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQVideoFrameInput_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQVideoFrameInput_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qvideoframeinput_types.QVideoFrameInput): cint =
   fcQVideoFrameInput_protectedbase_senderSignalIndex(self.h)
@@ -401,7 +407,7 @@ proc create*(T: type gen_qvideoframeinput_types.QVideoFrameInput,
     vtbl[].vtbl.connectNotify = fcQVideoFrameInput_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQVideoFrameInput_vtable_callback_disconnectNotify
-  let tmp = gen_qvideoframeinput_types.QVideoFrameInput(h: fcQVideoFrameInput_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qvideoframeinput_types.QVideoFrameInput(h: fcQVideoFrameInput_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQVideoFrameInput_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qvideoframeinput_types.QVideoFrameInput,
@@ -432,7 +438,7 @@ proc create*(T: type gen_qvideoframeinput_types.QVideoFrameInput,
     vtbl[].vtbl.connectNotify = fcQVideoFrameInput_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQVideoFrameInput_vtable_callback_disconnectNotify
-  let tmp = gen_qvideoframeinput_types.QVideoFrameInput(h: fcQVideoFrameInput_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), format.h))
+  let tmp = gen_qvideoframeinput_types.QVideoFrameInput(h: fcQVideoFrameInput_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), format.h), owned: true)
   fcQVideoFrameInput_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qvideoframeinput_types.QVideoFrameInput,
@@ -463,7 +469,7 @@ proc create*(T: type gen_qvideoframeinput_types.QVideoFrameInput,
     vtbl[].vtbl.connectNotify = fcQVideoFrameInput_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQVideoFrameInput_vtable_callback_disconnectNotify
-  let tmp = gen_qvideoframeinput_types.QVideoFrameInput(h: fcQVideoFrameInput_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qvideoframeinput_types.QVideoFrameInput(h: fcQVideoFrameInput_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQVideoFrameInput_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qvideoframeinput_types.QVideoFrameInput,
@@ -494,13 +500,14 @@ proc create*(T: type gen_qvideoframeinput_types.QVideoFrameInput,
     vtbl[].vtbl.connectNotify = fcQVideoFrameInput_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQVideoFrameInput_vtable_callback_disconnectNotify
-  let tmp = gen_qvideoframeinput_types.QVideoFrameInput(h: fcQVideoFrameInput_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), format.h, parent.h))
+  let tmp = gen_qvideoframeinput_types.QVideoFrameInput(h: fcQVideoFrameInput_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), format.h, parent.h), owned: true)
   fcQVideoFrameInput_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQVideoFrameInput_mvtbl = cQVideoFrameInputVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQVideoFrameInput()[])](self.fcQVideoFrameInput_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQVideoFrameInput_method_callback_metaObject,
   metacast: fcQVideoFrameInput_method_callback_metacast,
@@ -546,5 +553,3 @@ proc create*(T: type gen_qvideoframeinput_types.QVideoFrameInput,
 
 proc staticMetaObject*(_: type gen_qvideoframeinput_types.QVideoFrameInput): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQVideoFrameInput_staticMetaObject())
-proc delete*(self: gen_qvideoframeinput_types.QVideoFrameInput) =
-  fcQVideoFrameInput_delete(self.h)

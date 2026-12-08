@@ -1,4 +1,4 @@
-type QSqlDriverCreatorBase* {.inheritable, pure.} = object
+type QSqlDriverCreatorBase* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink QSqlDriverCreatorBase) =
   wasMoved(self)
   fcQSqlDriverCreatorBase_delete(h)
 
-type QSqlDatabaseDefaultConnectionName* {.inheritable, pure.} = object
+type QSqlDatabaseDefaultConnectionName* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

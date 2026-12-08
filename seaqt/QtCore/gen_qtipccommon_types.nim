@@ -1,4 +1,4 @@
-type QNativeIpcKey* {.inheritable, pure.} = object
+type QNativeIpcKey* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

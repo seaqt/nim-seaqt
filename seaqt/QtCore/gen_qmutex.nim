@@ -50,12 +50,10 @@ proc fcQBasicMutex_unlock(self: pointer): void {.importc: "QBasicMutex_unlock".}
 proc fcQBasicMutex_tryLock(self: pointer): bool {.importc: "QBasicMutex_tryLock".}
 proc fcQBasicMutex_tryLock(self: pointer): bool {.importc: "QBasicMutex_try_lock".}
 proc fcQBasicMutex_new(): ptr cQBasicMutex {.importc: "QBasicMutex_new".}
-proc fcQBasicMutex_delete(self: pointer) {.importc: "QBasicMutex_delete".}
 proc fcQMutex_tryLock(self: pointer): bool {.importc: "QMutex_try_lock".}
 proc fcQMutex_tryLockInt(self: pointer, timeout: cint): bool {.importc: "QMutex_tryLock_int".}
 proc fcQMutex_tryLock_QDeadlineTimer(self: pointer, timeout: pointer): bool {.importc: "QMutex_tryLock_QDeadlineTimer".}
 proc fcQMutex_new(): ptr cQMutex {.importc: "QMutex_new".}
-proc fcQMutex_delete(self: pointer) {.importc: "QMutex_delete".}
 proc fcQRecursiveMutex_lock(self: pointer): void {.importc: "QRecursiveMutex_lock".}
 proc fcQRecursiveMutex_tryLockTimeout(self: pointer, timeout: cint): bool {.importc: "QRecursiveMutex_tryLock_timeout".}
 proc fcQRecursiveMutex_tryLock(self: pointer): bool {.importc: "QRecursiveMutex_tryLock".}
@@ -63,7 +61,6 @@ proc fcQRecursiveMutex_unlock(self: pointer): void {.importc: "QRecursiveMutex_u
 proc fcQRecursiveMutex_tryLock(self: pointer): bool {.importc: "QRecursiveMutex_try_lock".}
 proc fcQRecursiveMutex_tryLockTimer(self: pointer, timer: pointer): bool {.importc: "QRecursiveMutex_tryLock_timer".}
 proc fcQRecursiveMutex_new(): ptr cQRecursiveMutex {.importc: "QRecursiveMutex_new".}
-proc fcQRecursiveMutex_delete(self: pointer) {.importc: "QRecursiveMutex_delete".}
 
 proc lock*(self: gen_qmutex_types.QBasicMutex): void =
   fcQBasicMutex_lock(self.h)
@@ -78,10 +75,8 @@ proc tryLock2*(self: gen_qmutex_types.QBasicMutex): bool =
   fcQBasicMutex_tryLock(self.h)
 
 proc create*(T: type gen_qmutex_types.QBasicMutex): gen_qmutex_types.QBasicMutex =
-  let tmp = gen_qmutex_types.QBasicMutex(h: fcQBasicMutex_new())
+  let tmp = gen_qmutex_types.QBasicMutex(h: fcQBasicMutex_new(), owned: true)
   tmp
-proc delete*(self: gen_qmutex_types.QBasicMutex) =
-  fcQBasicMutex_delete(self.h)
 proc tryLock*(self: gen_qmutex_types.QMutex): bool =
   fcQMutex_tryLock(self.h)
 
@@ -92,10 +87,8 @@ proc tryLock*(self: gen_qmutex_types.QMutex, timeout: gen_qdeadlinetimer_types.Q
   fcQMutex_tryLock_QDeadlineTimer(self.h, timeout.h)
 
 proc create*(T: type gen_qmutex_types.QMutex): gen_qmutex_types.QMutex =
-  let tmp = gen_qmutex_types.QMutex(h: fcQMutex_new())
+  let tmp = gen_qmutex_types.QMutex(h: fcQMutex_new(), owned: true)
   tmp
-proc delete*(self: gen_qmutex_types.QMutex) =
-  fcQMutex_delete(self.h)
 proc lock*(self: gen_qmutex_types.QRecursiveMutex): void =
   fcQRecursiveMutex_lock(self.h)
 
@@ -115,7 +108,5 @@ proc tryLock*(self: gen_qmutex_types.QRecursiveMutex, timer: gen_qdeadlinetimer_
   fcQRecursiveMutex_tryLockTimer(self.h, timer.h)
 
 proc create*(T: type gen_qmutex_types.QRecursiveMutex): gen_qmutex_types.QRecursiveMutex =
-  let tmp = gen_qmutex_types.QRecursiveMutex(h: fcQRecursiveMutex_new())
+  let tmp = gen_qmutex_types.QRecursiveMutex(h: fcQRecursiveMutex_new(), owned: true)
   tmp
-proc delete*(self: gen_qmutex_types.QRecursiveMutex) =
-  fcQRecursiveMutex_delete(self.h)

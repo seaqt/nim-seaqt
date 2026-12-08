@@ -78,7 +78,6 @@ proc fcQPaintDevice_depth(self: pointer): cint {.importc: "QPaintDevice_depth".}
 proc fcQPaintDevice_devicePixelRatioFScale(): float64 {.importc: "QPaintDevice_devicePixelRatioFScale".}
 proc fcQPaintDevice_encodeMetricF(metric: cint, value: float64): cint {.importc: "QPaintDevice_encodeMetricF".}
 proc fcQPaintDevice_protectedbase_getDecodedMetricF(self: pointer, metricA: cint, metricB: cint): float64 {.importc: "QPaintDevice_protectedbase_getDecodedMetricF".}
-proc fcQPaintDevice_delete(self: pointer) {.importc: "QPaintDevice_delete".}
 
 proc devType*(self: gen_qpaintdevice_types.QPaintDevice): cint =
   fcQPaintDevice_devType(self.h)
@@ -87,7 +86,7 @@ proc paintingActive*(self: gen_qpaintdevice_types.QPaintDevice): bool =
   fcQPaintDevice_paintingActive(self.h)
 
 proc paintEngine*(self: gen_qpaintdevice_types.QPaintDevice): gen_qpaintengine_types.QPaintEngine =
-  gen_qpaintengine_types.QPaintEngine(h: fcQPaintDevice_paintEngine(self.h))
+  gen_qpaintengine_types.QPaintEngine(h: fcQPaintDevice_paintEngine(self.h), owned: false)
 
 proc width*(self: gen_qpaintdevice_types.QPaintDevice): cint =
   fcQPaintDevice_width(self.h)
@@ -134,5 +133,3 @@ proc encodeMetricF*(_: type gen_qpaintdevice_types.QPaintDevice, metric: cint, v
 proc getDecodedMetricF*(self: gen_qpaintdevice_types.QPaintDevice, metricA: cint, metricB: cint): float64 =
   fcQPaintDevice_protectedbase_getDecodedMetricF(self.h, cint(metricA), cint(metricB))
 
-proc delete*(self: gen_qpaintdevice_types.QPaintDevice) =
-  fcQPaintDevice_delete(self.h)

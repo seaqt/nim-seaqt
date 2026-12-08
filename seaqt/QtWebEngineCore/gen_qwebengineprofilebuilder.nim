@@ -59,47 +59,44 @@ proc fcQWebEngineProfileBuilder_setAdditionalTrustedCertificates(self: pointer, 
 proc fcQWebEngineProfileBuilder_createProfileStorageNameParent(self: pointer, storageName: struct_seaqt_string, parent: pointer): pointer {.importc: "QWebEngineProfileBuilder_createProfile_storageName_parent".}
 proc fcQWebEngineProfileBuilder_createOffTheRecordProfileParent(parent: pointer): pointer {.importc: "QWebEngineProfileBuilder_createOffTheRecordProfile_parent".}
 proc fcQWebEngineProfileBuilder_new(): ptr cQWebEngineProfileBuilder {.importc: "QWebEngineProfileBuilder_new".}
-proc fcQWebEngineProfileBuilder_delete(self: pointer) {.importc: "QWebEngineProfileBuilder_delete".}
 
 proc createProfile*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, storageName: openArray[char]): gen_qwebengineprofile_types.QWebEngineProfile =
-  gen_qwebengineprofile_types.QWebEngineProfile(h: fcQWebEngineProfileBuilder_createProfileStorageName(self.h, struct_seaqt_string(data: if len(storageName) > 0: addr storageName[0] else: nil, len: csize_t(len(storageName)))))
+  gen_qwebengineprofile_types.QWebEngineProfile(h: fcQWebEngineProfileBuilder_createProfileStorageName(self.h, struct_seaqt_string(data: if len(storageName) > 0: addr storageName[0] else: nil, len: csize_t(len(storageName)))), owned: false)
 
 proc createOffTheRecordProfile*(_: type gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder): gen_qwebengineprofile_types.QWebEngineProfile =
-  gen_qwebengineprofile_types.QWebEngineProfile(h: fcQWebEngineProfileBuilder_createOffTheRecordProfile())
+  gen_qwebengineprofile_types.QWebEngineProfile(h: fcQWebEngineProfileBuilder_createOffTheRecordProfile(), owned: false)
 
 proc setPersistentStoragePath*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, path: openArray[char]): gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder =
-  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setPersistentStoragePath(self.h, struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))))
+  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setPersistentStoragePath(self.h, struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))), owned: false)
 
 proc setCachePath*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, path: openArray[char]): gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder =
-  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setCachePath(self.h, struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))))
+  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setCachePath(self.h, struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))), owned: false)
 
 proc setHttpCacheType*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, httpCacheType: cint): gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder =
-  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setHttpCacheType(self.h, cint(httpCacheType)))
+  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setHttpCacheType(self.h, cint(httpCacheType)), owned: false)
 
 proc setPersistentCookiesPolicy*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, persistentCookiesPolicy: cint): gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder =
-  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setPersistentCookiesPolicy(self.h, cint(persistentCookiesPolicy)))
+  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setPersistentCookiesPolicy(self.h, cint(persistentCookiesPolicy)), owned: false)
 
 proc setHttpCacheMaximumSize*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, maxSizeInBytes: cint): gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder =
-  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setHttpCacheMaximumSize(self.h, maxSizeInBytes))
+  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setHttpCacheMaximumSize(self.h, maxSizeInBytes), owned: false)
 
 proc setPersistentPermissionsPolicy*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, persistentPermissionPolicy: cint): gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder =
-  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setPersistentPermissionsPolicy(self.h, cint(persistentPermissionPolicy)))
+  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setPersistentPermissionsPolicy(self.h, cint(persistentPermissionPolicy)), owned: false)
 
 proc setAdditionalTrustedCertificates*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, additionalTrustedCertificates: openArray[gen_qsslcertificate_types.QSslCertificate]): gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder =
   var additionalTrustedCertificates_CArray = newSeq[pointer](len(additionalTrustedCertificates))
   for i in 0..<len(additionalTrustedCertificates):
     additionalTrustedCertificates_CArray[i] = additionalTrustedCertificates[i].h
 
-  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setAdditionalTrustedCertificates(self.h, struct_seaqt_array(len: csize_t(len(additionalTrustedCertificates)), data: if len(additionalTrustedCertificates) == 0: nil else: addr(additionalTrustedCertificates_CArray[0]))))
+  gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_setAdditionalTrustedCertificates(self.h, struct_seaqt_array(len: csize_t(len(additionalTrustedCertificates)), data: if len(additionalTrustedCertificates) == 0: nil else: addr(additionalTrustedCertificates_CArray[0]))), owned: false)
 
 proc createProfile*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, storageName: openArray[char], parent: gen_qobject_types.QObject): gen_qwebengineprofile_types.QWebEngineProfile =
-  gen_qwebengineprofile_types.QWebEngineProfile(h: fcQWebEngineProfileBuilder_createProfileStorageNameParent(self.h, struct_seaqt_string(data: if len(storageName) > 0: addr storageName[0] else: nil, len: csize_t(len(storageName))), parent.h))
+  gen_qwebengineprofile_types.QWebEngineProfile(h: fcQWebEngineProfileBuilder_createProfileStorageNameParent(self.h, struct_seaqt_string(data: if len(storageName) > 0: addr storageName[0] else: nil, len: csize_t(len(storageName))), parent.h), owned: false)
 
 proc createOffTheRecordProfile*(_: type gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder, parent: gen_qobject_types.QObject): gen_qwebengineprofile_types.QWebEngineProfile =
-  gen_qwebengineprofile_types.QWebEngineProfile(h: fcQWebEngineProfileBuilder_createOffTheRecordProfileParent(parent.h))
+  gen_qwebengineprofile_types.QWebEngineProfile(h: fcQWebEngineProfileBuilder_createOffTheRecordProfileParent(parent.h), owned: false)
 
 proc create*(T: type gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder): gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder =
-  let tmp = gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_new())
+  let tmp = gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder(h: fcQWebEngineProfileBuilder_new(), owned: true)
   tmp
-proc delete*(self: gen_qwebengineprofilebuilder_types.QWebEngineProfileBuilder) =
-  fcQWebEngineProfileBuilder_delete(self.h)

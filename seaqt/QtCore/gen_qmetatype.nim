@@ -231,7 +231,6 @@ proc fcQMetaType_new(typeVal: cint): ptr cQMetaType {.importc: "QMetaType_new_ty
 proc fcQMetaType_new2(d: pointer): ptr cQMetaType {.importc: "QMetaType_new_d".}
 proc fcQMetaType_new3(): ptr cQMetaType {.importc: "QMetaType_new".}
 proc fcQMetaType_new4(fromVal: pointer): ptr cQMetaType {.importc: "QMetaType_new_from".}
-proc fcQMetaType_delete(self: pointer) {.importc: "QMetaType_delete".}
 
 proc registerNormalizedTypedef*(_: type gen_qmetatype_types.QMetaType, normalizedTypeName: openArray[byte], typeVal: gen_qmetatype_types.QMetaType): void =
   fcQMetaType_registerNormalizedTypedef(struct_seaqt_string(data: if len(normalizedTypeName) > 0: addr normalizedTypeName[0] else: nil, len: csize_t(len(normalizedTypeName))), typeVal.h)
@@ -252,7 +251,7 @@ proc typeFlags*(_: type gen_qmetatype_types.QMetaType, typeVal: cint): cint =
   cint(fcQMetaType_typeFlags(typeVal))
 
 proc metaObjectForType*(_: type gen_qmetatype_types.QMetaType, typeVal: cint): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQMetaType_metaObjectForType(typeVal))
+  gen_qobjectdefs_types.QMetaObject(h: fcQMetaType_metaObjectForType(typeVal), owned: false)
 
 proc createX*(_: type gen_qmetatype_types.QMetaType, typeVal: cint): pointer =
   fcQMetaType_createType(typeVal)
@@ -294,7 +293,7 @@ proc flags*(self: gen_qmetatype_types.QMetaType): cint =
   cint(fcQMetaType_flags(self.h))
 
 proc metaObject*(self: gen_qmetatype_types.QMetaType): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQMetaType_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQMetaType_metaObject(self.h), owned: false)
 
 proc name*(self: gen_qmetatype_types.QMetaType): cstring =
   (fcQMetaType_name(self.h))
@@ -312,7 +311,7 @@ proc destruct*(self: gen_qmetatype_types.QMetaType, data: pointer): void =
   fcQMetaType_destructData(self.h, data)
 
 proc compare*(self: gen_qmetatype_types.QMetaType, lhs: pointer, rhs: pointer): gen_qcompare_types.QPartialOrdering =
-  gen_qcompare_types.QPartialOrdering(h: fcQMetaType_compareLhsRhs(self.h, lhs, rhs))
+  gen_qcompare_types.QPartialOrdering(h: fcQMetaType_compareLhsRhs(self.h, lhs, rhs), owned: true)
 
 proc equals*(self: gen_qmetatype_types.QMetaType, lhs: pointer, rhs: pointer): bool =
   fcQMetaType_equalsLhsRhs(self.h, lhs, rhs)
@@ -351,10 +350,10 @@ proc load*(_: type gen_qmetatype_types.QMetaType, stream: gen_qdatastream_types.
   fcQMetaType_loadStreamTypeData(stream.h, typeVal, data)
 
 proc underlyingType*(self: gen_qmetatype_types.QMetaType): gen_qmetatype_types.QMetaType =
-  gen_qmetatype_types.QMetaType(h: fcQMetaType_underlyingType(self.h))
+  gen_qmetatype_types.QMetaType(h: fcQMetaType_underlyingType(self.h), owned: true)
 
 proc fromName*(_: type gen_qmetatype_types.QMetaType, name: openArray[byte]): gen_qmetatype_types.QMetaType =
-  gen_qmetatype_types.QMetaType(h: fcQMetaType_fromName(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  gen_qmetatype_types.QMetaType(h: fcQMetaType_fromName(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
 
 proc debugStream*(self: gen_qmetatype_types.QMetaType, dbg: gen_qdebug_types.QDebug, rhs: pointer): bool =
   fcQMetaType_debugStreamDbgRhs(self.h, dbg.h, rhs)
@@ -424,18 +423,16 @@ proc construct*(self: gen_qmetatype_types.QMetaType, where: pointer, copy: point
 
 proc create*(T: type gen_qmetatype_types.QMetaType,
     typeVal: cint): gen_qmetatype_types.QMetaType =
-  let tmp = gen_qmetatype_types.QMetaType(h: fcQMetaType_new(typeVal))
+  let tmp = gen_qmetatype_types.QMetaType(h: fcQMetaType_new(typeVal), owned: true)
   tmp
 proc create*(T: type gen_qmetatype_types.QMetaType,
     d: pointer): gen_qmetatype_types.QMetaType =
-  let tmp = gen_qmetatype_types.QMetaType(h: fcQMetaType_new2(d))
+  let tmp = gen_qmetatype_types.QMetaType(h: fcQMetaType_new2(d), owned: true)
   tmp
 proc create*(T: type gen_qmetatype_types.QMetaType): gen_qmetatype_types.QMetaType =
-  let tmp = gen_qmetatype_types.QMetaType(h: fcQMetaType_new3())
+  let tmp = gen_qmetatype_types.QMetaType(h: fcQMetaType_new3(), owned: true)
   tmp
 proc create*(T: type gen_qmetatype_types.QMetaType,
     fromVal: gen_qmetatype_types.QMetaType): gen_qmetatype_types.QMetaType =
-  let tmp = gen_qmetatype_types.QMetaType(h: fcQMetaType_new4(fromVal.h))
+  let tmp = gen_qmetatype_types.QMetaType(h: fcQMetaType_new4(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qmetatype_types.QMetaType) =
-  fcQMetaType_delete(self.h)

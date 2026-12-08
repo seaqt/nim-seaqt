@@ -70,68 +70,65 @@ proc fcQQmlInfo_operatorShiftLeftPcvoid(self: pointer, t: pointer): pointer {.im
 proc fcQQmlInfo_operatorShiftLeftCQUrl(self: pointer, t: pointer): pointer {.importc: "QQmlInfo_operatorShiftLeft_cQUrl".}
 proc fcQQmlInfo_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QQmlInfo_operatorAssign".}
 proc fcQQmlInfo_new(fromVal: pointer): ptr cQQmlInfo {.importc: "QQmlInfo_new".}
-proc fcQQmlInfo_delete(self: pointer) {.importc: "QQmlInfo_delete".}
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: gen_qchar_types.QChar): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeft_QChar(self.h, t.h))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeft_QChar(self.h, t.h), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: bool): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftBool(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftBool(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: cchar): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftChar(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftChar(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: cshort): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftShort(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftShort(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: cushort): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftUnsignedshort(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftUnsignedshort(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: cint): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftInt(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftInt(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: cuint): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftUnsignedint(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftUnsignedint(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: clong): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftLong(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftLong(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: culong): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftUnsignedlong(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftUnsignedlong(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: clonglong): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftQint64(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftQint64(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: culonglong): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftQuint64(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftQuint64(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: float32): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftFloat(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftFloat(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: float64): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftDouble(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftDouble(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: cstring): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftPcchar(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftPcchar(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: openArray[char]): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftCQString(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftCQString(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: openArray[byte]): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftCQByteArray(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftCQByteArray(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: pointer): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftPcvoid(self.h, t))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftPcvoid(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qqmlinfo_types.QQmlInfo, t: gen_qurl_types.QUrl): gen_qqmlinfo_types.QQmlInfo =
-  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftCQUrl(self.h, t.h))
+  gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_operatorShiftLeftCQUrl(self.h, t.h), owned: false)
 
 proc operatorAssign*(self: gen_qqmlinfo_types.QQmlInfo, fromVal: gen_qqmlinfo_types.QQmlInfo): void =
   fcQQmlInfo_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qqmlinfo_types.QQmlInfo,
     fromVal: gen_qqmlinfo_types.QQmlInfo): gen_qqmlinfo_types.QQmlInfo =
-  let tmp = gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_new(fromVal.h))
+  let tmp = gen_qqmlinfo_types.QQmlInfo(h: fcQQmlInfo_new(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qqmlinfo_types.QQmlInfo) =
-  fcQQmlInfo_delete(self.h)

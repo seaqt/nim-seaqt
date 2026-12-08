@@ -112,7 +112,6 @@ proc fcQWebEngineWebAuthUxRequest_protectedbase_senderSignalIndex(self: pointer)
 proc fcQWebEngineWebAuthUxRequest_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QWebEngineWebAuthUxRequest_protectedbase_receivers".}
 proc fcQWebEngineWebAuthUxRequest_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QWebEngineWebAuthUxRequest_protectedbase_isSignalConnected".}
 proc fcQWebEngineWebAuthUxRequest_staticMetaObject(): pointer {.importc: "QWebEngineWebAuthUxRequest_staticMetaObject".}
-proc fcQWebEngineWebAuthUxRequest_delete(self: pointer) {.importc: "QWebEngineWebAuthUxRequest_delete".}
 proc fcQWebEngineWebAuthPinRequest_reason(self: pointer): cint {.importc: "QWebEngineWebAuthPinRequest_reason".}
 proc fcQWebEngineWebAuthPinRequest_setReason(self: pointer, reason: cint): void {.importc: "QWebEngineWebAuthPinRequest_setReason".}
 proc fcQWebEngineWebAuthPinRequest_error(self: pointer): cint {.importc: "QWebEngineWebAuthPinRequest_error".}
@@ -122,10 +121,9 @@ proc fcQWebEngineWebAuthPinRequest_setMinPinLength(self: pointer, minPinLength: 
 proc fcQWebEngineWebAuthPinRequest_remainingAttempts(self: pointer): cint {.importc: "QWebEngineWebAuthPinRequest_remainingAttempts".}
 proc fcQWebEngineWebAuthPinRequest_setRemainingAttempts(self: pointer, remainingAttempts: cint): void {.importc: "QWebEngineWebAuthPinRequest_setRemainingAttempts".}
 proc fcQWebEngineWebAuthPinRequest_staticMetaObject(): pointer {.importc: "QWebEngineWebAuthPinRequest_staticMetaObject".}
-proc fcQWebEngineWebAuthPinRequest_delete(self: pointer) {.importc: "QWebEngineWebAuthPinRequest_delete".}
 
 proc metaObject*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineWebAuthUxRequest_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineWebAuthUxRequest_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest, param1: cstring): pointer =
   fcQWebEngineWebAuthUxRequest_metacast(self.h, param1)
@@ -158,7 +156,7 @@ proc relyingPartyId*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAut
   vx_ret
 
 proc pinRequest*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest): gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthPinRequest =
-  gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthPinRequest(h: fcQWebEngineWebAuthUxRequest_pinRequest(self.h))
+  gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthPinRequest(h: fcQWebEngineWebAuthUxRequest_pinRequest(self.h), owned: true)
 
 proc state*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest): cint =
   cint(fcQWebEngineWebAuthUxRequest_state(self.h))
@@ -211,7 +209,7 @@ proc tr*(_: type gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest
   vx_ret
 
 proc sender*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQWebEngineWebAuthUxRequest_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQWebEngineWebAuthUxRequest_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest): cint =
   fcQWebEngineWebAuthUxRequest_protectedbase_senderSignalIndex(self.h)
@@ -224,8 +222,6 @@ proc isSignalConnected*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWeb
 
 proc staticMetaObject*(_: type gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineWebAuthUxRequest_staticMetaObject())
-proc delete*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthUxRequest) =
-  fcQWebEngineWebAuthUxRequest_delete(self.h)
 proc reason*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthPinRequest): cint =
   cint(fcQWebEngineWebAuthPinRequest_reason(self.h))
 
@@ -252,5 +248,3 @@ proc setRemainingAttempts*(self: gen_qwebenginewebauthuxrequest_types.QWebEngine
 
 proc staticMetaObject*(_: type gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthPinRequest): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineWebAuthPinRequest_staticMetaObject())
-proc delete*(self: gen_qwebenginewebauthuxrequest_types.QWebEngineWebAuthPinRequest) =
-  fcQWebEngineWebAuthPinRequest_delete(self.h)

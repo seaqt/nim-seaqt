@@ -45,14 +45,11 @@ type cQStaticPlugin*{.exportc: "QStaticPlugin", incompleteStruct.} = object
 
 proc fcQStaticPlugin_metaData(self: pointer): pointer {.importc: "QStaticPlugin_metaData".}
 proc fcQStaticPlugin_new(fromVal: pointer): ptr cQStaticPlugin {.importc: "QStaticPlugin_new_from".}
-proc fcQStaticPlugin_delete(self: pointer) {.importc: "QStaticPlugin_delete".}
 
 proc metaData*(self: gen_qplugin_types.QStaticPlugin): gen_qjsonobject_types.QJsonObject =
-  gen_qjsonobject_types.QJsonObject(h: fcQStaticPlugin_metaData(self.h))
+  gen_qjsonobject_types.QJsonObject(h: fcQStaticPlugin_metaData(self.h), owned: true)
 
 proc create*(T: type gen_qplugin_types.QStaticPlugin,
     fromVal: gen_qplugin_types.QStaticPlugin): gen_qplugin_types.QStaticPlugin =
-  let tmp = gen_qplugin_types.QStaticPlugin(h: fcQStaticPlugin_new(fromVal.h))
+  let tmp = gen_qplugin_types.QStaticPlugin(h: fcQStaticPlugin_new(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qplugin_types.QStaticPlugin) =
-  fcQStaticPlugin_delete(self.h)

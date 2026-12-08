@@ -45,7 +45,6 @@ proc fcQHttp1Configuration_numberOfConnectionsPerHost(self: pointer): int64 {.im
 proc fcQHttp1Configuration_swap(self: pointer, other: pointer): void {.importc: "QHttp1Configuration_swap".}
 proc fcQHttp1Configuration_new(): ptr cQHttp1Configuration {.importc: "QHttp1Configuration_new".}
 proc fcQHttp1Configuration_new2(fromVal: pointer): ptr cQHttp1Configuration {.importc: "QHttp1Configuration_new_from".}
-proc fcQHttp1Configuration_delete(self: pointer) {.importc: "QHttp1Configuration_delete".}
 
 proc operatorAssign*(self: gen_qhttp1configuration_types.QHttp1Configuration, fromVal: gen_qhttp1configuration_types.QHttp1Configuration): void =
   fcQHttp1Configuration_operatorAssign(self.h, fromVal.h)
@@ -60,11 +59,9 @@ proc swap*(self: gen_qhttp1configuration_types.QHttp1Configuration, other: gen_q
   fcQHttp1Configuration_swap(self.h, other.h)
 
 proc create*(T: type gen_qhttp1configuration_types.QHttp1Configuration): gen_qhttp1configuration_types.QHttp1Configuration =
-  let tmp = gen_qhttp1configuration_types.QHttp1Configuration(h: fcQHttp1Configuration_new())
+  let tmp = gen_qhttp1configuration_types.QHttp1Configuration(h: fcQHttp1Configuration_new(), owned: true)
   tmp
 proc create*(T: type gen_qhttp1configuration_types.QHttp1Configuration,
     fromVal: gen_qhttp1configuration_types.QHttp1Configuration): gen_qhttp1configuration_types.QHttp1Configuration =
-  let tmp = gen_qhttp1configuration_types.QHttp1Configuration(h: fcQHttp1Configuration_new2(fromVal.h))
+  let tmp = gen_qhttp1configuration_types.QHttp1Configuration(h: fcQHttp1Configuration_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qhttp1configuration_types.QHttp1Configuration) =
-  fcQHttp1Configuration_delete(self.h)

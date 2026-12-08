@@ -78,10 +78,9 @@ proc fcQWebEngineExtensionManager_protectedbase_senderSignalIndex(self: pointer)
 proc fcQWebEngineExtensionManager_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QWebEngineExtensionManager_protectedbase_receivers".}
 proc fcQWebEngineExtensionManager_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QWebEngineExtensionManager_protectedbase_isSignalConnected".}
 proc fcQWebEngineExtensionManager_staticMetaObject(): pointer {.importc: "QWebEngineExtensionManager_staticMetaObject".}
-proc fcQWebEngineExtensionManager_delete(self: pointer) {.importc: "QWebEngineExtensionManager_delete".}
 
 proc metaObject*(self: gen_qwebengineextensionmanager_types.QWebEngineExtensionManager): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineExtensionManager_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineExtensionManager_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qwebengineextensionmanager_types.QWebEngineExtensionManager, param1: cstring): pointer =
   fcQWebEngineExtensionManager_metacast(self.h, param1)
@@ -121,7 +120,7 @@ proc extensions*(self: gen_qwebengineextensionmanager_types.QWebEngineExtensionM
   var vx_ret = newSeq[gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: v_outCast[i])
+    vx_ret[i] = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -131,7 +130,7 @@ proc loadFinished*(self: gen_qwebengineextensionmanager_types.QWebEngineExtensio
 type QWebEngineExtensionManagerloadFinishedSlot* = proc(extension: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo)
 proc fcQWebEngineExtensionManager_slot_callback_loadFinished(slot: int, extension: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebEngineExtensionManagerloadFinishedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: extension)
+  let slotval1 = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: extension, owned: false)
 
   nimfunc[](slotval1)
 
@@ -151,7 +150,7 @@ proc installFinished*(self: gen_qwebengineextensionmanager_types.QWebEngineExten
 type QWebEngineExtensionManagerinstallFinishedSlot* = proc(extension: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo)
 proc fcQWebEngineExtensionManager_slot_callback_installFinished(slot: int, extension: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebEngineExtensionManagerinstallFinishedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: extension)
+  let slotval1 = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: extension, owned: false)
 
   nimfunc[](slotval1)
 
@@ -171,7 +170,7 @@ proc unloadFinished*(self: gen_qwebengineextensionmanager_types.QWebEngineExtens
 type QWebEngineExtensionManagerunloadFinishedSlot* = proc(extension: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo)
 proc fcQWebEngineExtensionManager_slot_callback_unloadFinished(slot: int, extension: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebEngineExtensionManagerunloadFinishedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: extension)
+  let slotval1 = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: extension, owned: false)
 
   nimfunc[](slotval1)
 
@@ -191,7 +190,7 @@ proc uninstallFinished*(self: gen_qwebengineextensionmanager_types.QWebEngineExt
 type QWebEngineExtensionManageruninstallFinishedSlot* = proc(extension: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo)
 proc fcQWebEngineExtensionManager_slot_callback_uninstallFinished(slot: int, extension: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebEngineExtensionManageruninstallFinishedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: extension)
+  let slotval1 = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: extension, owned: false)
 
   nimfunc[](slotval1)
 
@@ -218,7 +217,7 @@ proc tr*(_: type gen_qwebengineextensionmanager_types.QWebEngineExtensionManager
   vx_ret
 
 proc sender*(self: gen_qwebengineextensionmanager_types.QWebEngineExtensionManager): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQWebEngineExtensionManager_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQWebEngineExtensionManager_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qwebengineextensionmanager_types.QWebEngineExtensionManager): cint =
   fcQWebEngineExtensionManager_protectedbase_senderSignalIndex(self.h)
@@ -231,5 +230,3 @@ proc isSignalConnected*(self: gen_qwebengineextensionmanager_types.QWebEngineExt
 
 proc staticMetaObject*(_: type gen_qwebengineextensionmanager_types.QWebEngineExtensionManager): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineExtensionManager_staticMetaObject())
-proc delete*(self: gen_qwebengineextensionmanager_types.QWebEngineExtensionManager) =
-  fcQWebEngineExtensionManager_delete(self.h)

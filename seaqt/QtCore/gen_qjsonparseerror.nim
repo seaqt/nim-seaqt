@@ -61,7 +61,6 @@ proc fcQJsonParseError_errorString(self: pointer): struct_seaqt_string {.importc
 proc fcQJsonParseError_error(self: pointer): cint {.importc: "QJsonParseError_error".}
 proc fcQJsonParseError_setError(self: pointer, error: cint): void {.importc: "QJsonParseError_setError".}
 proc fcQJsonParseError_new(): ptr cQJsonParseError {.importc: "QJsonParseError_new".}
-proc fcQJsonParseError_delete(self: pointer) {.importc: "QJsonParseError_delete".}
 
 proc errorString*(self: gen_qjsonparseerror_types.QJsonParseError): string =
   let v_ms = fcQJsonParseError_errorString(self.h)
@@ -76,7 +75,5 @@ proc setError*(self: gen_qjsonparseerror_types.QJsonParseError, error: cint): vo
   fcQJsonParseError_setError(self.h, cint(error))
 
 proc create*(T: type gen_qjsonparseerror_types.QJsonParseError): gen_qjsonparseerror_types.QJsonParseError =
-  let tmp = gen_qjsonparseerror_types.QJsonParseError(h: fcQJsonParseError_new())
+  let tmp = gen_qjsonparseerror_types.QJsonParseError(h: fcQJsonParseError_new(), owned: true)
   tmp
-proc delete*(self: gen_qjsonparseerror_types.QJsonParseError) =
-  fcQJsonParseError_delete(self.h)

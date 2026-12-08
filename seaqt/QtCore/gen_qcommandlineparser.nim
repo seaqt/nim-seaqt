@@ -94,7 +94,6 @@ proc fcQCommandLineParser_addPositionalArgumentNameDescriptionSyntax(self: point
 proc fcQCommandLineParser_showHelpExitCode(self: pointer, exitCode: cint): void {.importc: "QCommandLineParser_showHelp_exitCode".}
 proc fcQCommandLineParser_showMessageAndExitTypeMessageExitCode(typeVal: cint, message: struct_seaqt_string, exitCode: cint): void {.importc: "QCommandLineParser_showMessageAndExit_type_message_exitCode".}
 proc fcQCommandLineParser_new(): ptr cQCommandLineParser {.importc: "QCommandLineParser_new".}
-proc fcQCommandLineParser_delete(self: pointer) {.importc: "QCommandLineParser_delete".}
 
 proc tr*(_: type gen_qcommandlineparser_types.QCommandLineParser, sourceText: cstring): string =
   let v_ms = fcQCommandLineParser_trSourceText(sourceText)
@@ -119,10 +118,10 @@ proc addOptions*(self: gen_qcommandlineparser_types.QCommandLineParser, options:
   fcQCommandLineParser_addOptions(self.h, struct_seaqt_array(len: csize_t(len(options)), data: if len(options) == 0: nil else: addr(options_CArray[0])))
 
 proc addVersionOption*(self: gen_qcommandlineparser_types.QCommandLineParser): gen_qcommandlineoption_types.QCommandLineOption =
-  gen_qcommandlineoption_types.QCommandLineOption(h: fcQCommandLineParser_addVersionOption(self.h))
+  gen_qcommandlineoption_types.QCommandLineOption(h: fcQCommandLineParser_addVersionOption(self.h), owned: true)
 
 proc addHelpOption*(self: gen_qcommandlineparser_types.QCommandLineParser): gen_qcommandlineoption_types.QCommandLineOption =
-  gen_qcommandlineoption_types.QCommandLineOption(h: fcQCommandLineParser_addHelpOption(self.h))
+  gen_qcommandlineoption_types.QCommandLineOption(h: fcQCommandLineParser_addHelpOption(self.h), owned: true)
 
 proc setApplicationDescription*(self: gen_qcommandlineparser_types.QCommandLineParser, description: openArray[char]): void =
   fcQCommandLineParser_setApplicationDescription(self.h, struct_seaqt_string(data: if len(description) > 0: addr description[0] else: nil, len: csize_t(len(description))))
@@ -277,7 +276,5 @@ proc showMessageAndExit*(_: type gen_qcommandlineparser_types.QCommandLineParser
   fcQCommandLineParser_showMessageAndExitTypeMessageExitCode(cint(typeVal), struct_seaqt_string(data: if len(message) > 0: addr message[0] else: nil, len: csize_t(len(message))), exitCode)
 
 proc create*(T: type gen_qcommandlineparser_types.QCommandLineParser): gen_qcommandlineparser_types.QCommandLineParser =
-  let tmp = gen_qcommandlineparser_types.QCommandLineParser(h: fcQCommandLineParser_new())
+  let tmp = gen_qcommandlineparser_types.QCommandLineParser(h: fcQCommandLineParser_new(), owned: true)
   tmp
-proc delete*(self: gen_qcommandlineparser_types.QCommandLineParser) =
-  fcQCommandLineParser_delete(self.h)

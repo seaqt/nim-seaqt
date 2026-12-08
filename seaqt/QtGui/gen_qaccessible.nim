@@ -157,7 +157,6 @@ proc fcQAccessibleTextInterface_virtualbase_textBeforeOffset(self: pointer, offs
 proc fcQAccessibleTextInterface_virtualbase_textAfterOffset(self: pointer, offset: cint, boundaryType: cint, startOffset: ptr cint, endOffset: ptr cint): struct_seaqt_string {.importc: "QAccessibleTextInterface_virtualbase_textAfterOffset".}
 proc fcQAccessibleTextInterface_virtualbase_textAtOffset(self: pointer, offset: cint, boundaryType: cint, startOffset: ptr cint, endOffset: ptr cint): struct_seaqt_string {.importc: "QAccessibleTextInterface_virtualbase_textAtOffset".}
 proc fcQAccessibleTextInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleTextInterface {.importc: "QAccessibleTextInterface_new".}
-proc fcQAccessibleTextInterface_delete(self: pointer) {.importc: "QAccessibleTextInterface_delete".}
 proc fcQAccessibleEditableTextInterface_deleteText(self: pointer, startOffset: cint, endOffset: cint): void {.importc: "QAccessibleEditableTextInterface_deleteText".}
 proc fcQAccessibleEditableTextInterface_insertText(self: pointer, offset: cint, text: struct_seaqt_string): void {.importc: "QAccessibleEditableTextInterface_insertText".}
 proc fcQAccessibleEditableTextInterface_replaceText(self: pointer, startOffset: cint, endOffset: cint, text: struct_seaqt_string): void {.importc: "QAccessibleEditableTextInterface_replaceText".}
@@ -170,7 +169,6 @@ type cQAccessibleEditableTextInterfaceVTable {.pure.} = object
   insertText*: proc(self: pointer, offset: cint, text: struct_seaqt_string): void {.cdecl, raises: [], gcsafe.}
   replaceText*: proc(self: pointer, startOffset: cint, endOffset: cint, text: struct_seaqt_string): void {.cdecl, raises: [], gcsafe.}
 proc fcQAccessibleEditableTextInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleEditableTextInterface {.importc: "QAccessibleEditableTextInterface_new".}
-proc fcQAccessibleEditableTextInterface_delete(self: pointer) {.importc: "QAccessibleEditableTextInterface_delete".}
 proc fcQAccessibleValueInterface_currentValue(self: pointer): pointer {.importc: "QAccessibleValueInterface_currentValue".}
 proc fcQAccessibleValueInterface_setCurrentValue(self: pointer, value: pointer): void {.importc: "QAccessibleValueInterface_setCurrentValue".}
 proc fcQAccessibleValueInterface_maximumValue(self: pointer): pointer {.importc: "QAccessibleValueInterface_maximumValue".}
@@ -187,7 +185,6 @@ type cQAccessibleValueInterfaceVTable {.pure.} = object
   minimumValue*: proc(self: pointer): pointer {.cdecl, raises: [], gcsafe.}
   minimumStepSize*: proc(self: pointer): pointer {.cdecl, raises: [], gcsafe.}
 proc fcQAccessibleValueInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleValueInterface {.importc: "QAccessibleValueInterface_new".}
-proc fcQAccessibleValueInterface_delete(self: pointer) {.importc: "QAccessibleValueInterface_delete".}
 proc fcQAccessibleTableCellInterface_isSelected(self: pointer): bool {.importc: "QAccessibleTableCellInterface_isSelected".}
 proc fcQAccessibleTableCellInterface_columnHeaderCells(self: pointer): struct_seaqt_array {.importc: "QAccessibleTableCellInterface_columnHeaderCells".}
 proc fcQAccessibleTableCellInterface_rowHeaderCells(self: pointer): struct_seaqt_array {.importc: "QAccessibleTableCellInterface_rowHeaderCells".}
@@ -210,7 +207,6 @@ type cQAccessibleTableCellInterfaceVTable {.pure.} = object
   rowExtent*: proc(self: pointer): cint {.cdecl, raises: [], gcsafe.}
   table*: proc(self: pointer): pointer {.cdecl, raises: [], gcsafe.}
 proc fcQAccessibleTableCellInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleTableCellInterface {.importc: "QAccessibleTableCellInterface_new".}
-proc fcQAccessibleTableCellInterface_delete(self: pointer) {.importc: "QAccessibleTableCellInterface_delete".}
 proc fcQAccessibleTableInterface_caption(self: pointer): pointer {.importc: "QAccessibleTableInterface_caption".}
 proc fcQAccessibleTableInterface_summary(self: pointer): pointer {.importc: "QAccessibleTableInterface_summary".}
 proc fcQAccessibleTableInterface_cellAt(self: pointer, row: cint, column: cint): pointer {.importc: "QAccessibleTableInterface_cellAt".}
@@ -257,7 +253,6 @@ type cQAccessibleTableInterfaceVTable {.pure.} = object
   unselectColumn*: proc(self: pointer, column: cint): bool {.cdecl, raises: [], gcsafe.}
   modelChange*: proc(self: pointer, event: pointer): void {.cdecl, raises: [], gcsafe.}
 proc fcQAccessibleTableInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleTableInterface {.importc: "QAccessibleTableInterface_new".}
-proc fcQAccessibleTableInterface_delete(self: pointer) {.importc: "QAccessibleTableInterface_delete".}
 proc fcQAccessibleActionInterface_trSourceText(sourceText: cstring): struct_seaqt_string {.importc: "QAccessibleActionInterface_tr_sourceText".}
 proc fcQAccessibleActionInterface_actionNames(self: pointer): struct_seaqt_array {.importc: "QAccessibleActionInterface_actionNames".}
 proc fcQAccessibleActionInterface_localizedActionName(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QAccessibleActionInterface_localizedActionName".}
@@ -292,7 +287,6 @@ type cQAccessibleActionInterfaceVTable {.pure.} = object
 proc fcQAccessibleActionInterface_virtualbase_localizedActionName(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QAccessibleActionInterface_virtualbase_localizedActionName".}
 proc fcQAccessibleActionInterface_virtualbase_localizedActionDescription(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QAccessibleActionInterface_virtualbase_localizedActionDescription".}
 proc fcQAccessibleActionInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleActionInterface {.importc: "QAccessibleActionInterface_new".}
-proc fcQAccessibleActionInterface_delete(self: pointer) {.importc: "QAccessibleActionInterface_delete".}
 proc fcQAccessibleImageInterface_imageDescription(self: pointer): struct_seaqt_string {.importc: "QAccessibleImageInterface_imageDescription".}
 proc fcQAccessibleImageInterface_imageSize(self: pointer): pointer {.importc: "QAccessibleImageInterface_imageSize".}
 proc fcQAccessibleImageInterface_imagePosition(self: pointer): pointer {.importc: "QAccessibleImageInterface_imagePosition".}
@@ -305,7 +299,6 @@ type cQAccessibleImageInterfaceVTable {.pure.} = object
   imageSize*: proc(self: pointer): pointer {.cdecl, raises: [], gcsafe.}
   imagePosition*: proc(self: pointer): pointer {.cdecl, raises: [], gcsafe.}
 proc fcQAccessibleImageInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleImageInterface {.importc: "QAccessibleImageInterface_new".}
-proc fcQAccessibleImageInterface_delete(self: pointer) {.importc: "QAccessibleImageInterface_delete".}
 proc fcQAccessibleHyperlinkInterface_anchor(self: pointer): struct_seaqt_string {.importc: "QAccessibleHyperlinkInterface_anchor".}
 proc fcQAccessibleHyperlinkInterface_anchorTarget(self: pointer): struct_seaqt_string {.importc: "QAccessibleHyperlinkInterface_anchorTarget".}
 proc fcQAccessibleHyperlinkInterface_startIndex(self: pointer): cint {.importc: "QAccessibleHyperlinkInterface_startIndex".}
@@ -322,7 +315,6 @@ type cQAccessibleHyperlinkInterfaceVTable {.pure.} = object
   endIndex*: proc(self: pointer): cint {.cdecl, raises: [], gcsafe.}
   isValid*: proc(self: pointer): bool {.cdecl, raises: [], gcsafe.}
 proc fcQAccessibleHyperlinkInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleHyperlinkInterface {.importc: "QAccessibleHyperlinkInterface_new".}
-proc fcQAccessibleHyperlinkInterface_delete(self: pointer) {.importc: "QAccessibleHyperlinkInterface_delete".}
 proc fcQAccessibleSelectionInterface_selectedItemCount(self: pointer): cint {.importc: "QAccessibleSelectionInterface_selectedItemCount".}
 proc fcQAccessibleSelectionInterface_selectedItems(self: pointer): struct_seaqt_array {.importc: "QAccessibleSelectionInterface_selectedItems".}
 proc fcQAccessibleSelectionInterface_selectedItem(self: pointer, selectionIndex: cint): pointer {.importc: "QAccessibleSelectionInterface_selectedItem".}
@@ -347,7 +339,6 @@ type cQAccessibleSelectionInterfaceVTable {.pure.} = object
 proc fcQAccessibleSelectionInterface_virtualbase_selectedItem(self: pointer, selectionIndex: cint): pointer {.importc: "QAccessibleSelectionInterface_virtualbase_selectedItem".}
 proc fcQAccessibleSelectionInterface_virtualbase_isSelected(self: pointer, childItem: pointer): bool {.importc: "QAccessibleSelectionInterface_virtualbase_isSelected".}
 proc fcQAccessibleSelectionInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleSelectionInterface {.importc: "QAccessibleSelectionInterface_new".}
-proc fcQAccessibleSelectionInterface_delete(self: pointer) {.importc: "QAccessibleSelectionInterface_delete".}
 proc fcQAccessibleAttributesInterface_attributeKeys(self: pointer): struct_seaqt_array {.importc: "QAccessibleAttributesInterface_attributeKeys".}
 proc fcQAccessibleAttributesInterface_attributeValue(self: pointer, key: cint): pointer {.importc: "QAccessibleAttributesInterface_attributeValue".}
 proc fcQAccessibleAttributesInterface_vdata(self: pointer): ptr pointer {.importc: "QAccessibleAttributesInterface_vdata".}
@@ -358,7 +349,6 @@ type cQAccessibleAttributesInterfaceVTable {.pure.} = object
   attributeKeys*: proc(self: pointer): struct_seaqt_array {.cdecl, raises: [], gcsafe.}
   attributeValue*: proc(self: pointer, key: cint): pointer {.cdecl, raises: [], gcsafe.}
 proc fcQAccessibleAttributesInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleAttributesInterface {.importc: "QAccessibleAttributesInterface_new".}
-proc fcQAccessibleAttributesInterface_delete(self: pointer) {.importc: "QAccessibleAttributesInterface_delete".}
 proc fcQAccessibleViewportInterface_contentSize(self: pointer): pointer {.importc: "QAccessibleViewportInterface_contentSize".}
 proc fcQAccessibleViewportInterface_position(self: pointer): pointer {.importc: "QAccessibleViewportInterface_position".}
 proc fcQAccessibleViewportInterface_viewportSize(self: pointer): pointer {.importc: "QAccessibleViewportInterface_viewportSize".}
@@ -375,7 +365,6 @@ type cQAccessibleViewportInterfaceVTable {.pure.} = object
   isIndexed*: proc(self: pointer): bool {.cdecl, raises: [], gcsafe.}
   setPosition*: proc(self: pointer, position: pointer): void {.cdecl, raises: [], gcsafe.}
 proc fcQAccessibleViewportInterface_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibleViewportInterface {.importc: "QAccessibleViewportInterface_new".}
-proc fcQAccessibleViewportInterface_delete(self: pointer) {.importc: "QAccessibleViewportInterface_delete".}
 proc fcQAccessibleEvent_typeX(self: pointer): cint {.importc: "QAccessibleEvent_type".}
 proc fcQAccessibleEvent_objectX(self: pointer): pointer {.importc: "QAccessibleEvent_object".}
 proc fcQAccessibleEvent_uniqueId(self: pointer): cuint {.importc: "QAccessibleEvent_uniqueId".}
@@ -391,7 +380,6 @@ type cQAccessibleEventVTable {.pure.} = object
 proc fcQAccessibleEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, typ: cint): ptr cQAccessibleEvent {.importc: "QAccessibleEvent_new_obj_typ".}
 proc fcQAccessibleEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, typ: cint): ptr cQAccessibleEvent {.importc: "QAccessibleEvent_new_iface_typ".}
-proc fcQAccessibleEvent_delete(self: pointer) {.importc: "QAccessibleEvent_delete".}
 proc fcQAccessibleStateChangeEvent_changedStates(self: pointer): pointer {.importc: "QAccessibleStateChangeEvent_changedStates".}
 proc fcQAccessibleStateChangeEvent_vdata(self: pointer): ptr pointer {.importc: "QAccessibleStateChangeEvent_vdata".}
 proc fvdata_cQAccessibleStateChangeEvent(self: pointer): pointer {.importc: "vdata_QAccessibleStateChangeEvent".}
@@ -402,7 +390,6 @@ type cQAccessibleStateChangeEventVTable {.pure.} = object
 proc fcQAccessibleStateChangeEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleStateChangeEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleStateChangeEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, state: pointer): ptr cQAccessibleStateChangeEvent {.importc: "QAccessibleStateChangeEvent_new_obj_state".}
 proc fcQAccessibleStateChangeEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, state: pointer): ptr cQAccessibleStateChangeEvent {.importc: "QAccessibleStateChangeEvent_new_iface_state".}
-proc fcQAccessibleStateChangeEvent_delete(self: pointer) {.importc: "QAccessibleStateChangeEvent_delete".}
 proc fcQAccessibleTextCursorEvent_setCursorPosition(self: pointer, position: cint): void {.importc: "QAccessibleTextCursorEvent_setCursorPosition".}
 proc fcQAccessibleTextCursorEvent_cursorPosition(self: pointer): cint {.importc: "QAccessibleTextCursorEvent_cursorPosition".}
 proc fcQAccessibleTextCursorEvent_vdata(self: pointer): ptr pointer {.importc: "QAccessibleTextCursorEvent_vdata".}
@@ -414,7 +401,6 @@ type cQAccessibleTextCursorEventVTable {.pure.} = object
 proc fcQAccessibleTextCursorEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleTextCursorEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleTextCursorEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, cursorPos: cint): ptr cQAccessibleTextCursorEvent {.importc: "QAccessibleTextCursorEvent_new_obj_cursorPos".}
 proc fcQAccessibleTextCursorEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, cursorPos: cint): ptr cQAccessibleTextCursorEvent {.importc: "QAccessibleTextCursorEvent_new_iface_cursorPos".}
-proc fcQAccessibleTextCursorEvent_delete(self: pointer) {.importc: "QAccessibleTextCursorEvent_delete".}
 proc fcQAccessibleTextSelectionEvent_setSelection(self: pointer, start: cint, endVal: cint): void {.importc: "QAccessibleTextSelectionEvent_setSelection".}
 proc fcQAccessibleTextSelectionEvent_selectionStart(self: pointer): cint {.importc: "QAccessibleTextSelectionEvent_selectionStart".}
 proc fcQAccessibleTextSelectionEvent_selectionEnd(self: pointer): cint {.importc: "QAccessibleTextSelectionEvent_selectionEnd".}
@@ -427,7 +413,6 @@ type cQAccessibleTextSelectionEventVTable {.pure.} = object
 proc fcQAccessibleTextSelectionEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleTextSelectionEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleTextSelectionEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, start: cint, endVal: cint): ptr cQAccessibleTextSelectionEvent {.importc: "QAccessibleTextSelectionEvent_new_obj_start_end".}
 proc fcQAccessibleTextSelectionEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, start: cint, endVal: cint): ptr cQAccessibleTextSelectionEvent {.importc: "QAccessibleTextSelectionEvent_new_iface_start_end".}
-proc fcQAccessibleTextSelectionEvent_delete(self: pointer) {.importc: "QAccessibleTextSelectionEvent_delete".}
 proc fcQAccessibleTextInsertEvent_textInserted(self: pointer): struct_seaqt_string {.importc: "QAccessibleTextInsertEvent_textInserted".}
 proc fcQAccessibleTextInsertEvent_changePosition(self: pointer): cint {.importc: "QAccessibleTextInsertEvent_changePosition".}
 proc fcQAccessibleTextInsertEvent_vdata(self: pointer): ptr pointer {.importc: "QAccessibleTextInsertEvent_vdata".}
@@ -439,7 +424,6 @@ type cQAccessibleTextInsertEventVTable {.pure.} = object
 proc fcQAccessibleTextInsertEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleTextInsertEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleTextInsertEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, position: cint, text: struct_seaqt_string): ptr cQAccessibleTextInsertEvent {.importc: "QAccessibleTextInsertEvent_new_obj_position_text".}
 proc fcQAccessibleTextInsertEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, position: cint, text: struct_seaqt_string): ptr cQAccessibleTextInsertEvent {.importc: "QAccessibleTextInsertEvent_new_iface_position_text".}
-proc fcQAccessibleTextInsertEvent_delete(self: pointer) {.importc: "QAccessibleTextInsertEvent_delete".}
 proc fcQAccessibleTextRemoveEvent_textRemoved(self: pointer): struct_seaqt_string {.importc: "QAccessibleTextRemoveEvent_textRemoved".}
 proc fcQAccessibleTextRemoveEvent_changePosition(self: pointer): cint {.importc: "QAccessibleTextRemoveEvent_changePosition".}
 proc fcQAccessibleTextRemoveEvent_vdata(self: pointer): ptr pointer {.importc: "QAccessibleTextRemoveEvent_vdata".}
@@ -451,7 +435,6 @@ type cQAccessibleTextRemoveEventVTable {.pure.} = object
 proc fcQAccessibleTextRemoveEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleTextRemoveEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleTextRemoveEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, position: cint, text: struct_seaqt_string): ptr cQAccessibleTextRemoveEvent {.importc: "QAccessibleTextRemoveEvent_new_obj_position_text".}
 proc fcQAccessibleTextRemoveEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, position: cint, text: struct_seaqt_string): ptr cQAccessibleTextRemoveEvent {.importc: "QAccessibleTextRemoveEvent_new_iface_position_text".}
-proc fcQAccessibleTextRemoveEvent_delete(self: pointer) {.importc: "QAccessibleTextRemoveEvent_delete".}
 proc fcQAccessibleTextUpdateEvent_textRemoved(self: pointer): struct_seaqt_string {.importc: "QAccessibleTextUpdateEvent_textRemoved".}
 proc fcQAccessibleTextUpdateEvent_textInserted(self: pointer): struct_seaqt_string {.importc: "QAccessibleTextUpdateEvent_textInserted".}
 proc fcQAccessibleTextUpdateEvent_changePosition(self: pointer): cint {.importc: "QAccessibleTextUpdateEvent_changePosition".}
@@ -464,7 +447,6 @@ type cQAccessibleTextUpdateEventVTable {.pure.} = object
 proc fcQAccessibleTextUpdateEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleTextUpdateEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleTextUpdateEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, position: cint, oldText: struct_seaqt_string, text: struct_seaqt_string): ptr cQAccessibleTextUpdateEvent {.importc: "QAccessibleTextUpdateEvent_new_obj_position_oldText_text".}
 proc fcQAccessibleTextUpdateEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, position: cint, oldText: struct_seaqt_string, text: struct_seaqt_string): ptr cQAccessibleTextUpdateEvent {.importc: "QAccessibleTextUpdateEvent_new_iface_position_oldText_text".}
-proc fcQAccessibleTextUpdateEvent_delete(self: pointer) {.importc: "QAccessibleTextUpdateEvent_delete".}
 proc fcQAccessibleValueChangeEvent_setValue(self: pointer, val: pointer): void {.importc: "QAccessibleValueChangeEvent_setValue".}
 proc fcQAccessibleValueChangeEvent_value(self: pointer): pointer {.importc: "QAccessibleValueChangeEvent_value".}
 proc fcQAccessibleValueChangeEvent_vdata(self: pointer): ptr pointer {.importc: "QAccessibleValueChangeEvent_vdata".}
@@ -476,7 +458,6 @@ type cQAccessibleValueChangeEventVTable {.pure.} = object
 proc fcQAccessibleValueChangeEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleValueChangeEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleValueChangeEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, val: pointer): ptr cQAccessibleValueChangeEvent {.importc: "QAccessibleValueChangeEvent_new_obj_val".}
 proc fcQAccessibleValueChangeEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, val: pointer): ptr cQAccessibleValueChangeEvent {.importc: "QAccessibleValueChangeEvent_new_iface_val".}
-proc fcQAccessibleValueChangeEvent_delete(self: pointer) {.importc: "QAccessibleValueChangeEvent_delete".}
 proc fcQAccessibleTableModelChangeEvent_setModelChangeType(self: pointer, changeType: cint): void {.importc: "QAccessibleTableModelChangeEvent_setModelChangeType".}
 proc fcQAccessibleTableModelChangeEvent_modelChangeType(self: pointer): cint {.importc: "QAccessibleTableModelChangeEvent_modelChangeType".}
 proc fcQAccessibleTableModelChangeEvent_setFirstRow(self: pointer, row: cint): void {.importc: "QAccessibleTableModelChangeEvent_setFirstRow".}
@@ -496,7 +477,6 @@ type cQAccessibleTableModelChangeEventVTable {.pure.} = object
 proc fcQAccessibleTableModelChangeEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleTableModelChangeEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleTableModelChangeEvent_new(vtbl: pointer, vdata: csize_t, obj: pointer, changeType: cint): ptr cQAccessibleTableModelChangeEvent {.importc: "QAccessibleTableModelChangeEvent_new_obj_changeType".}
 proc fcQAccessibleTableModelChangeEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, changeType: cint): ptr cQAccessibleTableModelChangeEvent {.importc: "QAccessibleTableModelChangeEvent_new_iface_changeType".}
-proc fcQAccessibleTableModelChangeEvent_delete(self: pointer) {.importc: "QAccessibleTableModelChangeEvent_delete".}
 proc fcQAccessibleAnnouncementEvent_message(self: pointer): struct_seaqt_string {.importc: "QAccessibleAnnouncementEvent_message".}
 proc fcQAccessibleAnnouncementEvent_politeness(self: pointer): cint {.importc: "QAccessibleAnnouncementEvent_politeness".}
 proc fcQAccessibleAnnouncementEvent_setPoliteness(self: pointer, politeness: cint): void {.importc: "QAccessibleAnnouncementEvent_setPoliteness".}
@@ -509,28 +489,27 @@ type cQAccessibleAnnouncementEventVTable {.pure.} = object
 proc fcQAccessibleAnnouncementEvent_virtualbase_accessibleInterface(self: pointer): pointer {.importc: "QAccessibleAnnouncementEvent_virtualbase_accessibleInterface".}
 proc fcQAccessibleAnnouncementEvent_new(vtbl: pointer, vdata: csize_t, objectVal: pointer, message: struct_seaqt_string): ptr cQAccessibleAnnouncementEvent {.importc: "QAccessibleAnnouncementEvent_new_object_message".}
 proc fcQAccessibleAnnouncementEvent_new2(vtbl: pointer, vdata: csize_t, iface: pointer, message: struct_seaqt_string): ptr cQAccessibleAnnouncementEvent {.importc: "QAccessibleAnnouncementEvent_new_iface_message".}
-proc fcQAccessibleAnnouncementEvent_delete(self: pointer) {.importc: "QAccessibleAnnouncementEvent_delete".}
 
 proc isValid*(self: gen_qaccessible_types.QAccessibleInterface): bool =
   fcQAccessibleInterface_isValid(self.h)
 
 proc objectX*(self: gen_qaccessible_types.QAccessibleInterface): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQAccessibleInterface_objectX(self.h))
+  gen_qobject_types.QObject(h: fcQAccessibleInterface_objectX(self.h), owned: false)
 
 proc window*(self: gen_qaccessible_types.QAccessibleInterface): gen_qwindow_types.QWindow =
-  gen_qwindow_types.QWindow(h: fcQAccessibleInterface_window(self.h))
+  gen_qwindow_types.QWindow(h: fcQAccessibleInterface_window(self.h), owned: false)
 
 proc focusChild*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleInterface_focusChild(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleInterface_focusChild(self.h), owned: false)
 
 proc childAt*(self: gen_qaccessible_types.QAccessibleInterface, x: cint, y: cint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleInterface_childAt(self.h, x, y))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleInterface_childAt(self.h, x, y), owned: false)
 
 proc parent*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleInterface_parent(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleInterface_parent(self.h), owned: false)
 
 proc child*(self: gen_qaccessible_types.QAccessibleInterface, index: cint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleInterface_child(self.h, index))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleInterface_child(self.h, index), owned: false)
 
 proc childCount*(self: gen_qaccessible_types.QAccessibleInterface): cint =
   fcQAccessibleInterface_childCount(self.h)
@@ -548,52 +527,52 @@ proc setText*(self: gen_qaccessible_types.QAccessibleInterface, t: cint, text: o
   fcQAccessibleInterface_setText(self.h, cint(t), struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))))
 
 proc rect*(self: gen_qaccessible_types.QAccessibleInterface): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQAccessibleInterface_rect(self.h))
+  gen_qrect_types.QRect(h: fcQAccessibleInterface_rect(self.h), owned: true)
 
 proc role*(self: gen_qaccessible_types.QAccessibleInterface): cint =
   cint(fcQAccessibleInterface_role(self.h))
 
 proc state*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_base_types.QAccessibleState =
-  gen_qaccessible_base_types.QAccessibleState(h: fcQAccessibleInterface_state(self.h))
+  gen_qaccessible_base_types.QAccessibleState(h: fcQAccessibleInterface_state(self.h), owned: true)
 
 proc foregroundColor*(self: gen_qaccessible_types.QAccessibleInterface): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQAccessibleInterface_foregroundColor(self.h))
+  gen_qcolor_types.QColor(h: fcQAccessibleInterface_foregroundColor(self.h), owned: true)
 
 proc backgroundColor*(self: gen_qaccessible_types.QAccessibleInterface): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQAccessibleInterface_backgroundColor(self.h))
+  gen_qcolor_types.QColor(h: fcQAccessibleInterface_backgroundColor(self.h), owned: true)
 
 proc textInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleTextInterface =
-  gen_qaccessible_types.QAccessibleTextInterface(h: fcQAccessibleInterface_textInterface(self.h))
+  gen_qaccessible_types.QAccessibleTextInterface(h: fcQAccessibleInterface_textInterface(self.h), owned: false)
 
 proc editableTextInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleEditableTextInterface =
-  gen_qaccessible_types.QAccessibleEditableTextInterface(h: fcQAccessibleInterface_editableTextInterface(self.h))
+  gen_qaccessible_types.QAccessibleEditableTextInterface(h: fcQAccessibleInterface_editableTextInterface(self.h), owned: false)
 
 proc valueInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleValueInterface =
-  gen_qaccessible_types.QAccessibleValueInterface(h: fcQAccessibleInterface_valueInterface(self.h))
+  gen_qaccessible_types.QAccessibleValueInterface(h: fcQAccessibleInterface_valueInterface(self.h), owned: false)
 
 proc actionInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleActionInterface =
-  gen_qaccessible_types.QAccessibleActionInterface(h: fcQAccessibleInterface_actionInterface(self.h))
+  gen_qaccessible_types.QAccessibleActionInterface(h: fcQAccessibleInterface_actionInterface(self.h), owned: false)
 
 proc imageInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleImageInterface =
-  gen_qaccessible_types.QAccessibleImageInterface(h: fcQAccessibleInterface_imageInterface(self.h))
+  gen_qaccessible_types.QAccessibleImageInterface(h: fcQAccessibleInterface_imageInterface(self.h), owned: false)
 
 proc tableInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleTableInterface =
-  gen_qaccessible_types.QAccessibleTableInterface(h: fcQAccessibleInterface_tableInterface(self.h))
+  gen_qaccessible_types.QAccessibleTableInterface(h: fcQAccessibleInterface_tableInterface(self.h), owned: false)
 
 proc tableCellInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleTableCellInterface =
-  gen_qaccessible_types.QAccessibleTableCellInterface(h: fcQAccessibleInterface_tableCellInterface(self.h))
+  gen_qaccessible_types.QAccessibleTableCellInterface(h: fcQAccessibleInterface_tableCellInterface(self.h), owned: false)
 
 proc hyperlinkInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleHyperlinkInterface =
-  gen_qaccessible_types.QAccessibleHyperlinkInterface(h: fcQAccessibleInterface_hyperlinkInterface(self.h))
+  gen_qaccessible_types.QAccessibleHyperlinkInterface(h: fcQAccessibleInterface_hyperlinkInterface(self.h), owned: false)
 
 proc selectionInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleSelectionInterface =
-  gen_qaccessible_types.QAccessibleSelectionInterface(h: fcQAccessibleInterface_selectionInterface(self.h))
+  gen_qaccessible_types.QAccessibleSelectionInterface(h: fcQAccessibleInterface_selectionInterface(self.h), owned: false)
 
 proc attributesInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleAttributesInterface =
-  gen_qaccessible_types.QAccessibleAttributesInterface(h: fcQAccessibleInterface_attributesInterface(self.h))
+  gen_qaccessible_types.QAccessibleAttributesInterface(h: fcQAccessibleInterface_attributesInterface(self.h), owned: false)
 
 proc viewportInterface*(self: gen_qaccessible_types.QAccessibleInterface): gen_qaccessible_types.QAccessibleViewportInterface =
-  gen_qaccessible_types.QAccessibleViewportInterface(h: fcQAccessibleInterface_viewportInterface(self.h))
+  gen_qaccessible_types.QAccessibleViewportInterface(h: fcQAccessibleInterface_viewportInterface(self.h), owned: false)
 
 proc virtualHook*(self: gen_qaccessible_types.QAccessibleInterface, id: cint, data: pointer): void =
   fcQAccessibleInterface_virtualHook(self.h, id, data)
@@ -650,7 +629,7 @@ proc characterCount*(self: gen_qaccessible_types.QAccessibleTextInterface): cint
   fcQAccessibleTextInterface_characterCount(self.h)
 
 proc characterRect*(self: gen_qaccessible_types.QAccessibleTextInterface, offset: cint): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQAccessibleTextInterface_characterRect(self.h, offset))
+  gen_qrect_types.QRect(h: fcQAccessibleTextInterface_characterRect(self.h, offset), owned: true)
 
 proc offsetAtPoint*(self: gen_qaccessible_types.QAccessibleTextInterface, point: gen_qpoint_types.QPoint): cint =
   fcQAccessibleTextInterface_offsetAtPoint(self.h, point.h)
@@ -680,7 +659,8 @@ type QAccessibleTextInterfacecharacterRectProc* = proc(self: QAccessibleTextInte
 type QAccessibleTextInterfaceoffsetAtPointProc* = proc(self: QAccessibleTextInterface, point: gen_qpoint_types.QPoint): cint {.raises: [], gcsafe.}
 type QAccessibleTextInterfacescrollToSubstringProc* = proc(self: QAccessibleTextInterface, startIndex: cint, endIndex: cint): void {.raises: [], gcsafe.}
 type QAccessibleTextInterfaceattributesProc* = proc(self: QAccessibleTextInterface, offset: cint, startOffset: ptr cint, endOffset: ptr cint): string {.raises: [], gcsafe.}
-type QAccessibleTextInterfaceVTable* = object
+
+type QAccessibleTextInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTextInterfaceVTable
   selection*: QAccessibleTextInterfaceselectionProc
   selectionCount*: QAccessibleTextInterfaceselectionCountProc
@@ -822,12 +802,15 @@ proc fcQAccessibleTextInterface_vtable_callback_characterRect(self: pointer, off
   let self = QAccessibleTextInterface(h: self)
   let slotval1 = offset
   var virtualReturn = vtbl[].characterRect(self, slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleTextInterface_vtable_callback_offsetAtPoint(self: pointer, point: pointer): cint {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTextInterfaceVTable](fcQAccessibleTextInterface_vdata(self)[])
   let self = QAccessibleTextInterface(h: self)
-  let slotval1 = gen_qpoint_types.QPoint(h: point)
+  let slotval1 = gen_qpoint_types.QPoint(h: point, owned: false)
   var virtualReturn = vtbl[].offsetAtPoint(self, slotval1)
   virtualReturn
 
@@ -976,11 +959,14 @@ proc fcQAccessibleTextInterface_method_callback_characterRect(self: pointer, off
   let inst = cast[VirtualQAccessibleTextInterface](fcQAccessibleTextInterface_vdata(self)[])
   let slotval1 = offset
   var virtualReturn = inst.characterRect(slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleTextInterface_method_callback_offsetAtPoint(self: pointer, point: pointer): cint {.cdecl.} =
   let inst = cast[VirtualQAccessibleTextInterface](fcQAccessibleTextInterface_vdata(self)[])
-  let slotval1 = gen_qpoint_types.QPoint(h: point)
+  let slotval1 = gen_qpoint_types.QPoint(h: point, owned: false)
   var virtualReturn = inst.offsetAtPoint(slotval1)
   virtualReturn
 
@@ -1040,13 +1026,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextInterface,
     vtbl[].vtbl.scrollToSubstring = fcQAccessibleTextInterface_vtable_callback_scrollToSubstring
   if not isNil(vtbl[].attributes):
     vtbl[].vtbl.attributes = fcQAccessibleTextInterface_vtable_callback_attributes
-  let tmp = gen_qaccessible_types.QAccessibleTextInterface(h: fcQAccessibleTextInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleTextInterface(h: fcQAccessibleTextInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleTextInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTextInterface_mvtbl = cQAccessibleTextInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTextInterface()[])](self.fcQAccessibleTextInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   selection: fcQAccessibleTextInterface_method_callback_selection,
   selectionCount: fcQAccessibleTextInterface_method_callback_selectionCount,
@@ -1072,8 +1059,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextInterface,
   fcQAccessibleTextInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTextInterface) =
-  fcQAccessibleTextInterface_delete(self.h)
 proc deleteText*(self: gen_qaccessible_types.QAccessibleEditableTextInterface, startOffset: cint, endOffset: cint): void =
   fcQAccessibleEditableTextInterface_deleteText(self.h, startOffset, endOffset)
 
@@ -1086,7 +1071,8 @@ proc replaceText*(self: gen_qaccessible_types.QAccessibleEditableTextInterface, 
 type QAccessibleEditableTextInterfacedeleteTextProc* = proc(self: QAccessibleEditableTextInterface, startOffset: cint, endOffset: cint): void {.raises: [], gcsafe.}
 type QAccessibleEditableTextInterfaceinsertTextProc* = proc(self: QAccessibleEditableTextInterface, offset: cint, text: openArray[char]): void {.raises: [], gcsafe.}
 type QAccessibleEditableTextInterfacereplaceTextProc* = proc(self: QAccessibleEditableTextInterface, startOffset: cint, endOffset: cint, text: openArray[char]): void {.raises: [], gcsafe.}
-type QAccessibleEditableTextInterfaceVTable* = object
+
+type QAccessibleEditableTextInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleEditableTextInterfaceVTable
   deleteText*: QAccessibleEditableTextInterfacedeleteTextProc
   insertText*: QAccessibleEditableTextInterfaceinsertTextProc
@@ -1170,13 +1156,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleEditableTextInterface,
     vtbl[].vtbl.insertText = fcQAccessibleEditableTextInterface_vtable_callback_insertText
   if not isNil(vtbl[].replaceText):
     vtbl[].vtbl.replaceText = fcQAccessibleEditableTextInterface_vtable_callback_replaceText
-  let tmp = gen_qaccessible_types.QAccessibleEditableTextInterface(h: fcQAccessibleEditableTextInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleEditableTextInterface(h: fcQAccessibleEditableTextInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleEditableTextInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleEditableTextInterface_mvtbl = cQAccessibleEditableTextInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleEditableTextInterface()[])](self.fcQAccessibleEditableTextInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   deleteText: fcQAccessibleEditableTextInterface_method_callback_deleteText,
   insertText: fcQAccessibleEditableTextInterface_method_callback_insertText,
@@ -1189,29 +1176,28 @@ proc create*(T: type gen_qaccessible_types.QAccessibleEditableTextInterface,
   fcQAccessibleEditableTextInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleEditableTextInterface) =
-  fcQAccessibleEditableTextInterface_delete(self.h)
 proc currentValue*(self: gen_qaccessible_types.QAccessibleValueInterface): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_currentValue(self.h))
+  gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_currentValue(self.h), owned: true)
 
 proc setCurrentValue*(self: gen_qaccessible_types.QAccessibleValueInterface, value: gen_qvariant_types.QVariant): void =
   fcQAccessibleValueInterface_setCurrentValue(self.h, value.h)
 
 proc maximumValue*(self: gen_qaccessible_types.QAccessibleValueInterface): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_maximumValue(self.h))
+  gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_maximumValue(self.h), owned: true)
 
 proc minimumValue*(self: gen_qaccessible_types.QAccessibleValueInterface): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_minimumValue(self.h))
+  gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_minimumValue(self.h), owned: true)
 
 proc minimumStepSize*(self: gen_qaccessible_types.QAccessibleValueInterface): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_minimumStepSize(self.h))
+  gen_qvariant_types.QVariant(h: fcQAccessibleValueInterface_minimumStepSize(self.h), owned: true)
 
 type QAccessibleValueInterfacecurrentValueProc* = proc(self: QAccessibleValueInterface): gen_qvariant_types.QVariant {.raises: [], gcsafe.}
 type QAccessibleValueInterfacesetCurrentValueProc* = proc(self: QAccessibleValueInterface, value: gen_qvariant_types.QVariant): void {.raises: [], gcsafe.}
 type QAccessibleValueInterfacemaximumValueProc* = proc(self: QAccessibleValueInterface): gen_qvariant_types.QVariant {.raises: [], gcsafe.}
 type QAccessibleValueInterfaceminimumValueProc* = proc(self: QAccessibleValueInterface): gen_qvariant_types.QVariant {.raises: [], gcsafe.}
 type QAccessibleValueInterfaceminimumStepSizeProc* = proc(self: QAccessibleValueInterface): gen_qvariant_types.QVariant {.raises: [], gcsafe.}
-type QAccessibleValueInterfaceVTable* = object
+
+type QAccessibleValueInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleValueInterfaceVTable
   currentValue*: QAccessibleValueInterfacecurrentValueProc
   setCurrentValue*: QAccessibleValueInterfacesetCurrentValueProc
@@ -1224,31 +1210,43 @@ proc fcQAccessibleValueInterface_vtable_callback_currentValue(self: pointer): po
   let vtbl = cast[ptr QAccessibleValueInterfaceVTable](fcQAccessibleValueInterface_vdata(self)[])
   let self = QAccessibleValueInterface(h: self)
   var virtualReturn = vtbl[].currentValue(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleValueInterface_vtable_callback_setCurrentValue(self: pointer, value: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAccessibleValueInterfaceVTable](fcQAccessibleValueInterface_vdata(self)[])
   let self = QAccessibleValueInterface(h: self)
-  let slotval1 = gen_qvariant_types.QVariant(h: value)
+  let slotval1 = gen_qvariant_types.QVariant(h: value, owned: false)
   vtbl[].setCurrentValue(self, slotval1)
 
 proc fcQAccessibleValueInterface_vtable_callback_maximumValue(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleValueInterfaceVTable](fcQAccessibleValueInterface_vdata(self)[])
   let self = QAccessibleValueInterface(h: self)
   var virtualReturn = vtbl[].maximumValue(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleValueInterface_vtable_callback_minimumValue(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleValueInterfaceVTable](fcQAccessibleValueInterface_vdata(self)[])
   let self = QAccessibleValueInterface(h: self)
   var virtualReturn = vtbl[].minimumValue(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleValueInterface_vtable_callback_minimumStepSize(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleValueInterfaceVTable](fcQAccessibleValueInterface_vdata(self)[])
   let self = QAccessibleValueInterface(h: self)
   var virtualReturn = vtbl[].minimumStepSize(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleValueInterface* {.inheritable.} = ref object of QAccessibleValueInterface
   vtbl*: cQAccessibleValueInterfaceVTable
@@ -1267,27 +1265,39 @@ method minimumStepSize*(self: VirtualQAccessibleValueInterface): gen_qvariant_ty
 proc fcQAccessibleValueInterface_method_callback_currentValue(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleValueInterface](fcQAccessibleValueInterface_vdata(self)[])
   var virtualReturn = inst.currentValue()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleValueInterface_method_callback_setCurrentValue(self: pointer, value: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAccessibleValueInterface](fcQAccessibleValueInterface_vdata(self)[])
-  let slotval1 = gen_qvariant_types.QVariant(h: value)
+  let slotval1 = gen_qvariant_types.QVariant(h: value, owned: false)
   inst.setCurrentValue(slotval1)
 
 proc fcQAccessibleValueInterface_method_callback_maximumValue(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleValueInterface](fcQAccessibleValueInterface_vdata(self)[])
   var virtualReturn = inst.maximumValue()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleValueInterface_method_callback_minimumValue(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleValueInterface](fcQAccessibleValueInterface_vdata(self)[])
   var virtualReturn = inst.minimumValue()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleValueInterface_method_callback_minimumStepSize(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleValueInterface](fcQAccessibleValueInterface_vdata(self)[])
   var virtualReturn = inst.minimumStepSize()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleValueInterface,
@@ -1307,13 +1317,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleValueInterface,
     vtbl[].vtbl.minimumValue = fcQAccessibleValueInterface_vtable_callback_minimumValue
   if not isNil(vtbl[].minimumStepSize):
     vtbl[].vtbl.minimumStepSize = fcQAccessibleValueInterface_vtable_callback_minimumStepSize
-  let tmp = gen_qaccessible_types.QAccessibleValueInterface(h: fcQAccessibleValueInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleValueInterface(h: fcQAccessibleValueInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleValueInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleValueInterface_mvtbl = cQAccessibleValueInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleValueInterface()[])](self.fcQAccessibleValueInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   currentValue: fcQAccessibleValueInterface_method_callback_currentValue,
   setCurrentValue: fcQAccessibleValueInterface_method_callback_setCurrentValue,
@@ -1328,8 +1339,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleValueInterface,
   fcQAccessibleValueInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleValueInterface) =
-  fcQAccessibleValueInterface_delete(self.h)
 proc isSelected*(self: gen_qaccessible_types.QAccessibleTableCellInterface): bool =
   fcQAccessibleTableCellInterface_isSelected(self.h)
 
@@ -1338,7 +1347,7 @@ proc columnHeaderCells*(self: gen_qaccessible_types.QAccessibleTableCellInterfac
   var vx_ret = newSeq[gen_qaccessible_types.QAccessibleInterface](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qaccessible_types.QAccessibleInterface(h: v_outCast[i])
+    vx_ret[i] = gen_qaccessible_types.QAccessibleInterface(h: v_outCast[i], owned: false)
   c_free(v_ma.data)
   vx_ret
 
@@ -1347,7 +1356,7 @@ proc rowHeaderCells*(self: gen_qaccessible_types.QAccessibleTableCellInterface):
   var vx_ret = newSeq[gen_qaccessible_types.QAccessibleInterface](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qaccessible_types.QAccessibleInterface(h: v_outCast[i])
+    vx_ret[i] = gen_qaccessible_types.QAccessibleInterface(h: v_outCast[i], owned: false)
   c_free(v_ma.data)
   vx_ret
 
@@ -1364,7 +1373,7 @@ proc rowExtent*(self: gen_qaccessible_types.QAccessibleTableCellInterface): cint
   fcQAccessibleTableCellInterface_rowExtent(self.h)
 
 proc table*(self: gen_qaccessible_types.QAccessibleTableCellInterface): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableCellInterface_table(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableCellInterface_table(self.h), owned: false)
 
 type QAccessibleTableCellInterfaceisSelectedProc* = proc(self: QAccessibleTableCellInterface): bool {.raises: [], gcsafe.}
 type QAccessibleTableCellInterfacecolumnHeaderCellsProc* = proc(self: QAccessibleTableCellInterface): seq[gen_qaccessible_types.QAccessibleInterface] {.raises: [], gcsafe.}
@@ -1374,7 +1383,8 @@ type QAccessibleTableCellInterfacerowIndexProc* = proc(self: QAccessibleTableCel
 type QAccessibleTableCellInterfacecolumnExtentProc* = proc(self: QAccessibleTableCellInterface): cint {.raises: [], gcsafe.}
 type QAccessibleTableCellInterfacerowExtentProc* = proc(self: QAccessibleTableCellInterface): cint {.raises: [], gcsafe.}
 type QAccessibleTableCellInterfacetableProc* = proc(self: QAccessibleTableCellInterface): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleTableCellInterfaceVTable* = object
+
+type QAccessibleTableCellInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTableCellInterfaceVTable
   isSelected*: QAccessibleTableCellInterfaceisSelectedProc
   columnHeaderCells*: QAccessibleTableCellInterfacecolumnHeaderCellsProc
@@ -1398,7 +1408,10 @@ proc fcQAccessibleTableCellInterface_vtable_callback_columnHeaderCells(self: poi
   var virtualReturn = vtbl[].columnHeaderCells(self)
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
@@ -1408,7 +1421,10 @@ proc fcQAccessibleTableCellInterface_vtable_callback_rowHeaderCells(self: pointe
   var virtualReturn = vtbl[].rowHeaderCells(self)
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
@@ -1440,7 +1456,10 @@ proc fcQAccessibleTableCellInterface_vtable_callback_table(self: pointer): point
   let vtbl = cast[ptr QAccessibleTableCellInterfaceVTable](fcQAccessibleTableCellInterface_vdata(self)[])
   let self = QAccessibleTableCellInterface(h: self)
   var virtualReturn = vtbl[].table(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleTableCellInterface* {.inheritable.} = ref object of QAccessibleTableCellInterface
   vtbl*: cQAccessibleTableCellInterfaceVTable
@@ -1472,7 +1491,10 @@ proc fcQAccessibleTableCellInterface_method_callback_columnHeaderCells(self: poi
   var virtualReturn = inst.columnHeaderCells()
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
@@ -1481,7 +1503,10 @@ proc fcQAccessibleTableCellInterface_method_callback_rowHeaderCells(self: pointe
   var virtualReturn = inst.rowHeaderCells()
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
@@ -1508,7 +1533,10 @@ proc fcQAccessibleTableCellInterface_method_callback_rowExtent(self: pointer): c
 proc fcQAccessibleTableCellInterface_method_callback_table(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTableCellInterface](fcQAccessibleTableCellInterface_vdata(self)[])
   var virtualReturn = inst.table()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleTableCellInterface,
@@ -1534,13 +1562,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTableCellInterface,
     vtbl[].vtbl.rowExtent = fcQAccessibleTableCellInterface_vtable_callback_rowExtent
   if not isNil(vtbl[].table):
     vtbl[].vtbl.table = fcQAccessibleTableCellInterface_vtable_callback_table
-  let tmp = gen_qaccessible_types.QAccessibleTableCellInterface(h: fcQAccessibleTableCellInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleTableCellInterface(h: fcQAccessibleTableCellInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleTableCellInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTableCellInterface_mvtbl = cQAccessibleTableCellInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTableCellInterface()[])](self.fcQAccessibleTableCellInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   isSelected: fcQAccessibleTableCellInterface_method_callback_isSelected,
   columnHeaderCells: fcQAccessibleTableCellInterface_method_callback_columnHeaderCells,
@@ -1558,16 +1587,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTableCellInterface,
   fcQAccessibleTableCellInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTableCellInterface) =
-  fcQAccessibleTableCellInterface_delete(self.h)
 proc caption*(self: gen_qaccessible_types.QAccessibleTableInterface): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableInterface_caption(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableInterface_caption(self.h), owned: false)
 
 proc summary*(self: gen_qaccessible_types.QAccessibleTableInterface): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableInterface_summary(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableInterface_summary(self.h), owned: false)
 
 proc cellAt*(self: gen_qaccessible_types.QAccessibleTableInterface, row: cint, column: cint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableInterface_cellAt(self.h, row, column))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableInterface_cellAt(self.h, row, column), owned: false)
 
 proc selectedCellCount*(self: gen_qaccessible_types.QAccessibleTableInterface): cint =
   fcQAccessibleTableInterface_selectedCellCount(self.h)
@@ -1577,7 +1604,7 @@ proc selectedCells*(self: gen_qaccessible_types.QAccessibleTableInterface): seq[
   var vx_ret = newSeq[gen_qaccessible_types.QAccessibleInterface](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qaccessible_types.QAccessibleInterface(h: v_outCast[i])
+    vx_ret[i] = gen_qaccessible_types.QAccessibleInterface(h: v_outCast[i], owned: false)
   c_free(v_ma.data)
   vx_ret
 
@@ -1664,7 +1691,8 @@ type QAccessibleTableInterfaceselectColumnProc* = proc(self: QAccessibleTableInt
 type QAccessibleTableInterfaceunselectRowProc* = proc(self: QAccessibleTableInterface, row: cint): bool {.raises: [], gcsafe.}
 type QAccessibleTableInterfaceunselectColumnProc* = proc(self: QAccessibleTableInterface, column: cint): bool {.raises: [], gcsafe.}
 type QAccessibleTableInterfacemodelChangeProc* = proc(self: QAccessibleTableInterface, event: gen_qaccessible_types.QAccessibleTableModelChangeEvent): void {.raises: [], gcsafe.}
-type QAccessibleTableInterfaceVTable* = object
+
+type QAccessibleTableInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTableInterfaceVTable
   caption*: QAccessibleTableInterfacecaptionProc
   summary*: QAccessibleTableInterfacesummaryProc
@@ -1692,13 +1720,19 @@ proc fcQAccessibleTableInterface_vtable_callback_caption(self: pointer): pointer
   let vtbl = cast[ptr QAccessibleTableInterfaceVTable](fcQAccessibleTableInterface_vdata(self)[])
   let self = QAccessibleTableInterface(h: self)
   var virtualReturn = vtbl[].caption(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleTableInterface_vtable_callback_summary(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTableInterfaceVTable](fcQAccessibleTableInterface_vdata(self)[])
   let self = QAccessibleTableInterface(h: self)
   var virtualReturn = vtbl[].summary(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleTableInterface_vtable_callback_cellAt(self: pointer, row: cint, column: cint): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTableInterfaceVTable](fcQAccessibleTableInterface_vdata(self)[])
@@ -1706,7 +1740,10 @@ proc fcQAccessibleTableInterface_vtable_callback_cellAt(self: pointer, row: cint
   let slotval1 = row
   let slotval2 = column
   var virtualReturn = vtbl[].cellAt(self, slotval1, slotval2)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleTableInterface_vtable_callback_selectedCellCount(self: pointer): cint {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTableInterfaceVTable](fcQAccessibleTableInterface_vdata(self)[])
@@ -1720,7 +1757,10 @@ proc fcQAccessibleTableInterface_vtable_callback_selectedCells(self: pointer): s
   var virtualReturn = vtbl[].selectedCells(self)
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
@@ -1831,7 +1871,7 @@ proc fcQAccessibleTableInterface_vtable_callback_unselectColumn(self: pointer, c
 proc fcQAccessibleTableInterface_vtable_callback_modelChange(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTableInterfaceVTable](fcQAccessibleTableInterface_vdata(self)[])
   let self = QAccessibleTableInterface(h: self)
-  let slotval1 = gen_qaccessible_types.QAccessibleTableModelChangeEvent(h: event)
+  let slotval1 = gen_qaccessible_types.QAccessibleTableModelChangeEvent(h: event, owned: false)
   vtbl[].modelChange(self, slotval1)
 
 type VirtualQAccessibleTableInterface* {.inheritable.} = ref object of QAccessibleTableInterface
@@ -1881,19 +1921,28 @@ method modelChange*(self: VirtualQAccessibleTableInterface, event: gen_qaccessib
 proc fcQAccessibleTableInterface_method_callback_caption(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTableInterface](fcQAccessibleTableInterface_vdata(self)[])
   var virtualReturn = inst.caption()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleTableInterface_method_callback_summary(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTableInterface](fcQAccessibleTableInterface_vdata(self)[])
   var virtualReturn = inst.summary()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleTableInterface_method_callback_cellAt(self: pointer, row: cint, column: cint): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTableInterface](fcQAccessibleTableInterface_vdata(self)[])
   let slotval1 = row
   let slotval2 = column
   var virtualReturn = inst.cellAt(slotval1, slotval2)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleTableInterface_method_callback_selectedCellCount(self: pointer): cint {.cdecl.} =
   let inst = cast[VirtualQAccessibleTableInterface](fcQAccessibleTableInterface_vdata(self)[])
@@ -1905,7 +1954,10 @@ proc fcQAccessibleTableInterface_method_callback_selectedCells(self: pointer): s
   var virtualReturn = inst.selectedCells()
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
@@ -2001,7 +2053,7 @@ proc fcQAccessibleTableInterface_method_callback_unselectColumn(self: pointer, c
 
 proc fcQAccessibleTableInterface_method_callback_modelChange(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAccessibleTableInterface](fcQAccessibleTableInterface_vdata(self)[])
-  let slotval1 = gen_qaccessible_types.QAccessibleTableModelChangeEvent(h: event)
+  let slotval1 = gen_qaccessible_types.QAccessibleTableModelChangeEvent(h: event, owned: false)
   inst.modelChange(slotval1)
 
 
@@ -2052,13 +2104,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTableInterface,
     vtbl[].vtbl.unselectColumn = fcQAccessibleTableInterface_vtable_callback_unselectColumn
   if not isNil(vtbl[].modelChange):
     vtbl[].vtbl.modelChange = fcQAccessibleTableInterface_vtable_callback_modelChange
-  let tmp = gen_qaccessible_types.QAccessibleTableInterface(h: fcQAccessibleTableInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleTableInterface(h: fcQAccessibleTableInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleTableInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTableInterface_mvtbl = cQAccessibleTableInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTableInterface()[])](self.fcQAccessibleTableInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   caption: fcQAccessibleTableInterface_method_callback_caption,
   summary: fcQAccessibleTableInterface_method_callback_summary,
@@ -2088,8 +2141,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTableInterface,
   fcQAccessibleTableInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTableInterface) =
-  fcQAccessibleTableInterface_delete(self.h)
 proc tr*(_: type gen_qaccessible_types.QAccessibleActionInterface, sourceText: cstring): string =
   let v_ms = fcQAccessibleActionInterface_trSourceText(sourceText)
   let vx_ret = string.fromBytes(v_ms)
@@ -2230,7 +2281,8 @@ type QAccessibleActionInterfacelocalizedActionNameProc* = proc(self: QAccessible
 type QAccessibleActionInterfacelocalizedActionDescriptionProc* = proc(self: QAccessibleActionInterface, name: openArray[char]): string {.raises: [], gcsafe.}
 type QAccessibleActionInterfacedoActionProc* = proc(self: QAccessibleActionInterface, actionName: openArray[char]): void {.raises: [], gcsafe.}
 type QAccessibleActionInterfacekeyBindingsForActionProc* = proc(self: QAccessibleActionInterface, actionName: openArray[char]): seq[string] {.raises: [], gcsafe.}
-type QAccessibleActionInterfaceVTable* = object
+
+type QAccessibleActionInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleActionInterfaceVTable
   actionNames*: QAccessibleActionInterfaceactionNamesProc
   localizedActionName*: QAccessibleActionInterfacelocalizedActionNameProc
@@ -2400,13 +2452,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleActionInterface,
     vtbl[].vtbl.doAction = fcQAccessibleActionInterface_vtable_callback_doAction
   if not isNil(vtbl[].keyBindingsForAction):
     vtbl[].vtbl.keyBindingsForAction = fcQAccessibleActionInterface_vtable_callback_keyBindingsForAction
-  let tmp = gen_qaccessible_types.QAccessibleActionInterface(h: fcQAccessibleActionInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleActionInterface(h: fcQAccessibleActionInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleActionInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleActionInterface_mvtbl = cQAccessibleActionInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleActionInterface()[])](self.fcQAccessibleActionInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   actionNames: fcQAccessibleActionInterface_method_callback_actionNames,
   localizedActionName: fcQAccessibleActionInterface_method_callback_localizedActionName,
@@ -2421,8 +2474,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleActionInterface,
   fcQAccessibleActionInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleActionInterface) =
-  fcQAccessibleActionInterface_delete(self.h)
 proc imageDescription*(self: gen_qaccessible_types.QAccessibleImageInterface): string =
   let v_ms = fcQAccessibleImageInterface_imageDescription(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -2430,15 +2481,16 @@ proc imageDescription*(self: gen_qaccessible_types.QAccessibleImageInterface): s
   vx_ret
 
 proc imageSize*(self: gen_qaccessible_types.QAccessibleImageInterface): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQAccessibleImageInterface_imageSize(self.h))
+  gen_qsize_types.QSize(h: fcQAccessibleImageInterface_imageSize(self.h), owned: true)
 
 proc imagePosition*(self: gen_qaccessible_types.QAccessibleImageInterface): gen_qpoint_types.QPoint =
-  gen_qpoint_types.QPoint(h: fcQAccessibleImageInterface_imagePosition(self.h))
+  gen_qpoint_types.QPoint(h: fcQAccessibleImageInterface_imagePosition(self.h), owned: true)
 
 type QAccessibleImageInterfaceimageDescriptionProc* = proc(self: QAccessibleImageInterface): string {.raises: [], gcsafe.}
 type QAccessibleImageInterfaceimageSizeProc* = proc(self: QAccessibleImageInterface): gen_qsize_types.QSize {.raises: [], gcsafe.}
 type QAccessibleImageInterfaceimagePositionProc* = proc(self: QAccessibleImageInterface): gen_qpoint_types.QPoint {.raises: [], gcsafe.}
-type QAccessibleImageInterfaceVTable* = object
+
+type QAccessibleImageInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleImageInterfaceVTable
   imageDescription*: QAccessibleImageInterfaceimageDescriptionProc
   imageSize*: QAccessibleImageInterfaceimageSizeProc
@@ -2457,13 +2509,19 @@ proc fcQAccessibleImageInterface_vtable_callback_imageSize(self: pointer): point
   let vtbl = cast[ptr QAccessibleImageInterfaceVTable](fcQAccessibleImageInterface_vdata(self)[])
   let self = QAccessibleImageInterface(h: self)
   var virtualReturn = vtbl[].imageSize(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleImageInterface_vtable_callback_imagePosition(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleImageInterfaceVTable](fcQAccessibleImageInterface_vdata(self)[])
   let self = QAccessibleImageInterface(h: self)
   var virtualReturn = vtbl[].imagePosition(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleImageInterface* {.inheritable.} = ref object of QAccessibleImageInterface
   vtbl*: cQAccessibleImageInterfaceVTable
@@ -2485,12 +2543,18 @@ proc fcQAccessibleImageInterface_method_callback_imageDescription(self: pointer)
 proc fcQAccessibleImageInterface_method_callback_imageSize(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleImageInterface](fcQAccessibleImageInterface_vdata(self)[])
   var virtualReturn = inst.imageSize()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleImageInterface_method_callback_imagePosition(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleImageInterface](fcQAccessibleImageInterface_vdata(self)[])
   var virtualReturn = inst.imagePosition()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleImageInterface,
@@ -2506,13 +2570,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleImageInterface,
     vtbl[].vtbl.imageSize = fcQAccessibleImageInterface_vtable_callback_imageSize
   if not isNil(vtbl[].imagePosition):
     vtbl[].vtbl.imagePosition = fcQAccessibleImageInterface_vtable_callback_imagePosition
-  let tmp = gen_qaccessible_types.QAccessibleImageInterface(h: fcQAccessibleImageInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleImageInterface(h: fcQAccessibleImageInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleImageInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleImageInterface_mvtbl = cQAccessibleImageInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleImageInterface()[])](self.fcQAccessibleImageInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   imageDescription: fcQAccessibleImageInterface_method_callback_imageDescription,
   imageSize: fcQAccessibleImageInterface_method_callback_imageSize,
@@ -2525,8 +2590,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleImageInterface,
   fcQAccessibleImageInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleImageInterface) =
-  fcQAccessibleImageInterface_delete(self.h)
 proc anchor*(self: gen_qaccessible_types.QAccessibleHyperlinkInterface): string =
   let v_ms = fcQAccessibleHyperlinkInterface_anchor(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -2553,7 +2616,8 @@ type QAccessibleHyperlinkInterfaceanchorTargetProc* = proc(self: QAccessibleHype
 type QAccessibleHyperlinkInterfacestartIndexProc* = proc(self: QAccessibleHyperlinkInterface): cint {.raises: [], gcsafe.}
 type QAccessibleHyperlinkInterfaceendIndexProc* = proc(self: QAccessibleHyperlinkInterface): cint {.raises: [], gcsafe.}
 type QAccessibleHyperlinkInterfaceisValidProc* = proc(self: QAccessibleHyperlinkInterface): bool {.raises: [], gcsafe.}
-type QAccessibleHyperlinkInterfaceVTable* = object
+
+type QAccessibleHyperlinkInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleHyperlinkInterfaceVTable
   anchor*: QAccessibleHyperlinkInterfaceanchorProc
   anchorTarget*: QAccessibleHyperlinkInterfaceanchorTargetProc
@@ -2657,13 +2721,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleHyperlinkInterface,
     vtbl[].vtbl.endIndex = fcQAccessibleHyperlinkInterface_vtable_callback_endIndex
   if not isNil(vtbl[].isValid):
     vtbl[].vtbl.isValid = fcQAccessibleHyperlinkInterface_vtable_callback_isValid
-  let tmp = gen_qaccessible_types.QAccessibleHyperlinkInterface(h: fcQAccessibleHyperlinkInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleHyperlinkInterface(h: fcQAccessibleHyperlinkInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleHyperlinkInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleHyperlinkInterface_mvtbl = cQAccessibleHyperlinkInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleHyperlinkInterface()[])](self.fcQAccessibleHyperlinkInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   anchor: fcQAccessibleHyperlinkInterface_method_callback_anchor,
   anchorTarget: fcQAccessibleHyperlinkInterface_method_callback_anchorTarget,
@@ -2678,8 +2743,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleHyperlinkInterface,
   fcQAccessibleHyperlinkInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleHyperlinkInterface) =
-  fcQAccessibleHyperlinkInterface_delete(self.h)
 proc selectedItemCount*(self: gen_qaccessible_types.QAccessibleSelectionInterface): cint =
   fcQAccessibleSelectionInterface_selectedItemCount(self.h)
 
@@ -2688,12 +2751,12 @@ proc selectedItems*(self: gen_qaccessible_types.QAccessibleSelectionInterface): 
   var vx_ret = newSeq[gen_qaccessible_types.QAccessibleInterface](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qaccessible_types.QAccessibleInterface(h: v_outCast[i])
+    vx_ret[i] = gen_qaccessible_types.QAccessibleInterface(h: v_outCast[i], owned: false)
   c_free(v_ma.data)
   vx_ret
 
 proc selectedItem*(self: gen_qaccessible_types.QAccessibleSelectionInterface, selectionIndex: cint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleSelectionInterface_selectedItem(self.h, selectionIndex))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleSelectionInterface_selectedItem(self.h, selectionIndex), owned: false)
 
 proc isSelected*(self: gen_qaccessible_types.QAccessibleSelectionInterface, childItem: gen_qaccessible_types.QAccessibleInterface): bool =
   fcQAccessibleSelectionInterface_isSelected(self.h, childItem.h)
@@ -2718,7 +2781,8 @@ type QAccessibleSelectionInterfaceselectProc* = proc(self: QAccessibleSelectionI
 type QAccessibleSelectionInterfaceunselectProc* = proc(self: QAccessibleSelectionInterface, childItem: gen_qaccessible_types.QAccessibleInterface): bool {.raises: [], gcsafe.}
 type QAccessibleSelectionInterfaceselectAllProc* = proc(self: QAccessibleSelectionInterface): bool {.raises: [], gcsafe.}
 type QAccessibleSelectionInterfaceclearProc* = proc(self: QAccessibleSelectionInterface): bool {.raises: [], gcsafe.}
-type QAccessibleSelectionInterfaceVTable* = object
+
+type QAccessibleSelectionInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleSelectionInterfaceVTable
   selectedItemCount*: QAccessibleSelectionInterfaceselectedItemCountProc
   selectedItems*: QAccessibleSelectionInterfaceselectedItemsProc
@@ -2730,7 +2794,7 @@ type QAccessibleSelectionInterfaceVTable* = object
   clear*: QAccessibleSelectionInterfaceclearProc
 
 proc QAccessibleSelectionInterfaceselectedItem*(self: gen_qaccessible_types.QAccessibleSelectionInterface, selectionIndex: cint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleSelectionInterface_virtualbase_selectedItem(self.h, selectionIndex))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleSelectionInterface_virtualbase_selectedItem(self.h, selectionIndex), owned: false)
 
 proc QAccessibleSelectionInterfaceisSelected*(self: gen_qaccessible_types.QAccessibleSelectionInterface, childItem: gen_qaccessible_types.QAccessibleInterface): bool =
   fcQAccessibleSelectionInterface_virtualbase_isSelected(self.h, childItem.h)
@@ -2748,7 +2812,10 @@ proc fcQAccessibleSelectionInterface_vtable_callback_selectedItems(self: pointer
   var virtualReturn = vtbl[].selectedItems(self)
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
@@ -2757,26 +2824,29 @@ proc fcQAccessibleSelectionInterface_vtable_callback_selectedItem(self: pointer,
   let self = QAccessibleSelectionInterface(h: self)
   let slotval1 = selectionIndex
   var virtualReturn = vtbl[].selectedItem(self, slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleSelectionInterface_vtable_callback_isSelected(self: pointer, childItem: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QAccessibleSelectionInterfaceVTable](fcQAccessibleSelectionInterface_vdata(self)[])
   let self = QAccessibleSelectionInterface(h: self)
-  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem)
+  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem, owned: false)
   var virtualReturn = vtbl[].isSelected(self, slotval1)
   virtualReturn
 
 proc fcQAccessibleSelectionInterface_vtable_callback_select(self: pointer, childItem: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QAccessibleSelectionInterfaceVTable](fcQAccessibleSelectionInterface_vdata(self)[])
   let self = QAccessibleSelectionInterface(h: self)
-  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem)
+  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem, owned: false)
   var virtualReturn = vtbl[].select(self, slotval1)
   virtualReturn
 
 proc fcQAccessibleSelectionInterface_vtable_callback_unselect(self: pointer, childItem: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QAccessibleSelectionInterfaceVTable](fcQAccessibleSelectionInterface_vdata(self)[])
   let self = QAccessibleSelectionInterface(h: self)
-  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem)
+  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem, owned: false)
   var virtualReturn = vtbl[].unselect(self, slotval1)
   virtualReturn
 
@@ -2822,7 +2892,10 @@ proc fcQAccessibleSelectionInterface_method_callback_selectedItems(self: pointer
   var virtualReturn = inst.selectedItems()
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
@@ -2830,23 +2903,26 @@ proc fcQAccessibleSelectionInterface_method_callback_selectedItem(self: pointer,
   let inst = cast[VirtualQAccessibleSelectionInterface](fcQAccessibleSelectionInterface_vdata(self)[])
   let slotval1 = selectionIndex
   var virtualReturn = inst.selectedItem(slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleSelectionInterface_method_callback_isSelected(self: pointer, childItem: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQAccessibleSelectionInterface](fcQAccessibleSelectionInterface_vdata(self)[])
-  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem)
+  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem, owned: false)
   var virtualReturn = inst.isSelected(slotval1)
   virtualReturn
 
 proc fcQAccessibleSelectionInterface_method_callback_select(self: pointer, childItem: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQAccessibleSelectionInterface](fcQAccessibleSelectionInterface_vdata(self)[])
-  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem)
+  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem, owned: false)
   var virtualReturn = inst.select(slotval1)
   virtualReturn
 
 proc fcQAccessibleSelectionInterface_method_callback_unselect(self: pointer, childItem: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQAccessibleSelectionInterface](fcQAccessibleSelectionInterface_vdata(self)[])
-  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem)
+  let slotval1 = gen_qaccessible_types.QAccessibleInterface(h: childItem, owned: false)
   var virtualReturn = inst.unselect(slotval1)
   virtualReturn
 
@@ -2884,13 +2960,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleSelectionInterface,
     vtbl[].vtbl.selectAll = fcQAccessibleSelectionInterface_vtable_callback_selectAll
   if not isNil(vtbl[].clear):
     vtbl[].vtbl.clear = fcQAccessibleSelectionInterface_vtable_callback_clear
-  let tmp = gen_qaccessible_types.QAccessibleSelectionInterface(h: fcQAccessibleSelectionInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleSelectionInterface(h: fcQAccessibleSelectionInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleSelectionInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleSelectionInterface_mvtbl = cQAccessibleSelectionInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleSelectionInterface()[])](self.fcQAccessibleSelectionInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   selectedItemCount: fcQAccessibleSelectionInterface_method_callback_selectedItemCount,
   selectedItems: fcQAccessibleSelectionInterface_method_callback_selectedItems,
@@ -2908,8 +2985,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleSelectionInterface,
   fcQAccessibleSelectionInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleSelectionInterface) =
-  fcQAccessibleSelectionInterface_delete(self.h)
 proc attributeKeys*(self: gen_qaccessible_types.QAccessibleAttributesInterface): seq[cint] =
   var v_ma = fcQAccessibleAttributesInterface_attributeKeys(self.h)
   var vx_ret = newSeq[cint](int(v_ma.len))
@@ -2920,11 +2995,12 @@ proc attributeKeys*(self: gen_qaccessible_types.QAccessibleAttributesInterface):
   vx_ret
 
 proc attributeValue*(self: gen_qaccessible_types.QAccessibleAttributesInterface, key: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAccessibleAttributesInterface_attributeValue(self.h, cint(key)))
+  gen_qvariant_types.QVariant(h: fcQAccessibleAttributesInterface_attributeValue(self.h, cint(key)), owned: true)
 
 type QAccessibleAttributesInterfaceattributeKeysProc* = proc(self: QAccessibleAttributesInterface): seq[cint] {.raises: [], gcsafe.}
 type QAccessibleAttributesInterfaceattributeValueProc* = proc(self: QAccessibleAttributesInterface, key: cint): gen_qvariant_types.QVariant {.raises: [], gcsafe.}
-type QAccessibleAttributesInterfaceVTable* = object
+
+type QAccessibleAttributesInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleAttributesInterfaceVTable
   attributeKeys*: QAccessibleAttributesInterfaceattributeKeysProc
   attributeValue*: QAccessibleAttributesInterfaceattributeValueProc
@@ -2945,7 +3021,10 @@ proc fcQAccessibleAttributesInterface_vtable_callback_attributeValue(self: point
   let self = QAccessibleAttributesInterface(h: self)
   let slotval1 = cint(key)
   var virtualReturn = vtbl[].attributeValue(self, slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleAttributesInterface* {.inheritable.} = ref object of QAccessibleAttributesInterface
   vtbl*: cQAccessibleAttributesInterfaceVTable
@@ -2968,7 +3047,10 @@ proc fcQAccessibleAttributesInterface_method_callback_attributeValue(self: point
   let inst = cast[VirtualQAccessibleAttributesInterface](fcQAccessibleAttributesInterface_vdata(self)[])
   let slotval1 = cint(key)
   var virtualReturn = inst.attributeValue(slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleAttributesInterface,
@@ -2982,13 +3064,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleAttributesInterface,
     vtbl[].vtbl.attributeKeys = fcQAccessibleAttributesInterface_vtable_callback_attributeKeys
   if not isNil(vtbl[].attributeValue):
     vtbl[].vtbl.attributeValue = fcQAccessibleAttributesInterface_vtable_callback_attributeValue
-  let tmp = gen_qaccessible_types.QAccessibleAttributesInterface(h: fcQAccessibleAttributesInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleAttributesInterface(h: fcQAccessibleAttributesInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleAttributesInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleAttributesInterface_mvtbl = cQAccessibleAttributesInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleAttributesInterface()[])](self.fcQAccessibleAttributesInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   attributeKeys: fcQAccessibleAttributesInterface_method_callback_attributeKeys,
   attributeValue: fcQAccessibleAttributesInterface_method_callback_attributeValue,
@@ -3000,16 +3083,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleAttributesInterface,
   fcQAccessibleAttributesInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleAttributesInterface) =
-  fcQAccessibleAttributesInterface_delete(self.h)
 proc contentSize*(self: gen_qaccessible_types.QAccessibleViewportInterface): gen_qsize_types.QSizeF =
-  gen_qsize_types.QSizeF(h: fcQAccessibleViewportInterface_contentSize(self.h))
+  gen_qsize_types.QSizeF(h: fcQAccessibleViewportInterface_contentSize(self.h), owned: true)
 
 proc position*(self: gen_qaccessible_types.QAccessibleViewportInterface): gen_qpoint_types.QPointF =
-  gen_qpoint_types.QPointF(h: fcQAccessibleViewportInterface_position(self.h))
+  gen_qpoint_types.QPointF(h: fcQAccessibleViewportInterface_position(self.h), owned: true)
 
 proc viewportSize*(self: gen_qaccessible_types.QAccessibleViewportInterface): gen_qsize_types.QSizeF =
-  gen_qsize_types.QSizeF(h: fcQAccessibleViewportInterface_viewportSize(self.h))
+  gen_qsize_types.QSizeF(h: fcQAccessibleViewportInterface_viewportSize(self.h), owned: true)
 
 proc isIndexed*(self: gen_qaccessible_types.QAccessibleViewportInterface): bool =
   fcQAccessibleViewportInterface_isIndexed(self.h)
@@ -3022,7 +3103,8 @@ type QAccessibleViewportInterfacepositionProc* = proc(self: QAccessibleViewportI
 type QAccessibleViewportInterfaceviewportSizeProc* = proc(self: QAccessibleViewportInterface): gen_qsize_types.QSizeF {.raises: [], gcsafe.}
 type QAccessibleViewportInterfaceisIndexedProc* = proc(self: QAccessibleViewportInterface): bool {.raises: [], gcsafe.}
 type QAccessibleViewportInterfacesetPositionProc* = proc(self: QAccessibleViewportInterface, position: gen_qpoint_types.QPointF): void {.raises: [], gcsafe.}
-type QAccessibleViewportInterfaceVTable* = object
+
+type QAccessibleViewportInterfaceVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleViewportInterfaceVTable
   contentSize*: QAccessibleViewportInterfacecontentSizeProc
   position*: QAccessibleViewportInterfacepositionProc
@@ -3035,19 +3117,28 @@ proc fcQAccessibleViewportInterface_vtable_callback_contentSize(self: pointer): 
   let vtbl = cast[ptr QAccessibleViewportInterfaceVTable](fcQAccessibleViewportInterface_vdata(self)[])
   let self = QAccessibleViewportInterface(h: self)
   var virtualReturn = vtbl[].contentSize(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleViewportInterface_vtable_callback_position(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleViewportInterfaceVTable](fcQAccessibleViewportInterface_vdata(self)[])
   let self = QAccessibleViewportInterface(h: self)
   var virtualReturn = vtbl[].position(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleViewportInterface_vtable_callback_viewportSize(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleViewportInterfaceVTable](fcQAccessibleViewportInterface_vdata(self)[])
   let self = QAccessibleViewportInterface(h: self)
   var virtualReturn = vtbl[].viewportSize(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleViewportInterface_vtable_callback_isIndexed(self: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QAccessibleViewportInterfaceVTable](fcQAccessibleViewportInterface_vdata(self)[])
@@ -3058,7 +3149,7 @@ proc fcQAccessibleViewportInterface_vtable_callback_isIndexed(self: pointer): bo
 proc fcQAccessibleViewportInterface_vtable_callback_setPosition(self: pointer, position: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAccessibleViewportInterfaceVTable](fcQAccessibleViewportInterface_vdata(self)[])
   let self = QAccessibleViewportInterface(h: self)
-  let slotval1 = gen_qpoint_types.QPointF(h: position)
+  let slotval1 = gen_qpoint_types.QPointF(h: position, owned: true)
   vtbl[].setPosition(self, slotval1)
 
 type VirtualQAccessibleViewportInterface* {.inheritable.} = ref object of QAccessibleViewportInterface
@@ -3078,17 +3169,26 @@ method setPosition*(self: VirtualQAccessibleViewportInterface, position: gen_qpo
 proc fcQAccessibleViewportInterface_method_callback_contentSize(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleViewportInterface](fcQAccessibleViewportInterface_vdata(self)[])
   var virtualReturn = inst.contentSize()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleViewportInterface_method_callback_position(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleViewportInterface](fcQAccessibleViewportInterface_vdata(self)[])
   var virtualReturn = inst.position()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleViewportInterface_method_callback_viewportSize(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleViewportInterface](fcQAccessibleViewportInterface_vdata(self)[])
   var virtualReturn = inst.viewportSize()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibleViewportInterface_method_callback_isIndexed(self: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQAccessibleViewportInterface](fcQAccessibleViewportInterface_vdata(self)[])
@@ -3097,7 +3197,7 @@ proc fcQAccessibleViewportInterface_method_callback_isIndexed(self: pointer): bo
 
 proc fcQAccessibleViewportInterface_method_callback_setPosition(self: pointer, position: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAccessibleViewportInterface](fcQAccessibleViewportInterface_vdata(self)[])
-  let slotval1 = gen_qpoint_types.QPointF(h: position)
+  let slotval1 = gen_qpoint_types.QPointF(h: position, owned: true)
   inst.setPosition(slotval1)
 
 
@@ -3118,13 +3218,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleViewportInterface,
     vtbl[].vtbl.isIndexed = fcQAccessibleViewportInterface_vtable_callback_isIndexed
   if not isNil(vtbl[].setPosition):
     vtbl[].vtbl.setPosition = fcQAccessibleViewportInterface_vtable_callback_setPosition
-  let tmp = gen_qaccessible_types.QAccessibleViewportInterface(h: fcQAccessibleViewportInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessible_types.QAccessibleViewportInterface(h: fcQAccessibleViewportInterface_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibleViewportInterface_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleViewportInterface_mvtbl = cQAccessibleViewportInterfaceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleViewportInterface()[])](self.fcQAccessibleViewportInterface_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   contentSize: fcQAccessibleViewportInterface_method_callback_contentSize,
   position: fcQAccessibleViewportInterface_method_callback_position,
@@ -3139,13 +3240,11 @@ proc create*(T: type gen_qaccessible_types.QAccessibleViewportInterface,
   fcQAccessibleViewportInterface_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleViewportInterface) =
-  fcQAccessibleViewportInterface_delete(self.h)
 proc typeX*(self: gen_qaccessible_types.QAccessibleEvent): cint =
   cint(fcQAccessibleEvent_typeX(self.h))
 
 proc objectX*(self: gen_qaccessible_types.QAccessibleEvent): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQAccessibleEvent_objectX(self.h))
+  gen_qobject_types.QObject(h: fcQAccessibleEvent_objectX(self.h), owned: false)
 
 proc uniqueId*(self: gen_qaccessible_types.QAccessibleEvent): cuint =
   fcQAccessibleEvent_uniqueId(self.h)
@@ -3157,22 +3256,26 @@ proc child*(self: gen_qaccessible_types.QAccessibleEvent): cint =
   fcQAccessibleEvent_child(self.h)
 
 proc accessibleInterface*(self: gen_qaccessible_types.QAccessibleEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleEvent_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleEvent_accessibleInterface(self.h), owned: false)
 
 type QAccessibleEventaccessibleInterfaceProc* = proc(self: QAccessibleEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleEventVTable* = object
+
+type QAccessibleEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleEventVTable
   accessibleInterface*: QAccessibleEventaccessibleInterfaceProc
 
 proc QAccessibleEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleEventVTable](fcQAccessibleEvent_vdata(self)[])
   let self = QAccessibleEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleEvent* {.inheritable.} = ref object of QAccessibleEvent
   vtbl*: cQAccessibleEventVTable
@@ -3183,7 +3286,10 @@ method accessibleInterface*(self: VirtualQAccessibleEvent): gen_qaccessible_type
 proc fcQAccessibleEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleEvent](fcQAccessibleEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleEvent,
@@ -3196,7 +3302,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleEvent(h: fcQAccessibleEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, cint(typ)))
+  let tmp = gen_qaccessible_types.QAccessibleEvent(h: fcQAccessibleEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, cint(typ)), owned: true)
   fcQAccessibleEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleEvent,
@@ -3209,13 +3315,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleEvent(h: fcQAccessibleEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, cint(typ)))
+  let tmp = gen_qaccessible_types.QAccessibleEvent(h: fcQAccessibleEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, cint(typ)), owned: true)
   fcQAccessibleEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleEvent_mvtbl = cQAccessibleEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleEvent()[])](self.fcQAccessibleEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleEvent_method_callback_accessibleInterface,
 )
@@ -3235,25 +3342,27 @@ proc create*(T: type gen_qaccessible_types.QAccessibleEvent,
   fcQAccessibleEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleEvent) =
-  fcQAccessibleEvent_delete(self.h)
 proc changedStates*(self: gen_qaccessible_types.QAccessibleStateChangeEvent): gen_qaccessible_base_types.QAccessibleState =
-  gen_qaccessible_base_types.QAccessibleState(h: fcQAccessibleStateChangeEvent_changedStates(self.h))
+  gen_qaccessible_base_types.QAccessibleState(h: fcQAccessibleStateChangeEvent_changedStates(self.h), owned: true)
 
 type QAccessibleStateChangeEventaccessibleInterfaceProc* = proc(self: QAccessibleStateChangeEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleStateChangeEventVTable* = object
+
+type QAccessibleStateChangeEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleStateChangeEventVTable
   accessibleInterface*: QAccessibleStateChangeEventaccessibleInterfaceProc
 
 proc QAccessibleStateChangeEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleStateChangeEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleStateChangeEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleStateChangeEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleStateChangeEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleStateChangeEventVTable](fcQAccessibleStateChangeEvent_vdata(self)[])
   let self = QAccessibleStateChangeEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleStateChangeEvent* {.inheritable.} = ref object of QAccessibleStateChangeEvent
   vtbl*: cQAccessibleStateChangeEventVTable
@@ -3264,7 +3373,10 @@ method accessibleInterface*(self: VirtualQAccessibleStateChangeEvent): gen_qacce
 proc fcQAccessibleStateChangeEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleStateChangeEvent](fcQAccessibleStateChangeEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleStateChangeEvent,
@@ -3277,7 +3389,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleStateChangeEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleStateChangeEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleStateChangeEvent(h: fcQAccessibleStateChangeEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, state.h))
+  let tmp = gen_qaccessible_types.QAccessibleStateChangeEvent(h: fcQAccessibleStateChangeEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, state.h), owned: true)
   fcQAccessibleStateChangeEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleStateChangeEvent,
@@ -3290,13 +3402,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleStateChangeEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleStateChangeEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleStateChangeEvent(h: fcQAccessibleStateChangeEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, state.h))
+  let tmp = gen_qaccessible_types.QAccessibleStateChangeEvent(h: fcQAccessibleStateChangeEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, state.h), owned: true)
   fcQAccessibleStateChangeEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleStateChangeEvent_mvtbl = cQAccessibleStateChangeEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleStateChangeEvent()[])](self.fcQAccessibleStateChangeEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleStateChangeEvent_method_callback_accessibleInterface,
 )
@@ -3316,8 +3429,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleStateChangeEvent,
   fcQAccessibleStateChangeEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleStateChangeEvent) =
-  fcQAccessibleStateChangeEvent_delete(self.h)
 proc setCursorPosition*(self: gen_qaccessible_types.QAccessibleTextCursorEvent, position: cint): void =
   fcQAccessibleTextCursorEvent_setCursorPosition(self.h, position)
 
@@ -3325,19 +3436,23 @@ proc cursorPosition*(self: gen_qaccessible_types.QAccessibleTextCursorEvent): ci
   fcQAccessibleTextCursorEvent_cursorPosition(self.h)
 
 type QAccessibleTextCursorEventaccessibleInterfaceProc* = proc(self: QAccessibleTextCursorEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleTextCursorEventVTable* = object
+
+type QAccessibleTextCursorEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTextCursorEventVTable
   accessibleInterface*: QAccessibleTextCursorEventaccessibleInterfaceProc
 
 proc QAccessibleTextCursorEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleTextCursorEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextCursorEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextCursorEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleTextCursorEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTextCursorEventVTable](fcQAccessibleTextCursorEvent_vdata(self)[])
   let self = QAccessibleTextCursorEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleTextCursorEvent* {.inheritable.} = ref object of QAccessibleTextCursorEvent
   vtbl*: cQAccessibleTextCursorEventVTable
@@ -3348,7 +3463,10 @@ method accessibleInterface*(self: VirtualQAccessibleTextCursorEvent): gen_qacces
 proc fcQAccessibleTextCursorEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTextCursorEvent](fcQAccessibleTextCursorEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleTextCursorEvent,
@@ -3361,7 +3479,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextCursorEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextCursorEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextCursorEvent(h: fcQAccessibleTextCursorEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, cursorPos))
+  let tmp = gen_qaccessible_types.QAccessibleTextCursorEvent(h: fcQAccessibleTextCursorEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, cursorPos), owned: true)
   fcQAccessibleTextCursorEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleTextCursorEvent,
@@ -3374,13 +3492,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextCursorEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextCursorEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextCursorEvent(h: fcQAccessibleTextCursorEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, cursorPos))
+  let tmp = gen_qaccessible_types.QAccessibleTextCursorEvent(h: fcQAccessibleTextCursorEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, cursorPos), owned: true)
   fcQAccessibleTextCursorEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTextCursorEvent_mvtbl = cQAccessibleTextCursorEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTextCursorEvent()[])](self.fcQAccessibleTextCursorEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleTextCursorEvent_method_callback_accessibleInterface,
 )
@@ -3400,8 +3519,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextCursorEvent,
   fcQAccessibleTextCursorEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTextCursorEvent) =
-  fcQAccessibleTextCursorEvent_delete(self.h)
 proc setSelection*(self: gen_qaccessible_types.QAccessibleTextSelectionEvent, start: cint, endVal: cint): void =
   fcQAccessibleTextSelectionEvent_setSelection(self.h, start, endVal)
 
@@ -3412,19 +3529,23 @@ proc selectionEnd*(self: gen_qaccessible_types.QAccessibleTextSelectionEvent): c
   fcQAccessibleTextSelectionEvent_selectionEnd(self.h)
 
 type QAccessibleTextSelectionEventaccessibleInterfaceProc* = proc(self: QAccessibleTextSelectionEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleTextSelectionEventVTable* = object
+
+type QAccessibleTextSelectionEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTextSelectionEventVTable
   accessibleInterface*: QAccessibleTextSelectionEventaccessibleInterfaceProc
 
 proc QAccessibleTextSelectionEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleTextSelectionEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextSelectionEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextSelectionEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleTextSelectionEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTextSelectionEventVTable](fcQAccessibleTextSelectionEvent_vdata(self)[])
   let self = QAccessibleTextSelectionEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleTextSelectionEvent* {.inheritable.} = ref object of QAccessibleTextSelectionEvent
   vtbl*: cQAccessibleTextSelectionEventVTable
@@ -3435,7 +3556,10 @@ method accessibleInterface*(self: VirtualQAccessibleTextSelectionEvent): gen_qac
 proc fcQAccessibleTextSelectionEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTextSelectionEvent](fcQAccessibleTextSelectionEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleTextSelectionEvent,
@@ -3448,7 +3572,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextSelectionEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextSelectionEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextSelectionEvent(h: fcQAccessibleTextSelectionEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, start, endVal))
+  let tmp = gen_qaccessible_types.QAccessibleTextSelectionEvent(h: fcQAccessibleTextSelectionEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, start, endVal), owned: true)
   fcQAccessibleTextSelectionEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleTextSelectionEvent,
@@ -3461,13 +3585,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextSelectionEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextSelectionEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextSelectionEvent(h: fcQAccessibleTextSelectionEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, start, endVal))
+  let tmp = gen_qaccessible_types.QAccessibleTextSelectionEvent(h: fcQAccessibleTextSelectionEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, start, endVal), owned: true)
   fcQAccessibleTextSelectionEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTextSelectionEvent_mvtbl = cQAccessibleTextSelectionEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTextSelectionEvent()[])](self.fcQAccessibleTextSelectionEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleTextSelectionEvent_method_callback_accessibleInterface,
 )
@@ -3487,8 +3612,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextSelectionEvent,
   fcQAccessibleTextSelectionEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTextSelectionEvent) =
-  fcQAccessibleTextSelectionEvent_delete(self.h)
 proc textInserted*(self: gen_qaccessible_types.QAccessibleTextInsertEvent): string =
   let v_ms = fcQAccessibleTextInsertEvent_textInserted(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -3499,19 +3622,23 @@ proc changePosition*(self: gen_qaccessible_types.QAccessibleTextInsertEvent): ci
   fcQAccessibleTextInsertEvent_changePosition(self.h)
 
 type QAccessibleTextInsertEventaccessibleInterfaceProc* = proc(self: QAccessibleTextInsertEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleTextInsertEventVTable* = object
+
+type QAccessibleTextInsertEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTextInsertEventVTable
   accessibleInterface*: QAccessibleTextInsertEventaccessibleInterfaceProc
 
 proc QAccessibleTextInsertEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleTextInsertEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextInsertEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextInsertEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleTextInsertEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTextInsertEventVTable](fcQAccessibleTextInsertEvent_vdata(self)[])
   let self = QAccessibleTextInsertEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleTextInsertEvent* {.inheritable.} = ref object of QAccessibleTextInsertEvent
   vtbl*: cQAccessibleTextInsertEventVTable
@@ -3522,7 +3649,10 @@ method accessibleInterface*(self: VirtualQAccessibleTextInsertEvent): gen_qacces
 proc fcQAccessibleTextInsertEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTextInsertEvent](fcQAccessibleTextInsertEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleTextInsertEvent,
@@ -3535,7 +3665,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextInsertEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextInsertEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextInsertEvent(h: fcQAccessibleTextInsertEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, position, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  let tmp = gen_qaccessible_types.QAccessibleTextInsertEvent(h: fcQAccessibleTextInsertEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, position, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
   fcQAccessibleTextInsertEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleTextInsertEvent,
@@ -3548,13 +3678,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextInsertEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextInsertEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextInsertEvent(h: fcQAccessibleTextInsertEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, position, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  let tmp = gen_qaccessible_types.QAccessibleTextInsertEvent(h: fcQAccessibleTextInsertEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, position, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
   fcQAccessibleTextInsertEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTextInsertEvent_mvtbl = cQAccessibleTextInsertEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTextInsertEvent()[])](self.fcQAccessibleTextInsertEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleTextInsertEvent_method_callback_accessibleInterface,
 )
@@ -3574,8 +3705,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextInsertEvent,
   fcQAccessibleTextInsertEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTextInsertEvent) =
-  fcQAccessibleTextInsertEvent_delete(self.h)
 proc textRemoved*(self: gen_qaccessible_types.QAccessibleTextRemoveEvent): string =
   let v_ms = fcQAccessibleTextRemoveEvent_textRemoved(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -3586,19 +3715,23 @@ proc changePosition*(self: gen_qaccessible_types.QAccessibleTextRemoveEvent): ci
   fcQAccessibleTextRemoveEvent_changePosition(self.h)
 
 type QAccessibleTextRemoveEventaccessibleInterfaceProc* = proc(self: QAccessibleTextRemoveEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleTextRemoveEventVTable* = object
+
+type QAccessibleTextRemoveEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTextRemoveEventVTable
   accessibleInterface*: QAccessibleTextRemoveEventaccessibleInterfaceProc
 
 proc QAccessibleTextRemoveEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleTextRemoveEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextRemoveEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextRemoveEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleTextRemoveEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTextRemoveEventVTable](fcQAccessibleTextRemoveEvent_vdata(self)[])
   let self = QAccessibleTextRemoveEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleTextRemoveEvent* {.inheritable.} = ref object of QAccessibleTextRemoveEvent
   vtbl*: cQAccessibleTextRemoveEventVTable
@@ -3609,7 +3742,10 @@ method accessibleInterface*(self: VirtualQAccessibleTextRemoveEvent): gen_qacces
 proc fcQAccessibleTextRemoveEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTextRemoveEvent](fcQAccessibleTextRemoveEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleTextRemoveEvent,
@@ -3622,7 +3758,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextRemoveEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextRemoveEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextRemoveEvent(h: fcQAccessibleTextRemoveEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, position, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  let tmp = gen_qaccessible_types.QAccessibleTextRemoveEvent(h: fcQAccessibleTextRemoveEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, position, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
   fcQAccessibleTextRemoveEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleTextRemoveEvent,
@@ -3635,13 +3771,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextRemoveEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextRemoveEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextRemoveEvent(h: fcQAccessibleTextRemoveEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, position, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  let tmp = gen_qaccessible_types.QAccessibleTextRemoveEvent(h: fcQAccessibleTextRemoveEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, position, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
   fcQAccessibleTextRemoveEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTextRemoveEvent_mvtbl = cQAccessibleTextRemoveEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTextRemoveEvent()[])](self.fcQAccessibleTextRemoveEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleTextRemoveEvent_method_callback_accessibleInterface,
 )
@@ -3661,8 +3798,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextRemoveEvent,
   fcQAccessibleTextRemoveEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTextRemoveEvent) =
-  fcQAccessibleTextRemoveEvent_delete(self.h)
 proc textRemoved*(self: gen_qaccessible_types.QAccessibleTextUpdateEvent): string =
   let v_ms = fcQAccessibleTextUpdateEvent_textRemoved(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -3679,19 +3814,23 @@ proc changePosition*(self: gen_qaccessible_types.QAccessibleTextUpdateEvent): ci
   fcQAccessibleTextUpdateEvent_changePosition(self.h)
 
 type QAccessibleTextUpdateEventaccessibleInterfaceProc* = proc(self: QAccessibleTextUpdateEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleTextUpdateEventVTable* = object
+
+type QAccessibleTextUpdateEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTextUpdateEventVTable
   accessibleInterface*: QAccessibleTextUpdateEventaccessibleInterfaceProc
 
 proc QAccessibleTextUpdateEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleTextUpdateEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextUpdateEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTextUpdateEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleTextUpdateEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTextUpdateEventVTable](fcQAccessibleTextUpdateEvent_vdata(self)[])
   let self = QAccessibleTextUpdateEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleTextUpdateEvent* {.inheritable.} = ref object of QAccessibleTextUpdateEvent
   vtbl*: cQAccessibleTextUpdateEventVTable
@@ -3702,7 +3841,10 @@ method accessibleInterface*(self: VirtualQAccessibleTextUpdateEvent): gen_qacces
 proc fcQAccessibleTextUpdateEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTextUpdateEvent](fcQAccessibleTextUpdateEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleTextUpdateEvent,
@@ -3715,7 +3857,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextUpdateEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextUpdateEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextUpdateEvent(h: fcQAccessibleTextUpdateEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, position, struct_seaqt_string(data: if len(oldText) > 0: addr oldText[0] else: nil, len: csize_t(len(oldText))), struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  let tmp = gen_qaccessible_types.QAccessibleTextUpdateEvent(h: fcQAccessibleTextUpdateEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, position, struct_seaqt_string(data: if len(oldText) > 0: addr oldText[0] else: nil, len: csize_t(len(oldText))), struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
   fcQAccessibleTextUpdateEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleTextUpdateEvent,
@@ -3728,13 +3870,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextUpdateEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTextUpdateEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTextUpdateEvent(h: fcQAccessibleTextUpdateEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, position, struct_seaqt_string(data: if len(oldText) > 0: addr oldText[0] else: nil, len: csize_t(len(oldText))), struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  let tmp = gen_qaccessible_types.QAccessibleTextUpdateEvent(h: fcQAccessibleTextUpdateEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, position, struct_seaqt_string(data: if len(oldText) > 0: addr oldText[0] else: nil, len: csize_t(len(oldText))), struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
   fcQAccessibleTextUpdateEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTextUpdateEvent_mvtbl = cQAccessibleTextUpdateEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTextUpdateEvent()[])](self.fcQAccessibleTextUpdateEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleTextUpdateEvent_method_callback_accessibleInterface,
 )
@@ -3754,28 +3897,30 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTextUpdateEvent,
   fcQAccessibleTextUpdateEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTextUpdateEvent) =
-  fcQAccessibleTextUpdateEvent_delete(self.h)
 proc setValue*(self: gen_qaccessible_types.QAccessibleValueChangeEvent, val: gen_qvariant_types.QVariant): void =
   fcQAccessibleValueChangeEvent_setValue(self.h, val.h)
 
 proc value*(self: gen_qaccessible_types.QAccessibleValueChangeEvent): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAccessibleValueChangeEvent_value(self.h))
+  gen_qvariant_types.QVariant(h: fcQAccessibleValueChangeEvent_value(self.h), owned: true)
 
 type QAccessibleValueChangeEventaccessibleInterfaceProc* = proc(self: QAccessibleValueChangeEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleValueChangeEventVTable* = object
+
+type QAccessibleValueChangeEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleValueChangeEventVTable
   accessibleInterface*: QAccessibleValueChangeEventaccessibleInterfaceProc
 
 proc QAccessibleValueChangeEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleValueChangeEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleValueChangeEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleValueChangeEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleValueChangeEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleValueChangeEventVTable](fcQAccessibleValueChangeEvent_vdata(self)[])
   let self = QAccessibleValueChangeEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleValueChangeEvent* {.inheritable.} = ref object of QAccessibleValueChangeEvent
   vtbl*: cQAccessibleValueChangeEventVTable
@@ -3786,7 +3931,10 @@ method accessibleInterface*(self: VirtualQAccessibleValueChangeEvent): gen_qacce
 proc fcQAccessibleValueChangeEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleValueChangeEvent](fcQAccessibleValueChangeEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleValueChangeEvent,
@@ -3799,7 +3947,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleValueChangeEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleValueChangeEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleValueChangeEvent(h: fcQAccessibleValueChangeEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, val.h))
+  let tmp = gen_qaccessible_types.QAccessibleValueChangeEvent(h: fcQAccessibleValueChangeEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, val.h), owned: true)
   fcQAccessibleValueChangeEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleValueChangeEvent,
@@ -3812,13 +3960,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleValueChangeEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleValueChangeEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleValueChangeEvent(h: fcQAccessibleValueChangeEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, val.h))
+  let tmp = gen_qaccessible_types.QAccessibleValueChangeEvent(h: fcQAccessibleValueChangeEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, val.h), owned: true)
   fcQAccessibleValueChangeEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleValueChangeEvent_mvtbl = cQAccessibleValueChangeEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleValueChangeEvent()[])](self.fcQAccessibleValueChangeEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleValueChangeEvent_method_callback_accessibleInterface,
 )
@@ -3838,8 +3987,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleValueChangeEvent,
   fcQAccessibleValueChangeEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleValueChangeEvent) =
-  fcQAccessibleValueChangeEvent_delete(self.h)
 proc setModelChangeType*(self: gen_qaccessible_types.QAccessibleTableModelChangeEvent, changeType: cint): void =
   fcQAccessibleTableModelChangeEvent_setModelChangeType(self.h, cint(changeType))
 
@@ -3871,19 +4018,23 @@ proc lastColumn*(self: gen_qaccessible_types.QAccessibleTableModelChangeEvent): 
   fcQAccessibleTableModelChangeEvent_lastColumn(self.h)
 
 type QAccessibleTableModelChangeEventaccessibleInterfaceProc* = proc(self: QAccessibleTableModelChangeEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleTableModelChangeEventVTable* = object
+
+type QAccessibleTableModelChangeEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleTableModelChangeEventVTable
   accessibleInterface*: QAccessibleTableModelChangeEventaccessibleInterfaceProc
 
 proc QAccessibleTableModelChangeEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleTableModelChangeEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableModelChangeEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleTableModelChangeEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleTableModelChangeEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleTableModelChangeEventVTable](fcQAccessibleTableModelChangeEvent_vdata(self)[])
   let self = QAccessibleTableModelChangeEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleTableModelChangeEvent* {.inheritable.} = ref object of QAccessibleTableModelChangeEvent
   vtbl*: cQAccessibleTableModelChangeEventVTable
@@ -3894,7 +4045,10 @@ method accessibleInterface*(self: VirtualQAccessibleTableModelChangeEvent): gen_
 proc fcQAccessibleTableModelChangeEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleTableModelChangeEvent](fcQAccessibleTableModelChangeEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleTableModelChangeEvent,
@@ -3907,7 +4061,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTableModelChangeEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTableModelChangeEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTableModelChangeEvent(h: fcQAccessibleTableModelChangeEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, cint(changeType)))
+  let tmp = gen_qaccessible_types.QAccessibleTableModelChangeEvent(h: fcQAccessibleTableModelChangeEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), obj.h, cint(changeType)), owned: true)
   fcQAccessibleTableModelChangeEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleTableModelChangeEvent,
@@ -3920,13 +4074,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTableModelChangeEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleTableModelChangeEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleTableModelChangeEvent(h: fcQAccessibleTableModelChangeEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, cint(changeType)))
+  let tmp = gen_qaccessible_types.QAccessibleTableModelChangeEvent(h: fcQAccessibleTableModelChangeEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, cint(changeType)), owned: true)
   fcQAccessibleTableModelChangeEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleTableModelChangeEvent_mvtbl = cQAccessibleTableModelChangeEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleTableModelChangeEvent()[])](self.fcQAccessibleTableModelChangeEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleTableModelChangeEvent_method_callback_accessibleInterface,
 )
@@ -3946,8 +4101,6 @@ proc create*(T: type gen_qaccessible_types.QAccessibleTableModelChangeEvent,
   fcQAccessibleTableModelChangeEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleTableModelChangeEvent) =
-  fcQAccessibleTableModelChangeEvent_delete(self.h)
 proc message*(self: gen_qaccessible_types.QAccessibleAnnouncementEvent): string =
   let v_ms = fcQAccessibleAnnouncementEvent_message(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -3961,19 +4114,23 @@ proc setPoliteness*(self: gen_qaccessible_types.QAccessibleAnnouncementEvent, po
   fcQAccessibleAnnouncementEvent_setPoliteness(self.h, cint(politeness))
 
 type QAccessibleAnnouncementEventaccessibleInterfaceProc* = proc(self: QAccessibleAnnouncementEvent): gen_qaccessible_types.QAccessibleInterface {.raises: [], gcsafe.}
-type QAccessibleAnnouncementEventVTable* = object
+
+type QAccessibleAnnouncementEventVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibleAnnouncementEventVTable
   accessibleInterface*: QAccessibleAnnouncementEventaccessibleInterfaceProc
 
 proc QAccessibleAnnouncementEventaccessibleInterface*(self: gen_qaccessible_types.QAccessibleAnnouncementEvent): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleAnnouncementEvent_virtualbase_accessibleInterface(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleAnnouncementEvent_virtualbase_accessibleInterface(self.h), owned: false)
 
 
 proc fcQAccessibleAnnouncementEvent_vtable_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibleAnnouncementEventVTable](fcQAccessibleAnnouncementEvent_vdata(self)[])
   let self = QAccessibleAnnouncementEvent(h: self)
   var virtualReturn = vtbl[].accessibleInterface(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQAccessibleAnnouncementEvent* {.inheritable.} = ref object of QAccessibleAnnouncementEvent
   vtbl*: cQAccessibleAnnouncementEventVTable
@@ -3984,7 +4141,10 @@ method accessibleInterface*(self: VirtualQAccessibleAnnouncementEvent): gen_qacc
 proc fcQAccessibleAnnouncementEvent_method_callback_accessibleInterface(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibleAnnouncementEvent](fcQAccessibleAnnouncementEvent_vdata(self)[])
   var virtualReturn = inst.accessibleInterface()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc create*(T: type gen_qaccessible_types.QAccessibleAnnouncementEvent,
@@ -3997,7 +4157,7 @@ proc create*(T: type gen_qaccessible_types.QAccessibleAnnouncementEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleAnnouncementEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleAnnouncementEvent(h: fcQAccessibleAnnouncementEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), objectVal.h, struct_seaqt_string(data: if len(message) > 0: addr message[0] else: nil, len: csize_t(len(message)))))
+  let tmp = gen_qaccessible_types.QAccessibleAnnouncementEvent(h: fcQAccessibleAnnouncementEvent_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), objectVal.h, struct_seaqt_string(data: if len(message) > 0: addr message[0] else: nil, len: csize_t(len(message)))), owned: true)
   fcQAccessibleAnnouncementEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessible_types.QAccessibleAnnouncementEvent,
@@ -4010,13 +4170,14 @@ proc create*(T: type gen_qaccessible_types.QAccessibleAnnouncementEvent,
     GC_unref(vtbl)
   if not isNil(vtbl[].accessibleInterface):
     vtbl[].vtbl.accessibleInterface = fcQAccessibleAnnouncementEvent_vtable_callback_accessibleInterface
-  let tmp = gen_qaccessible_types.QAccessibleAnnouncementEvent(h: fcQAccessibleAnnouncementEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, struct_seaqt_string(data: if len(message) > 0: addr message[0] else: nil, len: csize_t(len(message)))))
+  let tmp = gen_qaccessible_types.QAccessibleAnnouncementEvent(h: fcQAccessibleAnnouncementEvent_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), iface.h, struct_seaqt_string(data: if len(message) > 0: addr message[0] else: nil, len: csize_t(len(message)))), owned: true)
   fcQAccessibleAnnouncementEvent_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibleAnnouncementEvent_mvtbl = cQAccessibleAnnouncementEventVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibleAnnouncementEvent()[])](self.fcQAccessibleAnnouncementEvent_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   accessibleInterface: fcQAccessibleAnnouncementEvent_method_callback_accessibleInterface,
 )
@@ -4036,5 +4197,3 @@ proc create*(T: type gen_qaccessible_types.QAccessibleAnnouncementEvent,
   fcQAccessibleAnnouncementEvent_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qaccessible_types.QAccessibleAnnouncementEvent) =
-  fcQAccessibleAnnouncementEvent_delete(self.h)

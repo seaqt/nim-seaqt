@@ -1,4 +1,4 @@
-type QPermission* {.inheritable, pure.} = object
+type QPermission* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

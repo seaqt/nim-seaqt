@@ -182,10 +182,9 @@ proc fcQRangeModel_protectedbase_senderSignalIndex(self: pointer): cint {.import
 proc fcQRangeModel_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QRangeModel_protectedbase_receivers".}
 proc fcQRangeModel_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QRangeModel_protectedbase_isSignalConnected".}
 proc fcQRangeModel_staticMetaObject(): pointer {.importc: "QRangeModel_staticMetaObject".}
-proc fcQRangeModel_delete(self: pointer) {.importc: "QRangeModel_delete".}
 
 proc metaObject*(self: gen_qrangemodel_types.QRangeModel): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRangeModel_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRangeModel_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qrangemodel_types.QRangeModel, param1: cstring): pointer =
   fcQRangeModel_metacast(self.h, param1)
@@ -200,13 +199,13 @@ proc tr*(_: type gen_qrangemodel_types.QRangeModel, s: cstring): string =
   vx_ret
 
 proc index*(self: gen_qrangemodel_types.QRangeModel, row: cint, column: cint): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_indexRowColumn(self.h, row, column))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_indexRowColumn(self.h, row, column), owned: true)
 
 proc parent*(self: gen_qrangemodel_types.QRangeModel, child: gen_qabstractitemmodel_types.QModelIndex): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_parent(self.h, child.h))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_parent(self.h, child.h), owned: true)
 
 proc sibling*(self: gen_qrangemodel_types.QRangeModel, row: cint, column: cint, index: gen_qabstractitemmodel_types.QModelIndex): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_sibling(self.h, row, column, index.h))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_sibling(self.h, row, column, index.h), owned: true)
 
 proc rowCount*(self: gen_qrangemodel_types.QRangeModel): cint =
   fcQRangeModel_rowCount(self.h)
@@ -218,13 +217,13 @@ proc flags*(self: gen_qrangemodel_types.QRangeModel, index: gen_qabstractitemmod
   cint(fcQRangeModel_flags(self.h, index.h))
 
 proc headerData*(self: gen_qrangemodel_types.QRangeModel, section: cint, orientation: cint, role: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQRangeModel_headerData(self.h, section, cint(orientation), role))
+  gen_qvariant_types.QVariant(h: fcQRangeModel_headerData(self.h, section, cint(orientation), role), owned: true)
 
 proc setHeaderData*(self: gen_qrangemodel_types.QRangeModel, section: cint, orientation: cint, data: gen_qvariant_types.QVariant, role: cint): bool =
   fcQRangeModel_setHeaderData(self.h, section, cint(orientation), data.h, role)
 
 proc data*(self: gen_qrangemodel_types.QRangeModel, index: gen_qabstractitemmodel_types.QModelIndex, role: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQRangeModel_data(self.h, index.h, role))
+  gen_qvariant_types.QVariant(h: fcQRangeModel_data(self.h, index.h, role), owned: true)
 
 proc setData*(self: gen_qrangemodel_types.QRangeModel, index: gen_qabstractitemmodel_types.QModelIndex, data: gen_qvariant_types.QVariant, role: cint): bool =
   fcQRangeModel_setData(self.h, index.h, data.h, role)
@@ -237,7 +236,7 @@ proc itemData*(self: gen_qrangemodel_types.QRangeModel, index: gen_qabstractitem
   for i in 0..<v_mm.len:
     var v_entry_Key = v_Keys[i]
 
-    var v_entry_Value = gen_qvariant_types.QVariant(h: v_Values[i])
+    var v_entry_Value = gen_qvariant_types.QVariant(h: v_Values[i], owned: true)
 
     vx_ret[v_entry_Key] = v_entry_Value
   c_free(v_mm.keys)
@@ -248,8 +247,11 @@ proc setItemData*(self: gen_qrangemodel_types.QRangeModel, index: gen_qabstracti
   var data_Keys_CArray = newSeq[cint](len(data))
   var data_Values_CArray = newSeq[pointer](len(data))
   var data_ctr = 0
-  for data_k, data_v in data:
+  for data_k in data.keys():
     data_Keys_CArray[data_ctr] = data_k
+    data_ctr += 1
+  data_ctr = 0
+  for data_v in data.values():
     data_Values_CArray[data_ctr] = data_v.h
     data_ctr += 1
 
@@ -298,8 +300,11 @@ proc setRoleNames*(self: gen_qrangemodel_types.QRangeModel, names: Table[cint,se
   var names_Keys_CArray = newSeq[cint](len(names))
   var names_Values_CArray = newSeq[struct_seaqt_string](len(names))
   var names_ctr = 0
-  for names_k, names_v in names:
+  for names_k in names.keys():
     names_Keys_CArray[names_ctr] = names_k
+    names_ctr += 1
+  names_ctr = 0
+  for names_v in names.values():
     names_Values_CArray[names_ctr] = struct_seaqt_string(data: if len(names_v) > 0: addr names_v[0] else: nil, len: csize_t(len(names_v)))
     names_ctr += 1
 
@@ -318,7 +323,7 @@ proc hasChildren*(self: gen_qrangemodel_types.QRangeModel): bool =
   fcQRangeModel_hasChildren(self.h)
 
 proc buddy*(self: gen_qrangemodel_types.QRangeModel, index: gen_qabstractitemmodel_types.QModelIndex): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_buddy(self.h, index.h))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_buddy(self.h, index.h), owned: true)
 
 proc canDropMimeData*(self: gen_qrangemodel_types.QRangeModel, data: gen_qmimedata_types.QMimeData, action: cint, row: cint, column: cint, parent: gen_qabstractitemmodel_types.QModelIndex): bool =
   fcQRangeModel_canDropMimeData(self.h, data.h, cint(action), row, column, parent.h)
@@ -331,7 +336,7 @@ proc mimeData*(self: gen_qrangemodel_types.QRangeModel, indexes: openArray[gen_q
   for i in 0..<len(indexes):
     indexes_CArray[i] = indexes[i].h
 
-  gen_qmimedata_types.QMimeData(h: fcQRangeModel_mimeData(self.h, struct_seaqt_array(len: csize_t(len(indexes)), data: if len(indexes) == 0: nil else: addr(indexes_CArray[0]))))
+  gen_qmimedata_types.QMimeData(h: fcQRangeModel_mimeData(self.h, struct_seaqt_array(len: csize_t(len(indexes)), data: if len(indexes) == 0: nil else: addr(indexes_CArray[0]))), owned: false)
 
 proc mimeTypes*(self: gen_qrangemodel_types.QRangeModel): seq[string] =
   var v_ma = fcQRangeModel_mimeTypes(self.h)
@@ -350,7 +355,7 @@ proc match*(self: gen_qrangemodel_types.QRangeModel, start: gen_qabstractitemmod
   var vx_ret = newSeq[gen_qabstractitemmodel_types.QModelIndex](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qabstractitemmodel_types.QModelIndex(h: v_outCast[i])
+    vx_ret[i] = gen_qabstractitemmodel_types.QModelIndex(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -361,7 +366,7 @@ proc sort*(self: gen_qrangemodel_types.QRangeModel, column: cint, order: cint): 
   fcQRangeModel_sort(self.h, column, cint(order))
 
 proc sortCollator*(self: gen_qrangemodel_types.QRangeModel): gen_qcollator_types.QCollator =
-  gen_qcollator_types.QCollator(h: fcQRangeModel_sortCollator(self.h))
+  gen_qcollator_types.QCollator(h: fcQRangeModel_sortCollator(self.h), owned: true)
 
 proc setSortCollator*(self: gen_qrangemodel_types.QRangeModel, collator: gen_qcollator_types.QCollator): void =
   fcQRangeModel_setSortCollator(self.h, collator.h)
@@ -379,7 +384,7 @@ proc resetSortRole*(self: gen_qrangemodel_types.QRangeModel): void =
   fcQRangeModel_resetSortRole(self.h)
 
 proc span*(self: gen_qrangemodel_types.QRangeModel, index: gen_qabstractitemmodel_types.QModelIndex): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQRangeModel_span(self.h, index.h))
+  gen_qsize_types.QSize(h: fcQRangeModel_span(self.h, index.h), owned: true)
 
 proc supportedDragActions*(self: gen_qrangemodel_types.QRangeModel): cint =
   cint(fcQRangeModel_supportedDragActions(self.h))
@@ -469,7 +474,7 @@ proc sortCollatorChanged*(self: gen_qrangemodel_types.QRangeModel, collator: gen
 type QRangeModelsortCollatorChangedSlot* = proc(collator: gen_qcollator_types.QCollator)
 proc fcQRangeModel_slot_callback_sortCollatorChanged(slot: int, collator: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QRangeModelsortCollatorChangedSlot](cast[pointer](slot))
-  let slotval1 = gen_qcollator_types.QCollator(h: collator)
+  let slotval1 = gen_qcollator_types.QCollator(h: collator, owned: false)
 
   nimfunc[](slotval1)
 
@@ -536,7 +541,7 @@ proc tr*(_: type gen_qrangemodel_types.QRangeModel, s: cstring, c: cstring, n: c
   vx_ret
 
 proc index*(self: gen_qrangemodel_types.QRangeModel, row: cint, column: cint, parent: gen_qabstractitemmodel_types.QModelIndex): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_indexRowColumnParent(self.h, row, column, parent.h))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_indexRowColumnParent(self.h, row, column, parent.h), owned: true)
 
 proc rowCount*(self: gen_qrangemodel_types.QRangeModel, parent: gen_qabstractitemmodel_types.QModelIndex): cint =
   fcQRangeModel_rowCountParent(self.h, parent.h)
@@ -560,7 +565,7 @@ proc hasChildren*(self: gen_qrangemodel_types.QRangeModel, parent: gen_qabstract
   fcQRangeModel_hasChildrenParent(self.h, parent.h)
 
 proc createIndex*(self: gen_qrangemodel_types.QRangeModel, row: cint, column: cint): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_protectedbase_createIndex_row_column(self.h, row, column))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQRangeModel_protectedbase_createIndex_row_column(self.h, row, column), owned: true)
 
 proc encodeData*(self: gen_qrangemodel_types.QRangeModel, indexes: openArray[gen_qabstractitemmodel_types.QModelIndex], stream: gen_qdatastream_types.QDataStream): void =
   var indexes_CArray = newSeq[pointer](len(indexes))
@@ -633,12 +638,12 @@ proc persistentIndexList*(self: gen_qrangemodel_types.QRangeModel): seq[gen_qabs
   var vx_ret = newSeq[gen_qabstractitemmodel_types.QModelIndex](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qabstractitemmodel_types.QModelIndex(h: v_outCast[i])
+    vx_ret[i] = gen_qabstractitemmodel_types.QModelIndex(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
 proc sender*(self: gen_qrangemodel_types.QRangeModel): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRangeModel_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRangeModel_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qrangemodel_types.QRangeModel): cint =
   fcQRangeModel_protectedbase_senderSignalIndex(self.h)
@@ -651,5 +656,3 @@ proc isSignalConnected*(self: gen_qrangemodel_types.QRangeModel, signal: gen_qme
 
 proc staticMetaObject*(_: type gen_qrangemodel_types.QRangeModel): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRangeModel_staticMetaObject())
-proc delete*(self: gen_qrangemodel_types.QRangeModel) =
-  fcQRangeModel_delete(self.h)

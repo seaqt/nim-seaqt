@@ -91,17 +91,13 @@ proc fcQXmlStreamAttribute_new(): ptr cQXmlStreamAttribute {.importc: "QXmlStrea
 proc fcQXmlStreamAttribute_new2(qualifiedName: struct_seaqt_string, value: struct_seaqt_string): ptr cQXmlStreamAttribute {.importc: "QXmlStreamAttribute_new_qualifiedName_value".}
 proc fcQXmlStreamAttribute_new3(namespaceUri: struct_seaqt_string, name: struct_seaqt_string, value: struct_seaqt_string): ptr cQXmlStreamAttribute {.importc: "QXmlStreamAttribute_new_namespaceUri_name_value".}
 proc fcQXmlStreamAttribute_new4(fromVal: pointer): ptr cQXmlStreamAttribute {.importc: "QXmlStreamAttribute_new_from".}
-proc fcQXmlStreamAttribute_delete(self: pointer) {.importc: "QXmlStreamAttribute_delete".}
 proc fcQXmlStreamNamespaceDeclaration_new(): ptr cQXmlStreamNamespaceDeclaration {.importc: "QXmlStreamNamespaceDeclaration_new".}
 proc fcQXmlStreamNamespaceDeclaration_new2(prefix: struct_seaqt_string, namespaceUri: struct_seaqt_string): ptr cQXmlStreamNamespaceDeclaration {.importc: "QXmlStreamNamespaceDeclaration_new_prefix_namespaceUri".}
 proc fcQXmlStreamNamespaceDeclaration_new3(fromVal: pointer): ptr cQXmlStreamNamespaceDeclaration {.importc: "QXmlStreamNamespaceDeclaration_new_from".}
-proc fcQXmlStreamNamespaceDeclaration_delete(self: pointer) {.importc: "QXmlStreamNamespaceDeclaration_delete".}
 proc fcQXmlStreamNotationDeclaration_new(): ptr cQXmlStreamNotationDeclaration {.importc: "QXmlStreamNotationDeclaration_new".}
 proc fcQXmlStreamNotationDeclaration_new2(fromVal: pointer): ptr cQXmlStreamNotationDeclaration {.importc: "QXmlStreamNotationDeclaration_new_from".}
-proc fcQXmlStreamNotationDeclaration_delete(self: pointer) {.importc: "QXmlStreamNotationDeclaration_delete".}
 proc fcQXmlStreamEntityDeclaration_new(): ptr cQXmlStreamEntityDeclaration {.importc: "QXmlStreamEntityDeclaration_new".}
 proc fcQXmlStreamEntityDeclaration_new2(fromVal: pointer): ptr cQXmlStreamEntityDeclaration {.importc: "QXmlStreamEntityDeclaration_new_from".}
-proc fcQXmlStreamEntityDeclaration_delete(self: pointer) {.importc: "QXmlStreamEntityDeclaration_delete".}
 proc fcQXmlStreamEntityResolver_resolveUndeclaredEntity(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QXmlStreamEntityResolver_resolveUndeclaredEntity".}
 proc fcQXmlStreamEntityResolver_vdata(self: pointer): ptr pointer {.importc: "QXmlStreamEntityResolver_vdata".}
 proc fvdata_cQXmlStreamEntityResolver(self: pointer): pointer {.importc: "vdata_QXmlStreamEntityResolver".}
@@ -111,7 +107,6 @@ type cQXmlStreamEntityResolverVTable {.pure.} = object
   resolveUndeclaredEntity*: proc(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.cdecl, raises: [], gcsafe.}
 proc fcQXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(self: pointer, name: struct_seaqt_string): struct_seaqt_string {.importc: "QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity".}
 proc fcQXmlStreamEntityResolver_new(vtbl: pointer, vdata: csize_t): ptr cQXmlStreamEntityResolver {.importc: "QXmlStreamEntityResolver_new".}
-proc fcQXmlStreamEntityResolver_delete(self: pointer) {.importc: "QXmlStreamEntityResolver_delete".}
 proc fcQXmlStreamReader_setDevice(self: pointer, device: pointer): void {.importc: "QXmlStreamReader_setDevice".}
 proc fcQXmlStreamReader_device(self: pointer): pointer {.importc: "QXmlStreamReader_device".}
 proc fcQXmlStreamReader_addData(self: pointer, data: struct_seaqt_string): void {.importc: "QXmlStreamReader_addData".}
@@ -160,7 +155,6 @@ proc fcQXmlStreamReader_raiseErrorMessage(self: pointer, message: struct_seaqt_s
 proc fcQXmlStreamReader_new(): ptr cQXmlStreamReader {.importc: "QXmlStreamReader_new".}
 proc fcQXmlStreamReader_new2(device: pointer): ptr cQXmlStreamReader {.importc: "QXmlStreamReader_new_device".}
 proc fcQXmlStreamReader_new3(data: struct_seaqt_string): ptr cQXmlStreamReader {.importc: "QXmlStreamReader_new_data".}
-proc fcQXmlStreamReader_delete(self: pointer) {.importc: "QXmlStreamReader_delete".}
 proc fcQXmlStreamWriter_setDevice(self: pointer, device: pointer): void {.importc: "QXmlStreamWriter_setDevice".}
 proc fcQXmlStreamWriter_device(self: pointer): pointer {.importc: "QXmlStreamWriter_device".}
 proc fcQXmlStreamWriter_setAutoFormatting(self: pointer, autoFormatting: bool): void {.importc: "QXmlStreamWriter_setAutoFormatting".}
@@ -200,7 +194,6 @@ proc fcQXmlStreamWriter_writeNamespaceNamespaceUriPrefix(self: pointer, namespac
 proc fcQXmlStreamWriter_writeProcessingInstructionTargetData(self: pointer, target: struct_seaqt_string, data: struct_seaqt_string): void {.importc: "QXmlStreamWriter_writeProcessingInstruction_target_data".}
 proc fcQXmlStreamWriter_new(): ptr cQXmlStreamWriter {.importc: "QXmlStreamWriter_new".}
 proc fcQXmlStreamWriter_new2(device: pointer): ptr cQXmlStreamWriter {.importc: "QXmlStreamWriter_new_device".}
-proc fcQXmlStreamWriter_delete(self: pointer) {.importc: "QXmlStreamWriter_delete".}
 
 proc isDefault*(self: gen_qxmlstream_types.QXmlStreamAttribute): bool =
   fcQXmlStreamAttribute_isDefault(self.h)
@@ -209,53 +202,45 @@ proc operatorAssign*(self: gen_qxmlstream_types.QXmlStreamAttribute, fromVal: ge
   fcQXmlStreamAttribute_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qxmlstream_types.QXmlStreamAttribute): gen_qxmlstream_types.QXmlStreamAttribute =
-  let tmp = gen_qxmlstream_types.QXmlStreamAttribute(h: fcQXmlStreamAttribute_new())
+  let tmp = gen_qxmlstream_types.QXmlStreamAttribute(h: fcQXmlStreamAttribute_new(), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamAttribute,
     qualifiedName: openArray[char], value: openArray[char]): gen_qxmlstream_types.QXmlStreamAttribute =
-  let tmp = gen_qxmlstream_types.QXmlStreamAttribute(h: fcQXmlStreamAttribute_new2(struct_seaqt_string(data: if len(qualifiedName) > 0: addr qualifiedName[0] else: nil, len: csize_t(len(qualifiedName))), struct_seaqt_string(data: if len(value) > 0: addr value[0] else: nil, len: csize_t(len(value)))))
+  let tmp = gen_qxmlstream_types.QXmlStreamAttribute(h: fcQXmlStreamAttribute_new2(struct_seaqt_string(data: if len(qualifiedName) > 0: addr qualifiedName[0] else: nil, len: csize_t(len(qualifiedName))), struct_seaqt_string(data: if len(value) > 0: addr value[0] else: nil, len: csize_t(len(value)))), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamAttribute,
     namespaceUri: openArray[char], name: openArray[char], value: openArray[char]): gen_qxmlstream_types.QXmlStreamAttribute =
-  let tmp = gen_qxmlstream_types.QXmlStreamAttribute(h: fcQXmlStreamAttribute_new3(struct_seaqt_string(data: if len(namespaceUri) > 0: addr namespaceUri[0] else: nil, len: csize_t(len(namespaceUri))), struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))), struct_seaqt_string(data: if len(value) > 0: addr value[0] else: nil, len: csize_t(len(value)))))
+  let tmp = gen_qxmlstream_types.QXmlStreamAttribute(h: fcQXmlStreamAttribute_new3(struct_seaqt_string(data: if len(namespaceUri) > 0: addr namespaceUri[0] else: nil, len: csize_t(len(namespaceUri))), struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))), struct_seaqt_string(data: if len(value) > 0: addr value[0] else: nil, len: csize_t(len(value)))), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamAttribute,
     fromVal: gen_qxmlstream_types.QXmlStreamAttribute): gen_qxmlstream_types.QXmlStreamAttribute =
-  let tmp = gen_qxmlstream_types.QXmlStreamAttribute(h: fcQXmlStreamAttribute_new4(fromVal.h))
+  let tmp = gen_qxmlstream_types.QXmlStreamAttribute(h: fcQXmlStreamAttribute_new4(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qxmlstream_types.QXmlStreamAttribute) =
-  fcQXmlStreamAttribute_delete(self.h)
 proc create*(T: type gen_qxmlstream_types.QXmlStreamNamespaceDeclaration): gen_qxmlstream_types.QXmlStreamNamespaceDeclaration =
-  let tmp = gen_qxmlstream_types.QXmlStreamNamespaceDeclaration(h: fcQXmlStreamNamespaceDeclaration_new())
+  let tmp = gen_qxmlstream_types.QXmlStreamNamespaceDeclaration(h: fcQXmlStreamNamespaceDeclaration_new(), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamNamespaceDeclaration,
     prefix: openArray[char], namespaceUri: openArray[char]): gen_qxmlstream_types.QXmlStreamNamespaceDeclaration =
-  let tmp = gen_qxmlstream_types.QXmlStreamNamespaceDeclaration(h: fcQXmlStreamNamespaceDeclaration_new2(struct_seaqt_string(data: if len(prefix) > 0: addr prefix[0] else: nil, len: csize_t(len(prefix))), struct_seaqt_string(data: if len(namespaceUri) > 0: addr namespaceUri[0] else: nil, len: csize_t(len(namespaceUri)))))
+  let tmp = gen_qxmlstream_types.QXmlStreamNamespaceDeclaration(h: fcQXmlStreamNamespaceDeclaration_new2(struct_seaqt_string(data: if len(prefix) > 0: addr prefix[0] else: nil, len: csize_t(len(prefix))), struct_seaqt_string(data: if len(namespaceUri) > 0: addr namespaceUri[0] else: nil, len: csize_t(len(namespaceUri)))), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamNamespaceDeclaration,
     fromVal: gen_qxmlstream_types.QXmlStreamNamespaceDeclaration): gen_qxmlstream_types.QXmlStreamNamespaceDeclaration =
-  let tmp = gen_qxmlstream_types.QXmlStreamNamespaceDeclaration(h: fcQXmlStreamNamespaceDeclaration_new3(fromVal.h))
+  let tmp = gen_qxmlstream_types.QXmlStreamNamespaceDeclaration(h: fcQXmlStreamNamespaceDeclaration_new3(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qxmlstream_types.QXmlStreamNamespaceDeclaration) =
-  fcQXmlStreamNamespaceDeclaration_delete(self.h)
 proc create*(T: type gen_qxmlstream_types.QXmlStreamNotationDeclaration): gen_qxmlstream_types.QXmlStreamNotationDeclaration =
-  let tmp = gen_qxmlstream_types.QXmlStreamNotationDeclaration(h: fcQXmlStreamNotationDeclaration_new())
+  let tmp = gen_qxmlstream_types.QXmlStreamNotationDeclaration(h: fcQXmlStreamNotationDeclaration_new(), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamNotationDeclaration,
     fromVal: gen_qxmlstream_types.QXmlStreamNotationDeclaration): gen_qxmlstream_types.QXmlStreamNotationDeclaration =
-  let tmp = gen_qxmlstream_types.QXmlStreamNotationDeclaration(h: fcQXmlStreamNotationDeclaration_new2(fromVal.h))
+  let tmp = gen_qxmlstream_types.QXmlStreamNotationDeclaration(h: fcQXmlStreamNotationDeclaration_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qxmlstream_types.QXmlStreamNotationDeclaration) =
-  fcQXmlStreamNotationDeclaration_delete(self.h)
 proc create*(T: type gen_qxmlstream_types.QXmlStreamEntityDeclaration): gen_qxmlstream_types.QXmlStreamEntityDeclaration =
-  let tmp = gen_qxmlstream_types.QXmlStreamEntityDeclaration(h: fcQXmlStreamEntityDeclaration_new())
+  let tmp = gen_qxmlstream_types.QXmlStreamEntityDeclaration(h: fcQXmlStreamEntityDeclaration_new(), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamEntityDeclaration,
     fromVal: gen_qxmlstream_types.QXmlStreamEntityDeclaration): gen_qxmlstream_types.QXmlStreamEntityDeclaration =
-  let tmp = gen_qxmlstream_types.QXmlStreamEntityDeclaration(h: fcQXmlStreamEntityDeclaration_new2(fromVal.h))
+  let tmp = gen_qxmlstream_types.QXmlStreamEntityDeclaration(h: fcQXmlStreamEntityDeclaration_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qxmlstream_types.QXmlStreamEntityDeclaration) =
-  fcQXmlStreamEntityDeclaration_delete(self.h)
 proc resolveUndeclaredEntity*(self: gen_qxmlstream_types.QXmlStreamEntityResolver, name: openArray[char]): string =
   let v_ms = fcQXmlStreamEntityResolver_resolveUndeclaredEntity(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
   let vx_ret = string.fromBytes(v_ms)
@@ -263,7 +248,8 @@ proc resolveUndeclaredEntity*(self: gen_qxmlstream_types.QXmlStreamEntityResolve
   vx_ret
 
 type QXmlStreamEntityResolverresolveUndeclaredEntityProc* = proc(self: QXmlStreamEntityResolver, name: openArray[char]): string {.raises: [], gcsafe.}
-type QXmlStreamEntityResolverVTable* = object
+
+type QXmlStreamEntityResolverVTable* {.inheritable, pure.} = object
   vtbl: cQXmlStreamEntityResolverVTable
   resolveUndeclaredEntity*: QXmlStreamEntityResolverresolveUndeclaredEntityProc
 
@@ -313,13 +299,14 @@ proc create*(T: type gen_qxmlstream_types.QXmlStreamEntityResolver,
     GC_unref(vtbl)
   if not isNil(vtbl[].resolveUndeclaredEntity):
     vtbl[].vtbl.resolveUndeclaredEntity = fcQXmlStreamEntityResolver_vtable_callback_resolveUndeclaredEntity
-  let tmp = gen_qxmlstream_types.QXmlStreamEntityResolver(h: fcQXmlStreamEntityResolver_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qxmlstream_types.QXmlStreamEntityResolver(h: fcQXmlStreamEntityResolver_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQXmlStreamEntityResolver_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQXmlStreamEntityResolver_mvtbl = cQXmlStreamEntityResolverVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQXmlStreamEntityResolver()[])](self.fcQXmlStreamEntityResolver_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   resolveUndeclaredEntity: fcQXmlStreamEntityResolver_method_callback_resolveUndeclaredEntity,
 )
@@ -330,13 +317,11 @@ proc create*(T: type gen_qxmlstream_types.QXmlStreamEntityResolver,
   fcQXmlStreamEntityResolver_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qxmlstream_types.QXmlStreamEntityResolver) =
-  fcQXmlStreamEntityResolver_delete(self.h)
 proc setDevice*(self: gen_qxmlstream_types.QXmlStreamReader, device: gen_qiodevice_types.QIODevice): void =
   fcQXmlStreamReader_setDevice(self.h, device.h)
 
 proc device*(self: gen_qxmlstream_types.QXmlStreamReader): gen_qiodevice_types.QIODevice =
-  gen_qiodevice_types.QIODevice(h: fcQXmlStreamReader_device(self.h))
+  gen_qiodevice_types.QIODevice(h: fcQXmlStreamReader_device(self.h), owned: false)
 
 proc addData*(self: gen_qxmlstream_types.QXmlStreamReader, data: openArray[char]): void =
   fcQXmlStreamReader_addData(self.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))))
@@ -436,7 +421,7 @@ proc namespaceDeclarations*(self: gen_qxmlstream_types.QXmlStreamReader): seq[ge
   var vx_ret = newSeq[gen_qxmlstream_types.QXmlStreamNamespaceDeclaration](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qxmlstream_types.QXmlStreamNamespaceDeclaration(h: v_outCast[i])
+    vx_ret[i] = gen_qxmlstream_types.QXmlStreamNamespaceDeclaration(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -455,7 +440,7 @@ proc notationDeclarations*(self: gen_qxmlstream_types.QXmlStreamReader): seq[gen
   var vx_ret = newSeq[gen_qxmlstream_types.QXmlStreamNotationDeclaration](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qxmlstream_types.QXmlStreamNotationDeclaration(h: v_outCast[i])
+    vx_ret[i] = gen_qxmlstream_types.QXmlStreamNotationDeclaration(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -464,7 +449,7 @@ proc entityDeclarations*(self: gen_qxmlstream_types.QXmlStreamReader): seq[gen_q
   var vx_ret = newSeq[gen_qxmlstream_types.QXmlStreamEntityDeclaration](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qxmlstream_types.QXmlStreamEntityDeclaration(h: v_outCast[i])
+    vx_ret[i] = gen_qxmlstream_types.QXmlStreamEntityDeclaration(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -493,7 +478,7 @@ proc setEntityResolver*(self: gen_qxmlstream_types.QXmlStreamReader, resolver: g
   fcQXmlStreamReader_setEntityResolver(self.h, resolver.h)
 
 proc entityResolver*(self: gen_qxmlstream_types.QXmlStreamReader): gen_qxmlstream_types.QXmlStreamEntityResolver =
-  gen_qxmlstream_types.QXmlStreamEntityResolver(h: fcQXmlStreamReader_entityResolver(self.h))
+  gen_qxmlstream_types.QXmlStreamEntityResolver(h: fcQXmlStreamReader_entityResolver(self.h), owned: false)
 
 proc readElementText*(self: gen_qxmlstream_types.QXmlStreamReader, behaviour: cint): string =
   let v_ms = fcQXmlStreamReader_readElementTextBehaviour(self.h, cint(behaviour))
@@ -505,23 +490,21 @@ proc raiseError*(self: gen_qxmlstream_types.QXmlStreamReader, message: openArray
   fcQXmlStreamReader_raiseErrorMessage(self.h, struct_seaqt_string(data: if len(message) > 0: addr message[0] else: nil, len: csize_t(len(message))))
 
 proc create*(T: type gen_qxmlstream_types.QXmlStreamReader): gen_qxmlstream_types.QXmlStreamReader =
-  let tmp = gen_qxmlstream_types.QXmlStreamReader(h: fcQXmlStreamReader_new())
+  let tmp = gen_qxmlstream_types.QXmlStreamReader(h: fcQXmlStreamReader_new(), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamReader,
     device: gen_qiodevice_types.QIODevice): gen_qxmlstream_types.QXmlStreamReader =
-  let tmp = gen_qxmlstream_types.QXmlStreamReader(h: fcQXmlStreamReader_new2(device.h))
+  let tmp = gen_qxmlstream_types.QXmlStreamReader(h: fcQXmlStreamReader_new2(device.h), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamReader,
     data: openArray[char]): gen_qxmlstream_types.QXmlStreamReader =
-  let tmp = gen_qxmlstream_types.QXmlStreamReader(h: fcQXmlStreamReader_new3(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  let tmp = gen_qxmlstream_types.QXmlStreamReader(h: fcQXmlStreamReader_new3(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: true)
   tmp
-proc delete*(self: gen_qxmlstream_types.QXmlStreamReader) =
-  fcQXmlStreamReader_delete(self.h)
 proc setDevice*(self: gen_qxmlstream_types.QXmlStreamWriter, device: gen_qiodevice_types.QIODevice): void =
   fcQXmlStreamWriter_setDevice(self.h, device.h)
 
 proc device*(self: gen_qxmlstream_types.QXmlStreamWriter): gen_qiodevice_types.QIODevice =
-  gen_qiodevice_types.QIODevice(h: fcQXmlStreamWriter_device(self.h))
+  gen_qiodevice_types.QIODevice(h: fcQXmlStreamWriter_device(self.h), owned: false)
 
 proc setAutoFormatting*(self: gen_qxmlstream_types.QXmlStreamWriter, autoFormatting: bool): void =
   fcQXmlStreamWriter_setAutoFormatting(self.h, autoFormatting)
@@ -632,11 +615,9 @@ proc writeProcessingInstruction*(self: gen_qxmlstream_types.QXmlStreamWriter, ta
   fcQXmlStreamWriter_writeProcessingInstructionTargetData(self.h, struct_seaqt_string(data: if len(target) > 0: addr target[0] else: nil, len: csize_t(len(target))), struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))))
 
 proc create*(T: type gen_qxmlstream_types.QXmlStreamWriter): gen_qxmlstream_types.QXmlStreamWriter =
-  let tmp = gen_qxmlstream_types.QXmlStreamWriter(h: fcQXmlStreamWriter_new())
+  let tmp = gen_qxmlstream_types.QXmlStreamWriter(h: fcQXmlStreamWriter_new(), owned: true)
   tmp
 proc create*(T: type gen_qxmlstream_types.QXmlStreamWriter,
     device: gen_qiodevice_types.QIODevice): gen_qxmlstream_types.QXmlStreamWriter =
-  let tmp = gen_qxmlstream_types.QXmlStreamWriter(h: fcQXmlStreamWriter_new2(device.h))
+  let tmp = gen_qxmlstream_types.QXmlStreamWriter(h: fcQXmlStreamWriter_new2(device.h), owned: true)
   tmp
-proc delete*(self: gen_qxmlstream_types.QXmlStreamWriter) =
-  fcQXmlStreamWriter_delete(self.h)

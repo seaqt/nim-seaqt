@@ -61,7 +61,6 @@ proc fcQWebEngineFrame_runJavaScript_QStringQuint32(self: pointer, script: struc
 proc fcQWebEngineFrame_new(): ptr cQWebEngineFrame {.importc: "QWebEngineFrame_new".}
 proc fcQWebEngineFrame_new2(fromVal: pointer): ptr cQWebEngineFrame {.importc: "QWebEngineFrame_new_from".}
 proc fcQWebEngineFrame_staticMetaObject(): pointer {.importc: "QWebEngineFrame_staticMetaObject".}
-proc fcQWebEngineFrame_delete(self: pointer) {.importc: "QWebEngineFrame_delete".}
 
 proc operatorAssign*(self: gen_qwebengineframe_types.QWebEngineFrame, fromVal: gen_qwebengineframe_types.QWebEngineFrame): void =
   fcQWebEngineFrame_operatorAssign(self.h, fromVal.h)
@@ -86,15 +85,15 @@ proc children*(self: gen_qwebengineframe_types.QWebEngineFrame): seq[gen_qwebeng
   var vx_ret = newSeq[gen_qwebengineframe_types.QWebEngineFrame](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qwebengineframe_types.QWebEngineFrame(h: v_outCast[i])
+    vx_ret[i] = gen_qwebengineframe_types.QWebEngineFrame(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
 proc url*(self: gen_qwebengineframe_types.QWebEngineFrame): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQWebEngineFrame_url(self.h))
+  gen_qurl_types.QUrl(h: fcQWebEngineFrame_url(self.h), owned: true)
 
 proc size*(self: gen_qwebengineframe_types.QWebEngineFrame): gen_qsize_types.QSizeF =
-  gen_qsize_types.QSizeF(h: fcQWebEngineFrame_size(self.h))
+  gen_qsize_types.QSizeF(h: fcQWebEngineFrame_size(self.h), owned: true)
 
 proc isMainFrame*(self: gen_qwebengineframe_types.QWebEngineFrame): bool =
   fcQWebEngineFrame_isMainFrame(self.h)
@@ -109,13 +108,11 @@ proc runJavaScript*(self: gen_qwebengineframe_types.QWebEngineFrame, script: ope
   fcQWebEngineFrame_runJavaScript_QStringQuint32(self.h, struct_seaqt_string(data: if len(script) > 0: addr script[0] else: nil, len: csize_t(len(script))), worldId)
 
 proc create*(T: type gen_qwebengineframe_types.QWebEngineFrame): gen_qwebengineframe_types.QWebEngineFrame =
-  let tmp = gen_qwebengineframe_types.QWebEngineFrame(h: fcQWebEngineFrame_new())
+  let tmp = gen_qwebengineframe_types.QWebEngineFrame(h: fcQWebEngineFrame_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebengineframe_types.QWebEngineFrame,
     fromVal: gen_qwebengineframe_types.QWebEngineFrame): gen_qwebengineframe_types.QWebEngineFrame =
-  let tmp = gen_qwebengineframe_types.QWebEngineFrame(h: fcQWebEngineFrame_new2(fromVal.h))
+  let tmp = gen_qwebengineframe_types.QWebEngineFrame(h: fcQWebEngineFrame_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qwebengineframe_types.QWebEngineFrame): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineFrame_staticMetaObject())
-proc delete*(self: gen_qwebengineframe_types.QWebEngineFrame) =
-  fcQWebEngineFrame_delete(self.h)

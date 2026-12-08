@@ -79,7 +79,6 @@ proc fcQWebEnginePermission_isPersistent(permissionType: cint): bool {.importc: 
 proc fcQWebEnginePermission_new(): ptr cQWebEnginePermission {.importc: "QWebEnginePermission_new".}
 proc fcQWebEnginePermission_new2(fromVal: pointer): ptr cQWebEnginePermission {.importc: "QWebEnginePermission_new_from".}
 proc fcQWebEnginePermission_staticMetaObject(): pointer {.importc: "QWebEnginePermission_staticMetaObject".}
-proc fcQWebEnginePermission_delete(self: pointer) {.importc: "QWebEnginePermission_delete".}
 
 proc operatorAssign*(self: gen_qwebenginepermission_types.QWebEnginePermission, fromVal: gen_qwebenginepermission_types.QWebEnginePermission): void =
   fcQWebEnginePermission_operatorAssign(self.h, fromVal.h)
@@ -88,7 +87,7 @@ proc swap*(self: gen_qwebenginepermission_types.QWebEnginePermission, other: gen
   fcQWebEnginePermission_swap(self.h, other.h)
 
 proc origin*(self: gen_qwebenginepermission_types.QWebEnginePermission): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQWebEnginePermission_origin(self.h))
+  gen_qurl_types.QUrl(h: fcQWebEnginePermission_origin(self.h), owned: true)
 
 proc permissionType*(self: gen_qwebenginepermission_types.QWebEnginePermission): cint =
   cint(fcQWebEnginePermission_permissionType(self.h))
@@ -112,13 +111,11 @@ proc isPersistent*(_: type gen_qwebenginepermission_types.QWebEnginePermission, 
   fcQWebEnginePermission_isPersistent(cint(permissionType))
 
 proc create*(T: type gen_qwebenginepermission_types.QWebEnginePermission): gen_qwebenginepermission_types.QWebEnginePermission =
-  let tmp = gen_qwebenginepermission_types.QWebEnginePermission(h: fcQWebEnginePermission_new())
+  let tmp = gen_qwebenginepermission_types.QWebEnginePermission(h: fcQWebEnginePermission_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebenginepermission_types.QWebEnginePermission,
     fromVal: gen_qwebenginepermission_types.QWebEnginePermission): gen_qwebenginepermission_types.QWebEnginePermission =
-  let tmp = gen_qwebenginepermission_types.QWebEnginePermission(h: fcQWebEnginePermission_new2(fromVal.h))
+  let tmp = gen_qwebenginepermission_types.QWebEnginePermission(h: fcQWebEnginePermission_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qwebenginepermission_types.QWebEnginePermission): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEnginePermission_staticMetaObject())
-proc delete*(self: gen_qwebenginepermission_types.QWebEnginePermission) =
-  fcQWebEnginePermission_delete(self.h)

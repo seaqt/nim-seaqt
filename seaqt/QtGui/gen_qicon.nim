@@ -292,7 +292,6 @@ proc fcQIcon_new3(fromVal: pointer): ptr cQIcon {.importc: "QIcon_new_from".}
 proc fcQIcon_new4(fileName: struct_seaqt_string): ptr cQIcon {.importc: "QIcon_new_fileName".}
 proc fcQIcon_new5(engine: pointer): ptr cQIcon {.importc: "QIcon_new_engine".}
 proc fcQIcon_staticMetaObject(): pointer {.importc: "QIcon_staticMetaObject".}
-proc fcQIcon_delete(self: pointer) {.importc: "QIcon_delete".}
 
 proc operatorAssign*(self: gen_qicon_types.QIcon, fromVal: gen_qicon_types.QIcon): void =
   fcQIcon_operatorAssign(self.h, fromVal.h)
@@ -301,28 +300,28 @@ proc swap*(self: gen_qicon_types.QIcon, other: gen_qicon_types.QIcon): void =
   fcQIcon_swap(self.h, other.h)
 
 proc ToQVariant*(self: gen_qicon_types.QIcon): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQIcon_ToQVariant(self.h))
+  gen_qvariant_types.QVariant(h: fcQIcon_ToQVariant(self.h), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSize(self.h, size.h))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSize(self.h, size.h), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, w: cint, h: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWH(self.h, w, h))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWH(self.h, w, h), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, extent: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapExtent(self.h, extent))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapExtent(self.h, extent), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize, devicePixelRatio: float64): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeDevicePixelRatio(self.h, size.h, devicePixelRatio))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeDevicePixelRatio(self.h, size.h, devicePixelRatio), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, window: gen_qwindow_types.QWindow, size: gen_qsize_types.QSize): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWindowSize(self.h, window.h, size.h))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWindowSize(self.h, window.h, size.h), owned: true)
 
 proc actualSize*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQIcon_actualSizeSize(self.h, size.h))
+  gen_qsize_types.QSize(h: fcQIcon_actualSizeSize(self.h, size.h), owned: true)
 
 proc actualSize*(self: gen_qicon_types.QIcon, window: gen_qwindow_types.QWindow, size: gen_qsize_types.QSize): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQIcon_actualSizeWindowSize(self.h, window.h, size.h))
+  gen_qsize_types.QSize(h: fcQIcon_actualSizeWindowSize(self.h, window.h, size.h), owned: true)
 
 proc name*(self: gen_qicon_types.QIcon): string =
   let v_ms = fcQIcon_name(self.h)
@@ -359,7 +358,7 @@ proc availableSizes*(self: gen_qicon_types.QIcon): seq[gen_qsize_types.QSize] =
   var vx_ret = newSeq[gen_qsize_types.QSize](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qsize_types.QSize(h: v_outCast[i])
+    vx_ret[i] = gen_qsize_types.QSize(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -370,19 +369,19 @@ proc isMask*(self: gen_qicon_types.QIcon): bool =
   fcQIcon_isMask(self.h)
 
 proc fromTheme*(_: type gen_qicon_types.QIcon, name: openArray[char]): gen_qicon_types.QIcon =
-  gen_qicon_types.QIcon(h: fcQIcon_fromThemeName(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  gen_qicon_types.QIcon(h: fcQIcon_fromThemeName(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
 
 proc fromTheme*(_: type gen_qicon_types.QIcon, name: openArray[char], fallback: gen_qicon_types.QIcon): gen_qicon_types.QIcon =
-  gen_qicon_types.QIcon(h: fcQIcon_fromThemeNameFallback(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))), fallback.h))
+  gen_qicon_types.QIcon(h: fcQIcon_fromThemeNameFallback(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))), fallback.h), owned: true)
 
 proc hasThemeIcon*(_: type gen_qicon_types.QIcon, name: openArray[char]): bool =
   fcQIcon_hasThemeIconName(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
 
 proc fromTheme*(_: type gen_qicon_types.QIcon, icon: cint): gen_qicon_types.QIcon =
-  gen_qicon_types.QIcon(h: fcQIcon_fromThemeIcon(cint(icon)))
+  gen_qicon_types.QIcon(h: fcQIcon_fromThemeIcon(cint(icon)), owned: true)
 
 proc fromTheme*(_: type gen_qicon_types.QIcon, icon: cint, fallback: gen_qicon_types.QIcon): gen_qicon_types.QIcon =
-  gen_qicon_types.QIcon(h: fcQIcon_fromThemeIconFallback(cint(icon), fallback.h))
+  gen_qicon_types.QIcon(h: fcQIcon_fromThemeIconFallback(cint(icon), fallback.h), owned: true)
 
 proc hasThemeIcon*(_: type gen_qicon_types.QIcon, icon: cint): bool =
   fcQIcon_hasThemeIconIcon(cint(icon))
@@ -444,46 +443,46 @@ proc setFallbackThemeName*(_: type gen_qicon_types.QIcon, name: openArray[char])
   fcQIcon_setFallbackThemeName(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
 
 proc pixmap*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize, mode: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeMode(self.h, size.h, cint(mode)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeMode(self.h, size.h, cint(mode)), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize, mode: cint, state: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeModeState(self.h, size.h, cint(mode), cint(state)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeModeState(self.h, size.h, cint(mode), cint(state)), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, w: cint, h: cint, mode: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWHMode(self.h, w, h, cint(mode)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWHMode(self.h, w, h, cint(mode)), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, w: cint, h: cint, mode: cint, state: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWHModeState(self.h, w, h, cint(mode), cint(state)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWHModeState(self.h, w, h, cint(mode), cint(state)), owned: true)
 
 proc pixmap2*(self: gen_qicon_types.QIcon, extent: cint, mode: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapExtentMode(self.h, extent, cint(mode)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapExtentMode(self.h, extent, cint(mode)), owned: true)
 
 proc pixmap2*(self: gen_qicon_types.QIcon, extent: cint, mode: cint, state: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapExtentModeState(self.h, extent, cint(mode), cint(state)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapExtentModeState(self.h, extent, cint(mode), cint(state)), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize, devicePixelRatio: float64, mode: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeDevicePixelRatioMode(self.h, size.h, devicePixelRatio, cint(mode)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeDevicePixelRatioMode(self.h, size.h, devicePixelRatio, cint(mode)), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize, devicePixelRatio: float64, mode: cint, state: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeDevicePixelRatioModeState(self.h, size.h, devicePixelRatio, cint(mode), cint(state)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapSizeDevicePixelRatioModeState(self.h, size.h, devicePixelRatio, cint(mode), cint(state)), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, window: gen_qwindow_types.QWindow, size: gen_qsize_types.QSize, mode: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWindowSizeMode(self.h, window.h, size.h, cint(mode)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWindowSizeMode(self.h, window.h, size.h, cint(mode)), owned: true)
 
 proc pixmap*(self: gen_qicon_types.QIcon, window: gen_qwindow_types.QWindow, size: gen_qsize_types.QSize, mode: cint, state: cint): gen_qpixmap_types.QPixmap =
-  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWindowSizeModeState(self.h, window.h, size.h, cint(mode), cint(state)))
+  gen_qpixmap_types.QPixmap(h: fcQIcon_pixmapWindowSizeModeState(self.h, window.h, size.h, cint(mode), cint(state)), owned: true)
 
 proc actualSize*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize, mode: cint): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQIcon_actualSizeSizeMode(self.h, size.h, cint(mode)))
+  gen_qsize_types.QSize(h: fcQIcon_actualSizeSizeMode(self.h, size.h, cint(mode)), owned: true)
 
 proc actualSize*(self: gen_qicon_types.QIcon, size: gen_qsize_types.QSize, mode: cint, state: cint): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQIcon_actualSizeSizeModeState(self.h, size.h, cint(mode), cint(state)))
+  gen_qsize_types.QSize(h: fcQIcon_actualSizeSizeModeState(self.h, size.h, cint(mode), cint(state)), owned: true)
 
 proc actualSize*(self: gen_qicon_types.QIcon, window: gen_qwindow_types.QWindow, size: gen_qsize_types.QSize, mode: cint): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQIcon_actualSizeWindowSizeMode(self.h, window.h, size.h, cint(mode)))
+  gen_qsize_types.QSize(h: fcQIcon_actualSizeWindowSizeMode(self.h, window.h, size.h, cint(mode)), owned: true)
 
 proc actualSize*(self: gen_qicon_types.QIcon, window: gen_qwindow_types.QWindow, size: gen_qsize_types.QSize, mode: cint, state: cint): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQIcon_actualSizeWindowSizeModeState(self.h, window.h, size.h, cint(mode), cint(state)))
+  gen_qsize_types.QSize(h: fcQIcon_actualSizeWindowSizeModeState(self.h, window.h, size.h, cint(mode), cint(state)), owned: true)
 
 proc paint*(self: gen_qicon_types.QIcon, painter: gen_qpainter_types.QPainter, rect: gen_qrect_types.QRect, alignment: cint): void =
   fcQIcon_paintPainterRectAlignment(self.h, painter.h, rect.h, cint(alignment))
@@ -523,7 +522,7 @@ proc availableSizes*(self: gen_qicon_types.QIcon, mode: cint): seq[gen_qsize_typ
   var vx_ret = newSeq[gen_qsize_types.QSize](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qsize_types.QSize(h: v_outCast[i])
+    vx_ret[i] = gen_qsize_types.QSize(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -532,30 +531,28 @@ proc availableSizes*(self: gen_qicon_types.QIcon, mode: cint, state: cint): seq[
   var vx_ret = newSeq[gen_qsize_types.QSize](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qsize_types.QSize(h: v_outCast[i])
+    vx_ret[i] = gen_qsize_types.QSize(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
 proc create*(T: type gen_qicon_types.QIcon): gen_qicon_types.QIcon =
-  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new())
+  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new(), owned: true)
   tmp
 proc create*(T: type gen_qicon_types.QIcon,
     pixmap: gen_qpixmap_types.QPixmap): gen_qicon_types.QIcon =
-  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new2(pixmap.h))
+  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new2(pixmap.h), owned: true)
   tmp
 proc create*(T: type gen_qicon_types.QIcon,
     fromVal: gen_qicon_types.QIcon): gen_qicon_types.QIcon =
-  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new3(fromVal.h))
+  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new3(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qicon_types.QIcon,
     fileName: openArray[char]): gen_qicon_types.QIcon =
-  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new4(struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName)))))
+  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new4(struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName)))), owned: true)
   tmp
 proc create*(T: type gen_qicon_types.QIcon,
     engine: gen_qiconengine_types.QIconEngine): gen_qicon_types.QIcon =
-  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new5(engine.h))
+  let tmp = gen_qicon_types.QIcon(h: fcQIcon_new5(engine.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qicon_types.QIcon): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQIcon_staticMetaObject())
-proc delete*(self: gen_qicon_types.QIcon) =
-  fcQIcon_delete(self.h)

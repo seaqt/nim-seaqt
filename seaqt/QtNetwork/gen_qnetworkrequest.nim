@@ -186,7 +186,6 @@ proc fcQNetworkRequest_new(): ptr cQNetworkRequest {.importc: "QNetworkRequest_n
 proc fcQNetworkRequest_new2(url: pointer): ptr cQNetworkRequest {.importc: "QNetworkRequest_new_url".}
 proc fcQNetworkRequest_new3(fromVal: pointer): ptr cQNetworkRequest {.importc: "QNetworkRequest_new_from".}
 proc fcQNetworkRequest_staticMetaObject(): pointer {.importc: "QNetworkRequest_staticMetaObject".}
-proc fcQNetworkRequest_delete(self: pointer) {.importc: "QNetworkRequest_delete".}
 
 proc operatorAssign*(self: gen_qnetworkrequest_types.QNetworkRequest, fromVal: gen_qnetworkrequest_types.QNetworkRequest): void =
   fcQNetworkRequest_operatorAssign(self.h, fromVal.h)
@@ -201,19 +200,19 @@ proc operatorNotEqual*(self: gen_qnetworkrequest_types.QNetworkRequest, other: g
   fcQNetworkRequest_operatorNotEqual(self.h, other.h)
 
 proc url*(self: gen_qnetworkrequest_types.QNetworkRequest): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQNetworkRequest_url(self.h))
+  gen_qurl_types.QUrl(h: fcQNetworkRequest_url(self.h), owned: true)
 
 proc setUrl*(self: gen_qnetworkrequest_types.QNetworkRequest, url: gen_qurl_types.QUrl): void =
   fcQNetworkRequest_setUrl(self.h, url.h)
 
 proc headers*(self: gen_qnetworkrequest_types.QNetworkRequest): gen_qhttpheaders_types.QHttpHeaders =
-  gen_qhttpheaders_types.QHttpHeaders(h: fcQNetworkRequest_headers(self.h))
+  gen_qhttpheaders_types.QHttpHeaders(h: fcQNetworkRequest_headers(self.h), owned: true)
 
 proc setHeaders*(self: gen_qnetworkrequest_types.QNetworkRequest, newHeaders: gen_qhttpheaders_types.QHttpHeaders): void =
   fcQNetworkRequest_setHeaders(self.h, newHeaders.h)
 
 proc header*(self: gen_qnetworkrequest_types.QNetworkRequest, header: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQNetworkRequest_header(self.h, cint(header)))
+  gen_qvariant_types.QVariant(h: fcQNetworkRequest_header(self.h, cint(header)), owned: true)
 
 proc setHeader*(self: gen_qnetworkrequest_types.QNetworkRequest, header: cint, value: gen_qvariant_types.QVariant): void =
   fcQNetworkRequest_setHeader(self.h, cint(header), value.h)
@@ -243,13 +242,13 @@ proc setRawHeader*(self: gen_qnetworkrequest_types.QNetworkRequest, headerName: 
   fcQNetworkRequest_setRawHeader(self.h, struct_seaqt_string(data: if len(headerName) > 0: addr headerName[0] else: nil, len: csize_t(len(headerName))), struct_seaqt_string(data: if len(value) > 0: addr value[0] else: nil, len: csize_t(len(value))))
 
 proc attribute*(self: gen_qnetworkrequest_types.QNetworkRequest, code: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQNetworkRequest_attributeCode(self.h, cint(code)))
+  gen_qvariant_types.QVariant(h: fcQNetworkRequest_attributeCode(self.h, cint(code)), owned: true)
 
 proc setAttribute*(self: gen_qnetworkrequest_types.QNetworkRequest, code: cint, value: gen_qvariant_types.QVariant): void =
   fcQNetworkRequest_setAttribute(self.h, cint(code), value.h)
 
 proc sslConfiguration*(self: gen_qnetworkrequest_types.QNetworkRequest): gen_qsslconfiguration_types.QSslConfiguration =
-  gen_qsslconfiguration_types.QSslConfiguration(h: fcQNetworkRequest_sslConfiguration(self.h))
+  gen_qsslconfiguration_types.QSslConfiguration(h: fcQNetworkRequest_sslConfiguration(self.h), owned: true)
 
 proc setSslConfiguration*(self: gen_qnetworkrequest_types.QNetworkRequest, configuration: gen_qsslconfiguration_types.QSslConfiguration): void =
   fcQNetworkRequest_setSslConfiguration(self.h, configuration.h)
@@ -258,7 +257,7 @@ proc setOriginatingObject*(self: gen_qnetworkrequest_types.QNetworkRequest, obje
   fcQNetworkRequest_setOriginatingObject(self.h, objectVal.h)
 
 proc originatingObject*(self: gen_qnetworkrequest_types.QNetworkRequest): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQNetworkRequest_originatingObject(self.h))
+  gen_qobject_types.QObject(h: fcQNetworkRequest_originatingObject(self.h), owned: false)
 
 proc priority*(self: gen_qnetworkrequest_types.QNetworkRequest): cint =
   cint(fcQNetworkRequest_priority(self.h))
@@ -282,13 +281,13 @@ proc setPeerVerifyName*(self: gen_qnetworkrequest_types.QNetworkRequest, peerNam
   fcQNetworkRequest_setPeerVerifyName(self.h, struct_seaqt_string(data: if len(peerName) > 0: addr peerName[0] else: nil, len: csize_t(len(peerName))))
 
 proc http1Configuration*(self: gen_qnetworkrequest_types.QNetworkRequest): gen_qhttp1configuration_types.QHttp1Configuration =
-  gen_qhttp1configuration_types.QHttp1Configuration(h: fcQNetworkRequest_http1Configuration(self.h))
+  gen_qhttp1configuration_types.QHttp1Configuration(h: fcQNetworkRequest_http1Configuration(self.h), owned: true)
 
 proc setHttp1Configuration*(self: gen_qnetworkrequest_types.QNetworkRequest, configuration: gen_qhttp1configuration_types.QHttp1Configuration): void =
   fcQNetworkRequest_setHttp1Configuration(self.h, configuration.h)
 
 proc http2Configuration*(self: gen_qnetworkrequest_types.QNetworkRequest): gen_qhttp2configuration_types.QHttp2Configuration =
-  gen_qhttp2configuration_types.QHttp2Configuration(h: fcQNetworkRequest_http2Configuration(self.h))
+  gen_qhttp2configuration_types.QHttp2Configuration(h: fcQNetworkRequest_http2Configuration(self.h), owned: true)
 
 proc setHttp2Configuration*(self: gen_qnetworkrequest_types.QNetworkRequest, configuration: gen_qhttp2configuration_types.QHttp2Configuration): void =
   fcQNetworkRequest_setHttp2Configuration(self.h, configuration.h)
@@ -330,23 +329,21 @@ proc setTransferTimeout*(self: gen_qnetworkrequest_types.QNetworkRequest): void 
   fcQNetworkRequest_setTransferTimeout(self.h)
 
 proc attribute*(self: gen_qnetworkrequest_types.QNetworkRequest, code: cint, defaultValue: gen_qvariant_types.QVariant): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQNetworkRequest_attributeCodeDefaultValue(self.h, cint(code), defaultValue.h))
+  gen_qvariant_types.QVariant(h: fcQNetworkRequest_attributeCodeDefaultValue(self.h, cint(code), defaultValue.h), owned: true)
 
 proc setTransferTimeout*(self: gen_qnetworkrequest_types.QNetworkRequest, duration: int64): void =
   fcQNetworkRequest_setTransferTimeoutDuration(self.h, duration)
 
 proc create*(T: type gen_qnetworkrequest_types.QNetworkRequest): gen_qnetworkrequest_types.QNetworkRequest =
-  let tmp = gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequest_new())
+  let tmp = gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequest_new(), owned: true)
   tmp
 proc create*(T: type gen_qnetworkrequest_types.QNetworkRequest,
     url: gen_qurl_types.QUrl): gen_qnetworkrequest_types.QNetworkRequest =
-  let tmp = gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequest_new2(url.h))
+  let tmp = gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequest_new2(url.h), owned: true)
   tmp
 proc create*(T: type gen_qnetworkrequest_types.QNetworkRequest,
     fromVal: gen_qnetworkrequest_types.QNetworkRequest): gen_qnetworkrequest_types.QNetworkRequest =
-  let tmp = gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequest_new3(fromVal.h))
+  let tmp = gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequest_new3(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qnetworkrequest_types.QNetworkRequest): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQNetworkRequest_staticMetaObject())
-proc delete*(self: gen_qnetworkrequest_types.QNetworkRequest) =
-  fcQNetworkRequest_delete(self.h)

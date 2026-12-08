@@ -51,7 +51,6 @@ proc fcQSslKeyingMaterial_new(): ptr cQSslKeyingMaterial {.importc: "QSslKeyingM
 proc fcQSslKeyingMaterial_new2(label: struct_seaqt_string, size: int64): ptr cQSslKeyingMaterial {.importc: "QSslKeyingMaterial_new_label_size".}
 proc fcQSslKeyingMaterial_new3(label: struct_seaqt_string, size: int64, context: struct_seaqt_string): ptr cQSslKeyingMaterial {.importc: "QSslKeyingMaterial_new_label_size_context".}
 proc fcQSslKeyingMaterial_new4(fromVal: pointer): ptr cQSslKeyingMaterial {.importc: "QSslKeyingMaterial_new_from".}
-proc fcQSslKeyingMaterial_delete(self: pointer) {.importc: "QSslKeyingMaterial_delete".}
 
 proc operatorAssign*(self: gen_qsslkeyingmaterial_types.QSslKeyingMaterial, fromVal: gen_qsslkeyingmaterial_types.QSslKeyingMaterial): void =
   fcQSslKeyingMaterial_operatorAssign(self.h, fromVal.h)
@@ -81,25 +80,23 @@ proc requestedSize*(self: gen_qsslkeyingmaterial_types.QSslKeyingMaterial): int6
   fcQSslKeyingMaterial_requestedSize(self.h)
 
 proc clone*(self: gen_qsslkeyingmaterial_types.QSslKeyingMaterial): gen_qsslkeyingmaterial_types.QSslKeyingMaterial =
-  gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_clone(self.h))
+  gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_clone(self.h), owned: true)
 
 proc swap*(self: gen_qsslkeyingmaterial_types.QSslKeyingMaterial, other: gen_qsslkeyingmaterial_types.QSslKeyingMaterial): void =
   fcQSslKeyingMaterial_swap(self.h, other.h)
 
 proc create*(T: type gen_qsslkeyingmaterial_types.QSslKeyingMaterial): gen_qsslkeyingmaterial_types.QSslKeyingMaterial =
-  let tmp = gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_new())
+  let tmp = gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_new(), owned: true)
   tmp
 proc create*(T: type gen_qsslkeyingmaterial_types.QSslKeyingMaterial,
     label: openArray[byte], size: int64): gen_qsslkeyingmaterial_types.QSslKeyingMaterial =
-  let tmp = gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_new2(struct_seaqt_string(data: if len(label) > 0: addr label[0] else: nil, len: csize_t(len(label))), size))
+  let tmp = gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_new2(struct_seaqt_string(data: if len(label) > 0: addr label[0] else: nil, len: csize_t(len(label))), size), owned: true)
   tmp
 proc create*(T: type gen_qsslkeyingmaterial_types.QSslKeyingMaterial,
     label: openArray[byte], size: int64, context: openArray[byte]): gen_qsslkeyingmaterial_types.QSslKeyingMaterial =
-  let tmp = gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_new3(struct_seaqt_string(data: if len(label) > 0: addr label[0] else: nil, len: csize_t(len(label))), size, struct_seaqt_string(data: if len(context) > 0: addr context[0] else: nil, len: csize_t(len(context)))))
+  let tmp = gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_new3(struct_seaqt_string(data: if len(label) > 0: addr label[0] else: nil, len: csize_t(len(label))), size, struct_seaqt_string(data: if len(context) > 0: addr context[0] else: nil, len: csize_t(len(context)))), owned: true)
   tmp
 proc create*(T: type gen_qsslkeyingmaterial_types.QSslKeyingMaterial,
     fromVal: gen_qsslkeyingmaterial_types.QSslKeyingMaterial): gen_qsslkeyingmaterial_types.QSslKeyingMaterial =
-  let tmp = gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_new4(fromVal.h))
+  let tmp = gen_qsslkeyingmaterial_types.QSslKeyingMaterial(h: fcQSslKeyingMaterial_new4(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qsslkeyingmaterial_types.QSslKeyingMaterial) =
-  fcQSslKeyingMaterial_delete(self.h)

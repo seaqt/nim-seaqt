@@ -66,7 +66,6 @@ proc fcQWebEngineFileSystemAccessRequest_accessFlags(self: pointer): cint {.impo
 proc fcQWebEngineFileSystemAccessRequest_new(): ptr cQWebEngineFileSystemAccessRequest {.importc: "QWebEngineFileSystemAccessRequest_new".}
 proc fcQWebEngineFileSystemAccessRequest_new2(fromVal: pointer): ptr cQWebEngineFileSystemAccessRequest {.importc: "QWebEngineFileSystemAccessRequest_new_from".}
 proc fcQWebEngineFileSystemAccessRequest_staticMetaObject(): pointer {.importc: "QWebEngineFileSystemAccessRequest_staticMetaObject".}
-proc fcQWebEngineFileSystemAccessRequest_delete(self: pointer) {.importc: "QWebEngineFileSystemAccessRequest_delete".}
 
 proc operatorAssign*(self: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest, fromVal: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest): void =
   fcQWebEngineFileSystemAccessRequest_operatorAssign(self.h, fromVal.h)
@@ -81,10 +80,10 @@ proc reject*(self: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSys
   fcQWebEngineFileSystemAccessRequest_reject(self.h)
 
 proc origin*(self: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQWebEngineFileSystemAccessRequest_origin(self.h))
+  gen_qurl_types.QUrl(h: fcQWebEngineFileSystemAccessRequest_origin(self.h), owned: true)
 
 proc filePath*(self: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQWebEngineFileSystemAccessRequest_filePath(self.h))
+  gen_qurl_types.QUrl(h: fcQWebEngineFileSystemAccessRequest_filePath(self.h), owned: true)
 
 proc handleType*(self: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest): cint =
   cint(fcQWebEngineFileSystemAccessRequest_handleType(self.h))
@@ -93,13 +92,11 @@ proc accessFlags*(self: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFi
   cint(fcQWebEngineFileSystemAccessRequest_accessFlags(self.h))
 
 proc create*(T: type gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest): gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest =
-  let tmp = gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest(h: fcQWebEngineFileSystemAccessRequest_new())
+  let tmp = gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest(h: fcQWebEngineFileSystemAccessRequest_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest,
     fromVal: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest): gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest =
-  let tmp = gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest(h: fcQWebEngineFileSystemAccessRequest_new2(fromVal.h))
+  let tmp = gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest(h: fcQWebEngineFileSystemAccessRequest_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineFileSystemAccessRequest_staticMetaObject())
-proc delete*(self: gen_qwebenginefilesystemaccessrequest_types.QWebEngineFileSystemAccessRequest) =
-  fcQWebEngineFileSystemAccessRequest_delete(self.h)

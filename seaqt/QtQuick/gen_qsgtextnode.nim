@@ -98,13 +98,12 @@ proc fcQSGTextNode_addTextLayoutPositionLayoutSelectionStartSelectionCountLineSt
 proc fcQSGTextNode_addTextLayoutPositionLayoutSelectionStartSelectionCountLineStartLineCount(self: pointer, position: pointer, layout: pointer, selectionStart: cint, selectionCount: cint, lineStart: cint, lineCount: cint): void {.importc: "QSGTextNode_addTextLayout_position_layout_selectionStart_selectionCount_lineStart_lineCount".}
 proc fcQSGTextNode_addTextDocumentPositionDocumentSelectionStart(self: pointer, position: pointer, document: pointer, selectionStart: cint): void {.importc: "QSGTextNode_addTextDocument_position_document_selectionStart".}
 proc fcQSGTextNode_addTextDocumentPositionDocumentSelectionStartSelectionCount(self: pointer, position: pointer, document: pointer, selectionStart: cint, selectionCount: cint): void {.importc: "QSGTextNode_addTextDocument_position_document_selectionStart_selectionCount".}
-proc fcQSGTextNode_delete(self: pointer) {.importc: "QSGTextNode_delete".}
 
 proc setColor*(self: gen_qsgtextnode_types.QSGTextNode, color: gen_qcolor_types.QColor): void =
   fcQSGTextNode_setColor(self.h, color.h)
 
 proc color*(self: gen_qsgtextnode_types.QSGTextNode): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQSGTextNode_color(self.h))
+  gen_qcolor_types.QColor(h: fcQSGTextNode_color(self.h), owned: true)
 
 proc setTextStyle*(self: gen_qsgtextnode_types.QSGTextNode, textStyle: cint): void =
   fcQSGTextNode_setTextStyle(self.h, cint(textStyle))
@@ -116,25 +115,25 @@ proc setStyleColor*(self: gen_qsgtextnode_types.QSGTextNode, styleColor: gen_qco
   fcQSGTextNode_setStyleColor(self.h, styleColor.h)
 
 proc styleColor*(self: gen_qsgtextnode_types.QSGTextNode): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQSGTextNode_styleColor(self.h))
+  gen_qcolor_types.QColor(h: fcQSGTextNode_styleColor(self.h), owned: true)
 
 proc setLinkColor*(self: gen_qsgtextnode_types.QSGTextNode, linkColor: gen_qcolor_types.QColor): void =
   fcQSGTextNode_setLinkColor(self.h, linkColor.h)
 
 proc linkColor*(self: gen_qsgtextnode_types.QSGTextNode): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQSGTextNode_linkColor(self.h))
+  gen_qcolor_types.QColor(h: fcQSGTextNode_linkColor(self.h), owned: true)
 
 proc setSelectionColor*(self: gen_qsgtextnode_types.QSGTextNode, selectionColor: gen_qcolor_types.QColor): void =
   fcQSGTextNode_setSelectionColor(self.h, selectionColor.h)
 
 proc selectionColor*(self: gen_qsgtextnode_types.QSGTextNode): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQSGTextNode_selectionColor(self.h))
+  gen_qcolor_types.QColor(h: fcQSGTextNode_selectionColor(self.h), owned: true)
 
 proc setSelectionTextColor*(self: gen_qsgtextnode_types.QSGTextNode, selectionTextColor: gen_qcolor_types.QColor): void =
   fcQSGTextNode_setSelectionTextColor(self.h, selectionTextColor.h)
 
 proc selectionTextColor*(self: gen_qsgtextnode_types.QSGTextNode): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQSGTextNode_selectionTextColor(self.h))
+  gen_qcolor_types.QColor(h: fcQSGTextNode_selectionTextColor(self.h), owned: true)
 
 proc setRenderType*(self: gen_qsgtextnode_types.QSGTextNode, renderType: cint): void =
   fcQSGTextNode_setRenderType(self.h, cint(renderType))
@@ -161,7 +160,7 @@ proc setViewport*(self: gen_qsgtextnode_types.QSGTextNode, viewport: gen_qrect_t
   fcQSGTextNode_setViewport(self.h, viewport.h)
 
 proc viewport*(self: gen_qsgtextnode_types.QSGTextNode): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQSGTextNode_viewport(self.h))
+  gen_qrect_types.QRectF(h: fcQSGTextNode_viewport(self.h), owned: true)
 
 proc addTextLayout*(self: gen_qsgtextnode_types.QSGTextNode, position: gen_qpoint_types.QPointF, layout: gen_qtextlayout_types.QTextLayout): void =
   fcQSGTextNode_addTextLayoutPositionLayout(self.h, position.h, layout.h)
@@ -187,5 +186,3 @@ proc addTextDocument*(self: gen_qsgtextnode_types.QSGTextNode, position: gen_qpo
 proc addTextDocument*(self: gen_qsgtextnode_types.QSGTextNode, position: gen_qpoint_types.QPointF, document: gen_qtextdocument_types.QTextDocument, selectionStart: cint, selectionCount: cint): void =
   fcQSGTextNode_addTextDocumentPositionDocumentSelectionStartSelectionCount(self.h, position.h, document.h, selectionStart, selectionCount)
 
-proc delete*(self: gen_qsgtextnode_types.QSGTextNode) =
-  fcQSGTextNode_delete(self.h)

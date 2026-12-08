@@ -1,4 +1,4 @@
-type QSslKeyingMaterial* {.inheritable, pure.} = object
+type QSslKeyingMaterial* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

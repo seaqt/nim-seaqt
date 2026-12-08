@@ -1087,7 +1087,6 @@ proc fcQLocale_new5(fromVal: pointer): ptr cQLocale {.importc: "QLocale_new_QLoc
 proc fcQLocale_new6(language: cint, script: cint): ptr cQLocale {.importc: "QLocale_new_QLocale_Language_QLocale_Script".}
 proc fcQLocale_new7(language: cint, script: cint, territory: cint): ptr cQLocale {.importc: "QLocale_new_QLocale_Language_QLocale_Script_QLocale_Territory".}
 proc fcQLocale_staticMetaObject(): pointer {.importc: "QLocale_staticMetaObject".}
-proc fcQLocale_delete(self: pointer) {.importc: "QLocale_delete".}
 
 proc operatorAssign*(self: gen_qlocale_types.QLocale, fromVal: gen_qlocale_types.QLocale): void =
   fcQLocale_operatorAssign(self.h, fromVal.h)
@@ -1294,34 +1293,34 @@ proc dateTimeFormat*(self: gen_qlocale_types.QLocale): string =
   vx_ret
 
 proc toTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char]): gen_qdatetime_types.QTime =
-  gen_qdatetime_types.QTime(h: fcQLocale_toTime_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))))
+  gen_qdatetime_types.QTime(h: fcQLocale_toTime_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))), owned: true)
 
 proc toTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char]): gen_qdatetime_types.QTime =
-  gen_qdatetime_types.QTime(h: fcQLocale_toTime_QString_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format)))))
+  gen_qdatetime_types.QTime(h: fcQLocale_toTime_QString_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format)))), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char]): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char]): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format)))))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format)))), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char]): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char]): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format)))))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format)))), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: cint, cal: gen_qcalendar_types.QCalendar): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QLocale_FormatType_QCalendar(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), cal.h))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QLocale_FormatType_QCalendar(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), cal.h), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char], cal: gen_qcalendar_types.QCalendar): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QString_QCalendar(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), cal.h))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QString_QCalendar(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), cal.h), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: cint, cal: gen_qcalendar_types.QCalendar): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QLocale_FormatType_QCalendar(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), cal.h))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QLocale_FormatType_QCalendar(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), cal.h), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char], cal: gen_qcalendar_types.QCalendar): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QString_QCalendar(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), cal.h))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QString_QCalendar(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), cal.h), owned: true)
 
 proc decimalPoint*(self: gen_qlocale_types.QLocale): string =
   let v_ms = fcQLocale_decimalPoint(self.h)
@@ -1417,7 +1416,7 @@ proc measurementSystem*(self: gen_qlocale_types.QLocale): cint =
   cint(fcQLocale_measurementSystem(self.h))
 
 proc collation*(self: gen_qlocale_types.QLocale): gen_qlocale_types.QLocale =
-  gen_qlocale_types.QLocale(h: fcQLocale_collation(self.h))
+  gen_qlocale_types.QLocale(h: fcQLocale_collation(self.h), owned: true)
 
 proc textDirection*(self: gen_qlocale_types.QLocale): cint =
   cint(fcQLocale_textDirection(self.h))
@@ -1558,17 +1557,17 @@ proc setDefault*(_: type gen_qlocale_types.QLocale, locale: gen_qlocale_types.QL
   fcQLocale_setDefault(locale.h)
 
 proc c*(_: type gen_qlocale_types.QLocale): gen_qlocale_types.QLocale =
-  gen_qlocale_types.QLocale(h: fcQLocale_c())
+  gen_qlocale_types.QLocale(h: fcQLocale_c(), owned: true)
 
 proc system*(_: type gen_qlocale_types.QLocale): gen_qlocale_types.QLocale =
-  gen_qlocale_types.QLocale(h: fcQLocale_system())
+  gen_qlocale_types.QLocale(h: fcQLocale_system(), owned: true)
 
 proc matchingLocales*(_: type gen_qlocale_types.QLocale, language: cint, script: cint, territory: cint): seq[gen_qlocale_types.QLocale] =
   var v_ma = fcQLocale_matchingLocales(cint(language), cint(script), cint(territory))
   var vx_ret = newSeq[gen_qlocale_types.QLocale](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qlocale_types.QLocale(h: v_outCast[i])
+    vx_ret[i] = gen_qlocale_types.QLocale(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -1706,37 +1705,37 @@ proc dateTimeFormat*(self: gen_qlocale_types.QLocale, format: cint): string =
   vx_ret
 
 proc toTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], param2: cint): gen_qdatetime_types.QTime =
-  gen_qdatetime_types.QTime(h: fcQLocale_toTime_QString_QLocale_FormatType(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(param2)))
+  gen_qdatetime_types.QTime(h: fcQLocale_toTime_QString_QLocale_FormatType(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(param2)), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], param2: cint): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QLocale_FormatType(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(param2)))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QLocale_FormatType(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(param2)), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], param2: cint, baseYear: cint): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QLocale_FormatTypeInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(param2), baseYear))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QLocale_FormatTypeInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(param2), baseYear), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char], baseYear: cint): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QStringInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), baseYear))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QStringInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), baseYear), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: cint): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QLocale_FormatType(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format)))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QLocale_FormatType(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format)), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: cint, baseYear: cint): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QLocale_FormatTypeInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), baseYear))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QLocale_FormatTypeInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), baseYear), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char], baseYear: cint): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QStringInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), baseYear))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QStringInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), baseYear), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: cint, cal: gen_qcalendar_types.QCalendar, baseYear: cint): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QLocale_FormatType_QCalendarInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), cal.h, baseYear))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QLocale_FormatType_QCalendarInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), cal.h, baseYear), owned: true)
 
 proc toDate*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char], cal: gen_qcalendar_types.QCalendar, baseYear: cint): gen_qdatetime_types.QDate =
-  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QString_QCalendarInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), cal.h, baseYear))
+  gen_qdatetime_types.QDate(h: fcQLocale_toDate_QString_QString_QCalendarInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), cal.h, baseYear), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: cint, cal: gen_qcalendar_types.QCalendar, baseYear: cint): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QLocale_FormatType_QCalendarInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), cal.h, baseYear))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QLocale_FormatType_QCalendarInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), cint(format), cal.h, baseYear), owned: true)
 
 proc toDateTime*(self: gen_qlocale_types.QLocale, stringVal: openArray[char], format: openArray[char], cal: gen_qcalendar_types.QCalendar, baseYear: cint): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QString_QCalendarInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), cal.h, baseYear))
+  gen_qdatetime_types.QDateTime(h: fcQLocale_toDateTime_QString_QString_QCalendarInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), struct_seaqt_string(data: if len(format) > 0: addr format[0] else: nil, len: csize_t(len(format))), cal.h, baseYear), owned: true)
 
 proc monthName*(self: gen_qlocale_types.QLocale, param1: cint, format: cint): string =
   let v_ms = fcQLocale_monthNameInt_QLocale_FormatType(self.h, param1, cint(format))
@@ -1865,33 +1864,31 @@ proc quoteString*(self: gen_qlocale_types.QLocale, str: openArray[char], style: 
   vx_ret
 
 proc create*(T: type gen_qlocale_types.QLocale): gen_qlocale_types.QLocale =
-  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new())
+  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new(), owned: true)
   tmp
 proc create*(T: type gen_qlocale_types.QLocale,
     name: openArray[char]): gen_qlocale_types.QLocale =
-  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new2(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new2(struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
   tmp
 proc create*(T: type gen_qlocale_types.QLocale,
     language: cint, territory: cint): gen_qlocale_types.QLocale =
-  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new3(cint(language), cint(territory)))
+  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new3(cint(language), cint(territory)), owned: true)
   tmp
 proc create*(T: type gen_qlocale_types.QLocale,
     language: cint): gen_qlocale_types.QLocale =
-  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new4(cint(language)))
+  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new4(cint(language)), owned: true)
   tmp
 proc create*(T: type gen_qlocale_types.QLocale,
     fromVal: gen_qlocale_types.QLocale): gen_qlocale_types.QLocale =
-  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new5(fromVal.h))
+  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new5(fromVal.h), owned: true)
   tmp
 proc create2*(T: type gen_qlocale_types.QLocale,
     language: cint, script: cint): gen_qlocale_types.QLocale =
-  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new6(cint(language), cint(script)))
+  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new6(cint(language), cint(script)), owned: true)
   tmp
 proc create*(T: type gen_qlocale_types.QLocale,
     language: cint, script: cint, territory: cint): gen_qlocale_types.QLocale =
-  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new7(cint(language), cint(script), cint(territory)))
+  let tmp = gen_qlocale_types.QLocale(h: fcQLocale_new7(cint(language), cint(script), cint(territory)), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qlocale_types.QLocale): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQLocale_staticMetaObject())
-proc delete*(self: gen_qlocale_types.QLocale) =
-  fcQLocale_delete(self.h)

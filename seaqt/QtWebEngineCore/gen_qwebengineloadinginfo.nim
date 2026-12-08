@@ -74,13 +74,12 @@ proc fcQWebEngineLoadingInfo_isDownload(self: pointer): bool {.importc: "QWebEng
 proc fcQWebEngineLoadingInfo_new(): ptr cQWebEngineLoadingInfo {.importc: "QWebEngineLoadingInfo_new".}
 proc fcQWebEngineLoadingInfo_new2(fromVal: pointer): ptr cQWebEngineLoadingInfo {.importc: "QWebEngineLoadingInfo_new_from".}
 proc fcQWebEngineLoadingInfo_staticMetaObject(): pointer {.importc: "QWebEngineLoadingInfo_staticMetaObject".}
-proc fcQWebEngineLoadingInfo_delete(self: pointer) {.importc: "QWebEngineLoadingInfo_delete".}
 
 proc operatorAssign*(self: gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo, fromVal: gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo): void =
   fcQWebEngineLoadingInfo_operatorAssign(self.h, fromVal.h)
 
 proc url*(self: gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQWebEngineLoadingInfo_url(self.h))
+  gen_qurl_types.QUrl(h: fcQWebEngineLoadingInfo_url(self.h), owned: true)
 
 proc isErrorPage*(self: gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo): bool =
   fcQWebEngineLoadingInfo_isErrorPage(self.h)
@@ -104,13 +103,11 @@ proc isDownload*(self: gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo): b
   fcQWebEngineLoadingInfo_isDownload(self.h)
 
 proc create*(T: type gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo): gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo =
-  let tmp = gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo(h: fcQWebEngineLoadingInfo_new())
+  let tmp = gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo(h: fcQWebEngineLoadingInfo_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo,
     fromVal: gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo): gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo =
-  let tmp = gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo(h: fcQWebEngineLoadingInfo_new2(fromVal.h))
+  let tmp = gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo(h: fcQWebEngineLoadingInfo_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineLoadingInfo_staticMetaObject())
-proc delete*(self: gen_qwebengineloadinginfo_types.QWebEngineLoadingInfo) =
-  fcQWebEngineLoadingInfo_delete(self.h)

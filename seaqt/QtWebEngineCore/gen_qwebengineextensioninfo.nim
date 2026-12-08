@@ -59,7 +59,6 @@ proc fcQWebEngineExtensionInfo_isInstalled(self: pointer): bool {.importc: "QWeb
 proc fcQWebEngineExtensionInfo_new(): ptr cQWebEngineExtensionInfo {.importc: "QWebEngineExtensionInfo_new".}
 proc fcQWebEngineExtensionInfo_new2(fromVal: pointer): ptr cQWebEngineExtensionInfo {.importc: "QWebEngineExtensionInfo_new_from".}
 proc fcQWebEngineExtensionInfo_staticMetaObject(): pointer {.importc: "QWebEngineExtensionInfo_staticMetaObject".}
-proc fcQWebEngineExtensionInfo_delete(self: pointer) {.importc: "QWebEngineExtensionInfo_delete".}
 
 proc operatorAssign*(self: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo, fromVal: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo): void =
   fcQWebEngineExtensionInfo_operatorAssign(self.h, fromVal.h)
@@ -98,7 +97,7 @@ proc error*(self: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo): st
   vx_ret
 
 proc actionPopupUrl*(self: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQWebEngineExtensionInfo_actionPopupUrl(self.h))
+  gen_qurl_types.QUrl(h: fcQWebEngineExtensionInfo_actionPopupUrl(self.h), owned: true)
 
 proc isEnabled*(self: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo): bool =
   fcQWebEngineExtensionInfo_isEnabled(self.h)
@@ -110,13 +109,11 @@ proc isInstalled*(self: gen_qwebengineextensioninfo_types.QWebEngineExtensionInf
   fcQWebEngineExtensionInfo_isInstalled(self.h)
 
 proc create*(T: type gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo): gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo =
-  let tmp = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: fcQWebEngineExtensionInfo_new())
+  let tmp = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: fcQWebEngineExtensionInfo_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo,
     fromVal: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo): gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo =
-  let tmp = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: fcQWebEngineExtensionInfo_new2(fromVal.h))
+  let tmp = gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo(h: fcQWebEngineExtensionInfo_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineExtensionInfo_staticMetaObject())
-proc delete*(self: gen_qwebengineextensioninfo_types.QWebEngineExtensionInfo) =
-  fcQWebEngineExtensionInfo_delete(self.h)

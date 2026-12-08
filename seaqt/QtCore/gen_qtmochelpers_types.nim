@@ -1,4 +1,4 @@
-type QtMocHelpersNoType* {.inheritable, pure.} = object
+type QtMocHelpersNoType* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

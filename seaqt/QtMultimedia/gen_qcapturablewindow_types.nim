@@ -1,4 +1,4 @@
-type QCapturableWindow* {.inheritable, pure.} = object
+type QCapturableWindow* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

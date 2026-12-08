@@ -55,7 +55,6 @@ proc fcQWebEngineDesktopMediaRequest_cancel(self: pointer): void {.importc: "QWe
 proc fcQWebEngineDesktopMediaRequest_new(): ptr cQWebEngineDesktopMediaRequest {.importc: "QWebEngineDesktopMediaRequest_new".}
 proc fcQWebEngineDesktopMediaRequest_new2(fromVal: pointer): ptr cQWebEngineDesktopMediaRequest {.importc: "QWebEngineDesktopMediaRequest_new_from".}
 proc fcQWebEngineDesktopMediaRequest_staticMetaObject(): pointer {.importc: "QWebEngineDesktopMediaRequest_staticMetaObject".}
-proc fcQWebEngineDesktopMediaRequest_delete(self: pointer) {.importc: "QWebEngineDesktopMediaRequest_delete".}
 
 proc operatorAssign*(self: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest, fromVal: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest): void =
   fcQWebEngineDesktopMediaRequest_operatorAssign(self.h, fromVal.h)
@@ -64,10 +63,10 @@ proc swap*(self: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaR
   fcQWebEngineDesktopMediaRequest_swap(self.h, other.h)
 
 proc screensModel*(self: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest): gen_qabstractitemmodel_types.QAbstractListModel =
-  gen_qabstractitemmodel_types.QAbstractListModel(h: fcQWebEngineDesktopMediaRequest_screensModel(self.h))
+  gen_qabstractitemmodel_types.QAbstractListModel(h: fcQWebEngineDesktopMediaRequest_screensModel(self.h), owned: false)
 
 proc windowsModel*(self: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest): gen_qabstractitemmodel_types.QAbstractListModel =
-  gen_qabstractitemmodel_types.QAbstractListModel(h: fcQWebEngineDesktopMediaRequest_windowsModel(self.h))
+  gen_qabstractitemmodel_types.QAbstractListModel(h: fcQWebEngineDesktopMediaRequest_windowsModel(self.h), owned: false)
 
 proc selectScreen*(self: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest, index: gen_qabstractitemmodel_types.QModelIndex): void =
   fcQWebEngineDesktopMediaRequest_selectScreen(self.h, index.h)
@@ -79,13 +78,11 @@ proc cancel*(self: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMedi
   fcQWebEngineDesktopMediaRequest_cancel(self.h)
 
 proc create*(T: type gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest): gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest =
-  let tmp = gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest(h: fcQWebEngineDesktopMediaRequest_new())
+  let tmp = gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest(h: fcQWebEngineDesktopMediaRequest_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest,
     fromVal: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest): gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest =
-  let tmp = gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest(h: fcQWebEngineDesktopMediaRequest_new2(fromVal.h))
+  let tmp = gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest(h: fcQWebEngineDesktopMediaRequest_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineDesktopMediaRequest_staticMetaObject())
-proc delete*(self: gen_qwebenginedesktopmediarequest_types.QWebEngineDesktopMediaRequest) =
-  fcQWebEngineDesktopMediaRequest_delete(self.h)

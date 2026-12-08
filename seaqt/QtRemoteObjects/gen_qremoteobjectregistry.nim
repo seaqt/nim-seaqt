@@ -82,10 +82,9 @@ proc fcQRemoteObjectRegistry_protectedbase_senderSignalIndex(self: pointer): cin
 proc fcQRemoteObjectRegistry_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QRemoteObjectRegistry_protectedbase_receivers".}
 proc fcQRemoteObjectRegistry_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QRemoteObjectRegistry_protectedbase_isSignalConnected".}
 proc fcQRemoteObjectRegistry_staticMetaObject(): pointer {.importc: "QRemoteObjectRegistry_staticMetaObject".}
-proc fcQRemoteObjectRegistry_delete(self: pointer) {.importc: "QRemoteObjectRegistry_delete".}
 
 proc metaObject*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectRegistry_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectRegistry_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry, param1: cstring): pointer =
   fcQRemoteObjectRegistry_metacast(self.h, param1)
@@ -113,7 +112,7 @@ proc sourceLocations*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistr
     c_free(vx_hashkey_ms.data)
     var v_entry_Key = vx_hashkeyx_ret
 
-    var v_entry_Value = gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo(h: v_Values[i])
+    var v_entry_Value = gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo(h: v_Values[i], owned: true)
 
     vx_ret[v_entry_Key] = v_entry_Value
   c_free(v_mm.keys)
@@ -147,13 +146,13 @@ proc sendWithReply*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry,
   for i in 0..<len(args):
     args_CArray[i] = args[i].h
 
-  gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectRegistry_protectedbase_sendWithReply(self.h, cint(call), index, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))))
+  gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectRegistry_protectedbase_sendWithReply(self.h, cint(call), index, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))), owned: true)
 
 proc setChild*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry, i: cint, param2: gen_qvariant_types.QVariant): void =
   fcQRemoteObjectRegistry_protectedbase_setChild(self.h, i, param2.h)
 
 proc propAsVariant*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry, i: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQRemoteObjectRegistry_protectedbase_propAsVariant(self.h, i))
+  gen_qvariant_types.QVariant(h: fcQRemoteObjectRegistry_protectedbase_propAsVariant(self.h, i), owned: true)
 
 proc persistProperties*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry, repName: openArray[char], repSig: openArray[byte], props: openArray[gen_qvariant_types.QVariant]): void =
   var props_CArray = newSeq[pointer](len(props))
@@ -167,7 +166,7 @@ proc retrieveProperties*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegi
   var vx_ret = newSeq[gen_qvariant_types.QVariant](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i])
+    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -175,7 +174,7 @@ proc initializeNode*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry
   fcQRemoteObjectRegistry_protectedbase_initializeNode_node(self.h, node.h)
 
 proc sender*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectRegistry_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectRegistry_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry): cint =
   fcQRemoteObjectRegistry_protectedbase_senderSignalIndex(self.h)
@@ -188,5 +187,3 @@ proc isSignalConnected*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegis
 
 proc staticMetaObject*(_: type gen_qremoteobjectregistry_types.QRemoteObjectRegistry): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectRegistry_staticMetaObject())
-proc delete*(self: gen_qremoteobjectregistry_types.QRemoteObjectRegistry) =
-  fcQRemoteObjectRegistry_delete(self.h)

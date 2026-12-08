@@ -66,7 +66,6 @@ proc fcQNativeIpcKey_new3(k: struct_seaqt_string): ptr cQNativeIpcKey {.importc:
 proc fcQNativeIpcKey_new4(fromVal: pointer): ptr cQNativeIpcKey {.importc: "QNativeIpcKey_new_from".}
 proc fcQNativeIpcKey_new5(k: struct_seaqt_string, typeVal: cint): ptr cQNativeIpcKey {.importc: "QNativeIpcKey_new_k_type".}
 proc fcQNativeIpcKey_staticMetaObject(): pointer {.importc: "QNativeIpcKey_staticMetaObject".}
-proc fcQNativeIpcKey_delete(self: pointer) {.importc: "QNativeIpcKey_delete".}
 
 proc legacyDefaultTypeForOs*(_: type gen_qtipccommon_types.QNativeIpcKey): cint =
   cint(fcQNativeIpcKey_legacyDefaultTypeForOs())
@@ -105,28 +104,26 @@ proc toString*(self: gen_qtipccommon_types.QNativeIpcKey): string =
   vx_ret
 
 proc fromString*(_: type gen_qtipccommon_types.QNativeIpcKey, stringVal: openArray[char]): gen_qtipccommon_types.QNativeIpcKey =
-  gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_fromString(struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))))
+  gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_fromString(struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))), owned: true)
 
 proc create*(T: type gen_qtipccommon_types.QNativeIpcKey): gen_qtipccommon_types.QNativeIpcKey =
-  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new())
+  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new(), owned: true)
   tmp
 proc create*(T: type gen_qtipccommon_types.QNativeIpcKey,
     typeVal: cint): gen_qtipccommon_types.QNativeIpcKey =
-  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new2(cint(typeVal)))
+  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new2(cint(typeVal)), owned: true)
   tmp
 proc create*(T: type gen_qtipccommon_types.QNativeIpcKey,
     k: openArray[char]): gen_qtipccommon_types.QNativeIpcKey =
-  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new3(struct_seaqt_string(data: if len(k) > 0: addr k[0] else: nil, len: csize_t(len(k)))))
+  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new3(struct_seaqt_string(data: if len(k) > 0: addr k[0] else: nil, len: csize_t(len(k)))), owned: true)
   tmp
 proc create*(T: type gen_qtipccommon_types.QNativeIpcKey,
     fromVal: gen_qtipccommon_types.QNativeIpcKey): gen_qtipccommon_types.QNativeIpcKey =
-  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new4(fromVal.h))
+  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new4(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qtipccommon_types.QNativeIpcKey,
     k: openArray[char], typeVal: cint): gen_qtipccommon_types.QNativeIpcKey =
-  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new5(struct_seaqt_string(data: if len(k) > 0: addr k[0] else: nil, len: csize_t(len(k))), cint(typeVal)))
+  let tmp = gen_qtipccommon_types.QNativeIpcKey(h: fcQNativeIpcKey_new5(struct_seaqt_string(data: if len(k) > 0: addr k[0] else: nil, len: csize_t(len(k))), cint(typeVal)), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qtipccommon_types.QNativeIpcKey): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQNativeIpcKey_staticMetaObject())
-proc delete*(self: gen_qtipccommon_types.QNativeIpcKey) =
-  fcQNativeIpcKey_delete(self.h)

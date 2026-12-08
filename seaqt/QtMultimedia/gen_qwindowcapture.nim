@@ -122,10 +122,9 @@ proc fcQWindowCapture_protectedbase_isSignalConnected(self: pointer, signal: poi
 proc fcQWindowCapture_new(vtbl: pointer, vdata: csize_t): ptr cQWindowCapture {.importc: "QWindowCapture_new".}
 proc fcQWindowCapture_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQWindowCapture {.importc: "QWindowCapture_new_parent".}
 proc fcQWindowCapture_staticMetaObject(): pointer {.importc: "QWindowCapture_staticMetaObject".}
-proc fcQWindowCapture_delete(self: pointer) {.importc: "QWindowCapture_delete".}
 
 proc metaObject*(self: gen_qwindowcapture_types.QWindowCapture): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQWindowCapture_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQWindowCapture_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qwindowcapture_types.QWindowCapture, param1: cstring): pointer =
   fcQWindowCapture_metacast(self.h, param1)
@@ -144,18 +143,18 @@ proc capturableWindows*(_: type gen_qwindowcapture_types.QWindowCapture): seq[ge
   var vx_ret = newSeq[gen_qcapturablewindow_types.QCapturableWindow](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qcapturablewindow_types.QCapturableWindow(h: v_outCast[i])
+    vx_ret[i] = gen_qcapturablewindow_types.QCapturableWindow(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
 proc captureSession*(self: gen_qwindowcapture_types.QWindowCapture): gen_qmediacapturesession_types.QMediaCaptureSession =
-  gen_qmediacapturesession_types.QMediaCaptureSession(h: fcQWindowCapture_captureSession(self.h))
+  gen_qmediacapturesession_types.QMediaCaptureSession(h: fcQWindowCapture_captureSession(self.h), owned: false)
 
 proc setWindow*(self: gen_qwindowcapture_types.QWindowCapture, window: gen_qcapturablewindow_types.QCapturableWindow): void =
   fcQWindowCapture_setWindow(self.h, window.h)
 
 proc window*(self: gen_qwindowcapture_types.QWindowCapture): gen_qcapturablewindow_types.QCapturableWindow =
-  gen_qcapturablewindow_types.QCapturableWindow(h: fcQWindowCapture_window(self.h))
+  gen_qcapturablewindow_types.QCapturableWindow(h: fcQWindowCapture_window(self.h), owned: true)
 
 proc isActive*(self: gen_qwindowcapture_types.QWindowCapture): bool =
   fcQWindowCapture_isActive(self.h)
@@ -204,7 +203,7 @@ proc windowChanged*(self: gen_qwindowcapture_types.QWindowCapture, window: gen_q
 type QWindowCapturewindowChangedSlot* = proc(window: gen_qcapturablewindow_types.QCapturableWindow)
 proc fcQWindowCapture_slot_callback_windowChanged(slot: int, window: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWindowCapturewindowChangedSlot](cast[pointer](slot))
-  let slotval1 = gen_qcapturablewindow_types.QCapturableWindow(h: window)
+  let slotval1 = gen_qcapturablewindow_types.QCapturableWindow(h: window, owned: true)
 
   nimfunc[](slotval1)
 
@@ -301,7 +300,8 @@ type QWindowCapturechildEventProc* = proc(self: QWindowCapture, event: gen_qcore
 type QWindowCapturecustomEventProc* = proc(self: QWindowCapture, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QWindowCaptureconnectNotifyProc* = proc(self: QWindowCapture, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QWindowCapturedisconnectNotifyProc* = proc(self: QWindowCapture, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QWindowCaptureVTable* = object
+
+type QWindowCaptureVTable* {.inheritable, pure.} = object
   vtbl: cQWindowCaptureVTable
   metaObject*: QWindowCapturemetaObjectProc
   metacast*: QWindowCapturemetacastProc
@@ -315,7 +315,7 @@ type QWindowCaptureVTable* = object
   disconnectNotify*: QWindowCapturedisconnectNotifyProc
 
 proc QWindowCapturemetaObject*(self: gen_qwindowcapture_types.QWindowCapture): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQWindowCapture_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQWindowCapture_virtualbase_metaObject(self.h), owned: false)
 
 proc QWindowCapturemetacast*(self: gen_qwindowcapture_types.QWindowCapture, param1: cstring): pointer =
   fcQWindowCapture_virtualbase_metacast(self.h, param1)
@@ -349,7 +349,10 @@ proc fcQWindowCapture_vtable_callback_metaObject(self: pointer): pointer {.cdecl
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
   let self = QWindowCapture(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQWindowCapture_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
@@ -370,46 +373,46 @@ proc fcQWindowCapture_vtable_callback_metacall(self: pointer, param1: cint, para
 proc fcQWindowCapture_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
   let self = QWindowCapture(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQWindowCapture_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
   let self = QWindowCapture(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQWindowCapture_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
   let self = QWindowCapture(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQWindowCapture_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
   let self = QWindowCapture(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQWindowCapture_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
   let self = QWindowCapture(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQWindowCapture_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
   let self = QWindowCapture(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQWindowCapture_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWindowCaptureVTable](fcQWindowCapture_vdata(self)[])
   let self = QWindowCapture(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQWindowCapture* {.inheritable.} = ref object of QWindowCapture
@@ -439,7 +442,10 @@ method disconnectNotify*(self: VirtualQWindowCapture, signal: gen_qmetaobject_ty
 proc fcQWindowCapture_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQWindowCapture_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
@@ -457,45 +463,45 @@ proc fcQWindowCapture_method_callback_metacall(self: pointer, param1: cint, para
 
 proc fcQWindowCapture_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQWindowCapture_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQWindowCapture_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQWindowCapture_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQWindowCapture_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQWindowCapture_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQWindowCapture_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWindowCapture](fcQWindowCapture_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qwindowcapture_types.QWindowCapture): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQWindowCapture_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQWindowCapture_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qwindowcapture_types.QWindowCapture): cint =
   fcQWindowCapture_protectedbase_senderSignalIndex(self.h)
@@ -533,7 +539,7 @@ proc create*(T: type gen_qwindowcapture_types.QWindowCapture,
     vtbl[].vtbl.connectNotify = fcQWindowCapture_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQWindowCapture_vtable_callback_disconnectNotify
-  let tmp = gen_qwindowcapture_types.QWindowCapture(h: fcQWindowCapture_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qwindowcapture_types.QWindowCapture(h: fcQWindowCapture_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQWindowCapture_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qwindowcapture_types.QWindowCapture,
@@ -564,13 +570,14 @@ proc create*(T: type gen_qwindowcapture_types.QWindowCapture,
     vtbl[].vtbl.connectNotify = fcQWindowCapture_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQWindowCapture_vtable_callback_disconnectNotify
-  let tmp = gen_qwindowcapture_types.QWindowCapture(h: fcQWindowCapture_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qwindowcapture_types.QWindowCapture(h: fcQWindowCapture_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQWindowCapture_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQWindowCapture_mvtbl = cQWindowCaptureVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQWindowCapture()[])](self.fcQWindowCapture_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQWindowCapture_method_callback_metaObject,
   metacast: fcQWindowCapture_method_callback_metacast,
@@ -600,5 +607,3 @@ proc create*(T: type gen_qwindowcapture_types.QWindowCapture,
 
 proc staticMetaObject*(_: type gen_qwindowcapture_types.QWindowCapture): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWindowCapture_staticMetaObject())
-proc delete*(self: gen_qwindowcapture_types.QWindowCapture) =
-  fcQWindowCapture_delete(self.h)

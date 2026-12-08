@@ -1,4 +1,4 @@
-type ModelInfo* {.inheritable, pure.} = object
+type ModelInfo* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink ModelInfo) =
   wasMoved(self)
   fcModelInfo_delete(h)
 
-type SourceApiMap* {.inheritable, pure.} = object
+type SourceApiMap* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

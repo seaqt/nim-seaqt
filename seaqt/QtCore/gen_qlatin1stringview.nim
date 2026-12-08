@@ -120,7 +120,6 @@ proc fcQLatin1String_new3(f: cstring, l: cstring): ptr cQLatin1String {.importc:
 proc fcQLatin1String_new4(s: cstring, sz: int64): ptr cQLatin1String {.importc: "QLatin1String_new_char_qsizetype".}
 proc fcQLatin1String_new5(s: struct_seaqt_string): ptr cQLatin1String {.importc: "QLatin1String_new_QByteArray".}
 proc fcQLatin1String_new6(s: struct_seaqt_string): ptr cQLatin1String {.importc: "QLatin1String_new_QByteArrayView".}
-proc fcQLatin1String_delete(self: pointer) {.importc: "QLatin1String_delete".}
 
 proc toString*(self: gen_qlatin1stringview_types.QLatin1String): string =
   let v_ms = fcQLatin1String_toString(self.h)
@@ -153,10 +152,10 @@ proc constEnd*(self: gen_qlatin1stringview_types.QLatin1String): cstring =
   (fcQLatin1String_constEnd(self.h))
 
 proc first*(self: gen_qlatin1stringview_types.QLatin1String): gen_qchar_types.QLatin1Char =
-  gen_qchar_types.QLatin1Char(h: fcQLatin1String_first(self.h))
+  gen_qchar_types.QLatin1Char(h: fcQLatin1String_first(self.h), owned: true)
 
 proc last*(self: gen_qlatin1stringview_types.QLatin1String): gen_qchar_types.QLatin1Char =
-  gen_qchar_types.QLatin1Char(h: fcQLatin1String_last(self.h))
+  gen_qchar_types.QLatin1Char(h: fcQLatin1String_last(self.h), owned: true)
 
 proc length*(self: gen_qlatin1stringview_types.QLatin1String): int64 =
   fcQLatin1String_length(self.h)
@@ -171,16 +170,16 @@ proc empty*(self: gen_qlatin1stringview_types.QLatin1String): bool =
   fcQLatin1String_empty(self.h)
 
 proc at*(self: gen_qlatin1stringview_types.QLatin1String, i: int64): gen_qchar_types.QLatin1Char =
-  gen_qchar_types.QLatin1Char(h: fcQLatin1String_at(self.h, i))
+  gen_qchar_types.QLatin1Char(h: fcQLatin1String_at(self.h, i), owned: true)
 
 proc operatorSubscript*(self: gen_qlatin1stringview_types.QLatin1String, i: int64): gen_qchar_types.QLatin1Char =
-  gen_qchar_types.QLatin1Char(h: fcQLatin1String_operatorSubscript(self.h, i))
+  gen_qchar_types.QLatin1Char(h: fcQLatin1String_operatorSubscript(self.h, i), owned: true)
 
 proc front*(self: gen_qlatin1stringview_types.QLatin1String): gen_qchar_types.QLatin1Char =
-  gen_qchar_types.QLatin1Char(h: fcQLatin1String_front(self.h))
+  gen_qchar_types.QLatin1Char(h: fcQLatin1String_front(self.h), owned: true)
 
 proc back*(self: gen_qlatin1stringview_types.QLatin1String): gen_qchar_types.QLatin1Char =
-  gen_qchar_types.QLatin1Char(h: fcQLatin1String_back(self.h))
+  gen_qchar_types.QLatin1Char(h: fcQLatin1String_back(self.h), owned: true)
 
 proc compare*(self: gen_qlatin1stringview_types.QLatin1String, c: gen_qchar_types.QChar): cint =
   fcQLatin1String_compare_QChar(self.h, c.h)
@@ -342,27 +341,25 @@ proc toDouble*(self: gen_qlatin1stringview_types.QLatin1String, ok: ptr bool): f
   fcQLatin1String_toDoubleOk(self.h, ok)
 
 proc create*(T: type gen_qlatin1stringview_types.QLatin1String): gen_qlatin1stringview_types.QLatin1String =
-  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new())
+  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new(), owned: true)
   tmp
 proc create*(T: type gen_qlatin1stringview_types.QLatin1String,
     s: cstring): gen_qlatin1stringview_types.QLatin1String =
-  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new2(s))
+  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new2(s), owned: true)
   tmp
 proc create*(T: type gen_qlatin1stringview_types.QLatin1String,
     f: cstring, l: cstring): gen_qlatin1stringview_types.QLatin1String =
-  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new3(f, l))
+  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new3(f, l), owned: true)
   tmp
 proc create*(T: type gen_qlatin1stringview_types.QLatin1String,
     s: cstring, sz: int64): gen_qlatin1stringview_types.QLatin1String =
-  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new4(s, sz))
+  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new4(s, sz), owned: true)
   tmp
 proc create*(T: type gen_qlatin1stringview_types.QLatin1String,
     s: openArray[byte]): gen_qlatin1stringview_types.QLatin1String =
-  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new5(struct_seaqt_string(data: if len(s) > 0: addr s[0] else: nil, len: csize_t(len(s)))))
+  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new5(struct_seaqt_string(data: if len(s) > 0: addr s[0] else: nil, len: csize_t(len(s)))), owned: true)
   tmp
 proc create2*(T: type gen_qlatin1stringview_types.QLatin1String,
     s: openArray[byte]): gen_qlatin1stringview_types.QLatin1String =
-  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new6(struct_seaqt_string(data: if len(s) > 0: addr s[0] else: nil, len: csize_t(len(s)))))
+  let tmp = gen_qlatin1stringview_types.QLatin1String(h: fcQLatin1String_new6(struct_seaqt_string(data: if len(s) > 0: addr s[0] else: nil, len: csize_t(len(s)))), owned: true)
   tmp
-proc delete*(self: gen_qlatin1stringview_types.QLatin1String) =
-  fcQLatin1String_delete(self.h)

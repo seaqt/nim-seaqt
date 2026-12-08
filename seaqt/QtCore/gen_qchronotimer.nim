@@ -104,10 +104,9 @@ proc fcQChronoTimer_new2(vtbl: pointer, vdata: csize_t): ptr cQChronoTimer {.imp
 proc fcQChronoTimer_new3(vtbl: pointer, vdata: csize_t, nsec: int64, parent: pointer): ptr cQChronoTimer {.importc: "QChronoTimer_new_nsec_parent".}
 proc fcQChronoTimer_new4(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQChronoTimer {.importc: "QChronoTimer_new_parent".}
 proc fcQChronoTimer_staticMetaObject(): pointer {.importc: "QChronoTimer_staticMetaObject".}
-proc fcQChronoTimer_delete(self: pointer) {.importc: "QChronoTimer_delete".}
 
 proc metaObject*(self: gen_qchronotimer_types.QChronoTimer): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQChronoTimer_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQChronoTimer_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qchronotimer_types.QChronoTimer, param1: cstring): pointer =
   fcQChronoTimer_metacast(self.h, param1)
@@ -191,7 +190,8 @@ type QChronoTimerchildEventProc* = proc(self: QChronoTimer, event: gen_qcoreeven
 type QChronoTimercustomEventProc* = proc(self: QChronoTimer, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QChronoTimerconnectNotifyProc* = proc(self: QChronoTimer, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QChronoTimerdisconnectNotifyProc* = proc(self: QChronoTimer, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QChronoTimerVTable* = object
+
+type QChronoTimerVTable* {.inheritable, pure.} = object
   vtbl: cQChronoTimerVTable
   metaObject*: QChronoTimermetaObjectProc
   metacast*: QChronoTimermetacastProc
@@ -205,7 +205,7 @@ type QChronoTimerVTable* = object
   disconnectNotify*: QChronoTimerdisconnectNotifyProc
 
 proc QChronoTimermetaObject*(self: gen_qchronotimer_types.QChronoTimer): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQChronoTimer_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQChronoTimer_virtualbase_metaObject(self.h), owned: false)
 
 proc QChronoTimermetacast*(self: gen_qchronotimer_types.QChronoTimer, param1: cstring): pointer =
   fcQChronoTimer_virtualbase_metacast(self.h, param1)
@@ -239,7 +239,10 @@ proc fcQChronoTimer_vtable_callback_metaObject(self: pointer): pointer {.cdecl.}
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
   let self = QChronoTimer(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQChronoTimer_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
@@ -260,46 +263,46 @@ proc fcQChronoTimer_vtable_callback_metacall(self: pointer, param1: cint, param2
 proc fcQChronoTimer_vtable_callback_timerEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
   let self = QChronoTimer(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQChronoTimer_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
   let self = QChronoTimer(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQChronoTimer_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
   let self = QChronoTimer(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQChronoTimer_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
   let self = QChronoTimer(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQChronoTimer_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
   let self = QChronoTimer(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQChronoTimer_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
   let self = QChronoTimer(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQChronoTimer_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QChronoTimerVTable](fcQChronoTimer_vdata(self)[])
   let self = QChronoTimer(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQChronoTimer* {.inheritable.} = ref object of QChronoTimer
@@ -329,7 +332,10 @@ method disconnectNotify*(self: VirtualQChronoTimer, signal: gen_qmetaobject_type
 proc fcQChronoTimer_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQChronoTimer_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
@@ -347,45 +353,45 @@ proc fcQChronoTimer_method_callback_metacall(self: pointer, param1: cint, param2
 
 proc fcQChronoTimer_method_callback_timerEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQChronoTimer_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQChronoTimer_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQChronoTimer_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQChronoTimer_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQChronoTimer_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQChronoTimer_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQChronoTimer](fcQChronoTimer_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qchronotimer_types.QChronoTimer): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQChronoTimer_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQChronoTimer_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qchronotimer_types.QChronoTimer): cint =
   fcQChronoTimer_protectedbase_senderSignalIndex(self.h)
@@ -424,7 +430,7 @@ proc create*(T: type gen_qchronotimer_types.QChronoTimer,
     vtbl[].vtbl.connectNotify = fcQChronoTimer_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQChronoTimer_vtable_callback_disconnectNotify
-  let tmp = gen_qchronotimer_types.QChronoTimer(h: fcQChronoTimer_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), nsec))
+  let tmp = gen_qchronotimer_types.QChronoTimer(h: fcQChronoTimer_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), nsec), owned: true)
   fcQChronoTimer_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qchronotimer_types.QChronoTimer,
@@ -454,7 +460,7 @@ proc create*(T: type gen_qchronotimer_types.QChronoTimer,
     vtbl[].vtbl.connectNotify = fcQChronoTimer_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQChronoTimer_vtable_callback_disconnectNotify
-  let tmp = gen_qchronotimer_types.QChronoTimer(h: fcQChronoTimer_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qchronotimer_types.QChronoTimer(h: fcQChronoTimer_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQChronoTimer_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qchronotimer_types.QChronoTimer,
@@ -485,7 +491,7 @@ proc create*(T: type gen_qchronotimer_types.QChronoTimer,
     vtbl[].vtbl.connectNotify = fcQChronoTimer_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQChronoTimer_vtable_callback_disconnectNotify
-  let tmp = gen_qchronotimer_types.QChronoTimer(h: fcQChronoTimer_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), nsec, parent.h))
+  let tmp = gen_qchronotimer_types.QChronoTimer(h: fcQChronoTimer_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), nsec, parent.h), owned: true)
   fcQChronoTimer_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qchronotimer_types.QChronoTimer,
@@ -516,13 +522,14 @@ proc create*(T: type gen_qchronotimer_types.QChronoTimer,
     vtbl[].vtbl.connectNotify = fcQChronoTimer_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQChronoTimer_vtable_callback_disconnectNotify
-  let tmp = gen_qchronotimer_types.QChronoTimer(h: fcQChronoTimer_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qchronotimer_types.QChronoTimer(h: fcQChronoTimer_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQChronoTimer_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQChronoTimer_mvtbl = cQChronoTimerVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQChronoTimer()[])](self.fcQChronoTimer_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQChronoTimer_method_callback_metaObject,
   metacast: fcQChronoTimer_method_callback_metacast,
@@ -568,5 +575,3 @@ proc create*(T: type gen_qchronotimer_types.QChronoTimer,
 
 proc staticMetaObject*(_: type gen_qchronotimer_types.QChronoTimer): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQChronoTimer_staticMetaObject())
-proc delete*(self: gen_qchronotimer_types.QChronoTimer) =
-  fcQChronoTimer_delete(self.h)

@@ -85,7 +85,6 @@ proc fcQDirListing_new2(path: struct_seaqt_string, nameFilters: struct_seaqt_arr
 proc fcQDirListing_new3(path: struct_seaqt_string, flags: cint): ptr cQDirListing {.importc: "QDirListing_new_path_flags".}
 proc fcQDirListing_new4(path: struct_seaqt_string, nameFilters: struct_seaqt_array, flags: cint): ptr cQDirListing {.importc: "QDirListing_new_path_nameFilters_flags".}
 proc fcQDirListing_staticMetaObject(): pointer {.importc: "QDirListing_staticMetaObject".}
-proc fcQDirListing_delete(self: pointer) {.importc: "QDirListing_delete".}
 proc fcQDirListingDirEntry_fileName(self: pointer): struct_seaqt_string {.importc: "QDirListing__DirEntry_fileName".}
 proc fcQDirListingDirEntry_baseName(self: pointer): struct_seaqt_string {.importc: "QDirListing__DirEntry_baseName".}
 proc fcQDirListingDirEntry_completeBaseName(self: pointer): struct_seaqt_string {.importc: "QDirListing__DirEntry_completeBaseName".}
@@ -114,15 +113,12 @@ proc fcQDirListingDirEntry_fileTime(self: pointer, typeVal: cint, tz: pointer): 
 proc fcQDirListingDirEntry_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QDirListing__DirEntry_operatorAssign".}
 proc fcQDirListingDirEntry_new(fromVal: pointer): ptr cQDirListingDirEntry {.importc: "QDirListing__DirEntry_new_from".}
 proc fcQDirListingDirEntry_new2(): ptr cQDirListingDirEntry {.importc: "QDirListing__DirEntry_new".}
-proc fcQDirListingDirEntry_delete(self: pointer) {.importc: "QDirListing__DirEntry_delete".}
 proc fcQDirListingsentinel_new(): ptr cQDirListingsentinel {.importc: "QDirListing__sentinel_new".}
 proc fcQDirListingsentinel_new2(fromVal: pointer): ptr cQDirListingsentinel {.importc: "QDirListing__sentinel_new_from".}
-proc fcQDirListingsentinel_delete(self: pointer) {.importc: "QDirListing__sentinel_delete".}
 proc fcQDirListingconst_iterator_operatorMinusGreater(self: pointer): pointer {.importc: "QDirListing__const_iterator_operatorMinusGreater".}
 proc fcQDirListingconst_iterator_operatorPlusPlus(self: pointer): pointer {.importc: "QDirListing__const_iterator_operatorPlusPlus".}
 proc fcQDirListingconst_iterator_operatorPlusPlusInt(self: pointer, param1: cint): void {.importc: "QDirListing__const_iterator_operatorPlusPlus_int".}
 proc fcQDirListingconst_iterator_new(): ptr cQDirListingconst_iterator {.importc: "QDirListing__const_iterator_new".}
-proc fcQDirListingconst_iterator_delete(self: pointer) {.importc: "QDirListing__const_iterator_delete".}
 
 proc swap*(self: gen_qdirlisting_types.QDirListing, other: gen_qdirlisting_types.QDirListing): void =
   fcQDirListing_swap(self.h, other.h)
@@ -149,26 +145,26 @@ proc nameFilters*(self: gen_qdirlisting_types.QDirListing): seq[string] =
   vx_ret
 
 proc begin*(self: gen_qdirlisting_types.QDirListing): gen_qdirlisting_types.QDirListingconst_iterator =
-  gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListing_begin(self.h))
+  gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListing_begin(self.h), owned: true)
 
 proc cbegin*(self: gen_qdirlisting_types.QDirListing): gen_qdirlisting_types.QDirListingconst_iterator =
-  gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListing_cbegin(self.h))
+  gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListing_cbegin(self.h), owned: true)
 
 proc endX*(self: gen_qdirlisting_types.QDirListing): gen_qdirlisting_types.QDirListingsentinel =
-  gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListing_endX(self.h))
+  gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListing_endX(self.h), owned: true)
 
 proc cend*(self: gen_qdirlisting_types.QDirListing): gen_qdirlisting_types.QDirListingsentinel =
-  gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListing_cend(self.h))
+  gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListing_cend(self.h), owned: true)
 
 proc constBegin*(self: gen_qdirlisting_types.QDirListing): gen_qdirlisting_types.QDirListingconst_iterator =
-  gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListing_constBegin(self.h))
+  gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListing_constBegin(self.h), owned: true)
 
 proc constEnd*(self: gen_qdirlisting_types.QDirListing): gen_qdirlisting_types.QDirListingsentinel =
-  gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListing_constEnd(self.h))
+  gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListing_constEnd(self.h), owned: true)
 
 proc create*(T: type gen_qdirlisting_types.QDirListing,
     path: openArray[char]): gen_qdirlisting_types.QDirListing =
-  let tmp = gen_qdirlisting_types.QDirListing(h: fcQDirListing_new(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))))
+  let tmp = gen_qdirlisting_types.QDirListing(h: fcQDirListing_new(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))), owned: true)
   tmp
 proc create*(T: type gen_qdirlisting_types.QDirListing,
     path: openArray[char], nameFilters: openArray[string]): gen_qdirlisting_types.QDirListing =
@@ -176,11 +172,11 @@ proc create*(T: type gen_qdirlisting_types.QDirListing,
   for i in 0..<len(nameFilters):
     nameFilters_CArray[i] = struct_seaqt_string(data: if len(nameFilters[i]) > 0: addr nameFilters[i][0] else: nil, len: csize_t(len(nameFilters[i])))
 
-  let tmp = gen_qdirlisting_types.QDirListing(h: fcQDirListing_new2(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_array(len: csize_t(len(nameFilters)), data: if len(nameFilters) == 0: nil else: addr(nameFilters_CArray[0]))))
+  let tmp = gen_qdirlisting_types.QDirListing(h: fcQDirListing_new2(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_array(len: csize_t(len(nameFilters)), data: if len(nameFilters) == 0: nil else: addr(nameFilters_CArray[0]))), owned: true)
   tmp
 proc create*(T: type gen_qdirlisting_types.QDirListing,
     path: openArray[char], flags: cint): gen_qdirlisting_types.QDirListing =
-  let tmp = gen_qdirlisting_types.QDirListing(h: fcQDirListing_new3(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), cint(flags)))
+  let tmp = gen_qdirlisting_types.QDirListing(h: fcQDirListing_new3(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), cint(flags)), owned: true)
   tmp
 proc create*(T: type gen_qdirlisting_types.QDirListing,
     path: openArray[char], nameFilters: openArray[string], flags: cint): gen_qdirlisting_types.QDirListing =
@@ -188,12 +184,10 @@ proc create*(T: type gen_qdirlisting_types.QDirListing,
   for i in 0..<len(nameFilters):
     nameFilters_CArray[i] = struct_seaqt_string(data: if len(nameFilters[i]) > 0: addr nameFilters[i][0] else: nil, len: csize_t(len(nameFilters[i])))
 
-  let tmp = gen_qdirlisting_types.QDirListing(h: fcQDirListing_new4(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_array(len: csize_t(len(nameFilters)), data: if len(nameFilters) == 0: nil else: addr(nameFilters_CArray[0])), cint(flags)))
+  let tmp = gen_qdirlisting_types.QDirListing(h: fcQDirListing_new4(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_array(len: csize_t(len(nameFilters)), data: if len(nameFilters) == 0: nil else: addr(nameFilters_CArray[0])), cint(flags)), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qdirlisting_types.QDirListing): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQDirListing_staticMetaObject())
-proc delete*(self: gen_qdirlisting_types.QDirListing) =
-  fcQDirListing_delete(self.h)
 proc fileName*(self: gen_qdirlisting_types.QDirListingDirEntry): string =
   let v_ms = fcQDirListingDirEntry_fileName(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -261,7 +255,7 @@ proc isExecutable*(self: gen_qdirlisting_types.QDirListingDirEntry): bool =
   fcQDirListingDirEntry_isExecutable(self.h)
 
 proc fileInfo*(self: gen_qdirlisting_types.QDirListingDirEntry): gen_qfileinfo_types.QFileInfo =
-  gen_qfileinfo_types.QFileInfo(h: fcQDirListingDirEntry_fileInfo(self.h))
+  gen_qfileinfo_types.QFileInfo(h: fcQDirListingDirEntry_fileInfo(self.h), owned: true)
 
 proc canonicalFilePath*(self: gen_qdirlisting_types.QDirListingDirEntry): string =
   let v_ms = fcQDirListingDirEntry_canonicalFilePath(self.h)
@@ -285,52 +279,46 @@ proc size*(self: gen_qdirlisting_types.QDirListingDirEntry): clonglong =
   fcQDirListingDirEntry_size(self.h)
 
 proc birthTime*(self: gen_qdirlisting_types.QDirListingDirEntry, tz: gen_qtimezone_types.QTimeZone): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_birthTime(self.h, tz.h))
+  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_birthTime(self.h, tz.h), owned: true)
 
 proc metadataChangeTime*(self: gen_qdirlisting_types.QDirListingDirEntry, tz: gen_qtimezone_types.QTimeZone): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_metadataChangeTime(self.h, tz.h))
+  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_metadataChangeTime(self.h, tz.h), owned: true)
 
 proc lastModified*(self: gen_qdirlisting_types.QDirListingDirEntry, tz: gen_qtimezone_types.QTimeZone): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_lastModified(self.h, tz.h))
+  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_lastModified(self.h, tz.h), owned: true)
 
 proc lastRead*(self: gen_qdirlisting_types.QDirListingDirEntry, tz: gen_qtimezone_types.QTimeZone): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_lastRead(self.h, tz.h))
+  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_lastRead(self.h, tz.h), owned: true)
 
 proc fileTime*(self: gen_qdirlisting_types.QDirListingDirEntry, typeVal: cint, tz: gen_qtimezone_types.QTimeZone): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_fileTime(self.h, cint(typeVal), tz.h))
+  gen_qdatetime_types.QDateTime(h: fcQDirListingDirEntry_fileTime(self.h, cint(typeVal), tz.h), owned: true)
 
 proc operatorAssign*(self: gen_qdirlisting_types.QDirListingDirEntry, fromVal: gen_qdirlisting_types.QDirListingDirEntry): void =
   fcQDirListingDirEntry_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qdirlisting_types.QDirListingDirEntry,
     fromVal: gen_qdirlisting_types.QDirListingDirEntry): gen_qdirlisting_types.QDirListingDirEntry =
-  let tmp = gen_qdirlisting_types.QDirListingDirEntry(h: fcQDirListingDirEntry_new(fromVal.h))
+  let tmp = gen_qdirlisting_types.QDirListingDirEntry(h: fcQDirListingDirEntry_new(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qdirlisting_types.QDirListingDirEntry): gen_qdirlisting_types.QDirListingDirEntry =
-  let tmp = gen_qdirlisting_types.QDirListingDirEntry(h: fcQDirListingDirEntry_new2())
+  let tmp = gen_qdirlisting_types.QDirListingDirEntry(h: fcQDirListingDirEntry_new2(), owned: true)
   tmp
-proc delete*(self: gen_qdirlisting_types.QDirListingDirEntry) =
-  fcQDirListingDirEntry_delete(self.h)
 proc create*(T: type gen_qdirlisting_types.QDirListingsentinel): gen_qdirlisting_types.QDirListingsentinel =
-  let tmp = gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListingsentinel_new())
+  let tmp = gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListingsentinel_new(), owned: true)
   tmp
 proc create*(T: type gen_qdirlisting_types.QDirListingsentinel,
     fromVal: gen_qdirlisting_types.QDirListingsentinel): gen_qdirlisting_types.QDirListingsentinel =
-  let tmp = gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListingsentinel_new2(fromVal.h))
+  let tmp = gen_qdirlisting_types.QDirListingsentinel(h: fcQDirListingsentinel_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qdirlisting_types.QDirListingsentinel) =
-  fcQDirListingsentinel_delete(self.h)
 proc operatorMinusGreater*(self: gen_qdirlisting_types.QDirListingconst_iterator): gen_qdirlisting_types.QDirListingDirEntry =
-  gen_qdirlisting_types.QDirListingDirEntry(h: fcQDirListingconst_iterator_operatorMinusGreater(self.h))
+  gen_qdirlisting_types.QDirListingDirEntry(h: fcQDirListingconst_iterator_operatorMinusGreater(self.h), owned: false)
 
 proc operatorPlusPlus*(self: gen_qdirlisting_types.QDirListingconst_iterator): gen_qdirlisting_types.QDirListingconst_iterator =
-  gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListingconst_iterator_operatorPlusPlus(self.h))
+  gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListingconst_iterator_operatorPlusPlus(self.h), owned: false)
 
 proc operatorPlusPlus*(self: gen_qdirlisting_types.QDirListingconst_iterator, param1: cint): void =
   fcQDirListingconst_iterator_operatorPlusPlusInt(self.h, param1)
 
 proc create*(T: type gen_qdirlisting_types.QDirListingconst_iterator): gen_qdirlisting_types.QDirListingconst_iterator =
-  let tmp = gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListingconst_iterator_new())
+  let tmp = gen_qdirlisting_types.QDirListingconst_iterator(h: fcQDirListingconst_iterator_new(), owned: true)
   tmp
-proc delete*(self: gen_qdirlisting_types.QDirListingconst_iterator) =
-  fcQDirListingconst_iterator_delete(self.h)

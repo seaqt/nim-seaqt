@@ -73,7 +73,6 @@ proc fcQRemoteObjectSourceLocationInfo_operatorAssign(self: pointer, fromVal: po
 proc fcQRemoteObjectSourceLocationInfo_new(): ptr cQRemoteObjectSourceLocationInfo {.importc: "QRemoteObjectSourceLocationInfo_new".}
 proc fcQRemoteObjectSourceLocationInfo_new2(typeName_x: struct_seaqt_string, hostUrl_x: pointer): ptr cQRemoteObjectSourceLocationInfo {.importc: "QRemoteObjectSourceLocationInfo_new_typeName__hostUrl_".}
 proc fcQRemoteObjectSourceLocationInfo_new3(fromVal: pointer): ptr cQRemoteObjectSourceLocationInfo {.importc: "QRemoteObjectSourceLocationInfo_new_from".}
-proc fcQRemoteObjectSourceLocationInfo_delete(self: pointer) {.importc: "QRemoteObjectSourceLocationInfo_delete".}
 
 proc operatorEqual*(self: gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo, other: gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo): bool =
   fcQRemoteObjectSourceLocationInfo_operatorEqual(self.h, other.h)
@@ -91,7 +90,7 @@ proc setTypeName*(self: gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocati
   fcQRemoteObjectSourceLocationInfo_setTypeName(self.h, struct_seaqt_string(data: if len(typeName) > 0: addr typeName[0] else: nil, len: csize_t(len(typeName))))
 
 proc hostUrl*(self: gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQRemoteObjectSourceLocationInfo_hostUrl(self.h))
+  gen_qurl_types.QUrl(h: fcQRemoteObjectSourceLocationInfo_hostUrl(self.h), owned: true)
 
 proc setHostUrl*(self: gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo, hostUrl: gen_qurl_types.QUrl): void =
   fcQRemoteObjectSourceLocationInfo_setHostUrl(self.h, hostUrl.h)
@@ -100,15 +99,13 @@ proc operatorAssign*(self: gen_qtremoteobjectglobal_types.QRemoteObjectSourceLoc
   fcQRemoteObjectSourceLocationInfo_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo): gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo =
-  let tmp = gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo(h: fcQRemoteObjectSourceLocationInfo_new())
+  let tmp = gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo(h: fcQRemoteObjectSourceLocationInfo_new(), owned: true)
   tmp
 proc create*(T: type gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo,
     typeName_x: openArray[char], hostUrl_x: gen_qurl_types.QUrl): gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo =
-  let tmp = gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo(h: fcQRemoteObjectSourceLocationInfo_new2(struct_seaqt_string(data: if len(typeName_x) > 0: addr typeName_x[0] else: nil, len: csize_t(len(typeName_x))), hostUrl_x.h))
+  let tmp = gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo(h: fcQRemoteObjectSourceLocationInfo_new2(struct_seaqt_string(data: if len(typeName_x) > 0: addr typeName_x[0] else: nil, len: csize_t(len(typeName_x))), hostUrl_x.h), owned: true)
   tmp
 proc create*(T: type gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo,
     fromVal: gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo): gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo =
-  let tmp = gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo(h: fcQRemoteObjectSourceLocationInfo_new3(fromVal.h))
+  let tmp = gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo(h: fcQRemoteObjectSourceLocationInfo_new3(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qtremoteobjectglobal_types.QRemoteObjectSourceLocationInfo) =
-  fcQRemoteObjectSourceLocationInfo_delete(self.h)

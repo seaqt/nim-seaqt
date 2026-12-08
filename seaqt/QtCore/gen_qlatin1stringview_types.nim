@@ -1,4 +1,4 @@
-type QLatin1String* {.inheritable, pure.} = object
+type QLatin1String* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

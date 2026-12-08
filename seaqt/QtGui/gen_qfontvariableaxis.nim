@@ -60,7 +60,6 @@ proc fcQFontVariableAxis_setDefaultValue(self: pointer, defaultValue: float64): 
 proc fcQFontVariableAxis_new(): ptr cQFontVariableAxis {.importc: "QFontVariableAxis_new".}
 proc fcQFontVariableAxis_new2(fromVal: pointer): ptr cQFontVariableAxis {.importc: "QFontVariableAxis_new_from".}
 proc fcQFontVariableAxis_staticMetaObject(): pointer {.importc: "QFontVariableAxis_staticMetaObject".}
-proc fcQFontVariableAxis_delete(self: pointer) {.importc: "QFontVariableAxis_delete".}
 
 proc swap*(self: gen_qfontvariableaxis_types.QFontVariableAxis, other: gen_qfontvariableaxis_types.QFontVariableAxis): void =
   fcQFontVariableAxis_swap(self.h, other.h)
@@ -69,7 +68,7 @@ proc operatorAssign*(self: gen_qfontvariableaxis_types.QFontVariableAxis, fromVa
   fcQFontVariableAxis_operatorAssign(self.h, fromVal.h)
 
 proc tag*(self: gen_qfontvariableaxis_types.QFontVariableAxis): gen_qfont_types.QFontTag =
-  gen_qfont_types.QFontTag(h: fcQFontVariableAxis_tag(self.h))
+  gen_qfont_types.QFontTag(h: fcQFontVariableAxis_tag(self.h), owned: true)
 
 proc setTag*(self: gen_qfontvariableaxis_types.QFontVariableAxis, tag: gen_qfont_types.QFontTag): void =
   fcQFontVariableAxis_setTag(self.h, tag.h)
@@ -102,13 +101,11 @@ proc setDefaultValue*(self: gen_qfontvariableaxis_types.QFontVariableAxis, defau
   fcQFontVariableAxis_setDefaultValue(self.h, defaultValue)
 
 proc create*(T: type gen_qfontvariableaxis_types.QFontVariableAxis): gen_qfontvariableaxis_types.QFontVariableAxis =
-  let tmp = gen_qfontvariableaxis_types.QFontVariableAxis(h: fcQFontVariableAxis_new())
+  let tmp = gen_qfontvariableaxis_types.QFontVariableAxis(h: fcQFontVariableAxis_new(), owned: true)
   tmp
 proc create*(T: type gen_qfontvariableaxis_types.QFontVariableAxis,
     fromVal: gen_qfontvariableaxis_types.QFontVariableAxis): gen_qfontvariableaxis_types.QFontVariableAxis =
-  let tmp = gen_qfontvariableaxis_types.QFontVariableAxis(h: fcQFontVariableAxis_new2(fromVal.h))
+  let tmp = gen_qfontvariableaxis_types.QFontVariableAxis(h: fcQFontVariableAxis_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qfontvariableaxis_types.QFontVariableAxis): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQFontVariableAxis_staticMetaObject())
-proc delete*(self: gen_qfontvariableaxis_types.QFontVariableAxis) =
-  fcQFontVariableAxis_delete(self.h)

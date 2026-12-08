@@ -44,7 +44,4 @@ export gen_qtmochelpers_types
 
 type cQtMocHelpersNoType*{.exportc: "QtMocHelpers__NoType", incompleteStruct.} = object
 
-proc fcQtMocHelpersNoType_delete(self: pointer) {.importc: "QtMocHelpers__NoType_delete".}
 
-proc delete*(self: gen_qtmochelpers_types.QtMocHelpersNoType) =
-  fcQtMocHelpersNoType_delete(self.h)

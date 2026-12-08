@@ -42,7 +42,6 @@ type cQLatin1StringMatcher*{.exportc: "QLatin1StringMatcher", incompleteStruct.}
 proc fcQLatin1StringMatcher_setCaseSensitivity(self: pointer, cs: cint): void {.importc: "QLatin1StringMatcher_setCaseSensitivity".}
 proc fcQLatin1StringMatcher_caseSensitivity(self: pointer): cint {.importc: "QLatin1StringMatcher_caseSensitivity".}
 proc fcQLatin1StringMatcher_new(): ptr cQLatin1StringMatcher {.importc: "QLatin1StringMatcher_new".}
-proc fcQLatin1StringMatcher_delete(self: pointer) {.importc: "QLatin1StringMatcher_delete".}
 
 proc setCaseSensitivity*(self: gen_qlatin1stringmatcher_types.QLatin1StringMatcher, cs: cint): void =
   fcQLatin1StringMatcher_setCaseSensitivity(self.h, cint(cs))
@@ -51,7 +50,5 @@ proc caseSensitivity*(self: gen_qlatin1stringmatcher_types.QLatin1StringMatcher)
   cint(fcQLatin1StringMatcher_caseSensitivity(self.h))
 
 proc create*(T: type gen_qlatin1stringmatcher_types.QLatin1StringMatcher): gen_qlatin1stringmatcher_types.QLatin1StringMatcher =
-  let tmp = gen_qlatin1stringmatcher_types.QLatin1StringMatcher(h: fcQLatin1StringMatcher_new())
+  let tmp = gen_qlatin1stringmatcher_types.QLatin1StringMatcher(h: fcQLatin1StringMatcher_new(), owned: true)
   tmp
-proc delete*(self: gen_qlatin1stringmatcher_types.QLatin1StringMatcher) =
-  fcQLatin1StringMatcher_delete(self.h)

@@ -75,23 +75,20 @@ proc fcQPermission_typeX(self: pointer): pointer {.importc: "QPermission_type".}
 proc fcQPermission_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QPermission_operatorAssign".}
 proc fcQPermission_new(): ptr cQPermission {.importc: "QPermission_new".}
 proc fcQPermission_new2(fromVal: pointer): ptr cQPermission {.importc: "QPermission_new_from".}
-proc fcQPermission_delete(self: pointer) {.importc: "QPermission_delete".}
 
 proc status*(self: gen_qpermissions_types.QPermission): cint =
   cint(fcQPermission_status(self.h))
 
 proc typeX*(self: gen_qpermissions_types.QPermission): gen_qmetatype_types.QMetaType =
-  gen_qmetatype_types.QMetaType(h: fcQPermission_typeX(self.h))
+  gen_qmetatype_types.QMetaType(h: fcQPermission_typeX(self.h), owned: true)
 
 proc operatorAssign*(self: gen_qpermissions_types.QPermission, fromVal: gen_qpermissions_types.QPermission): void =
   fcQPermission_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qpermissions_types.QPermission): gen_qpermissions_types.QPermission =
-  let tmp = gen_qpermissions_types.QPermission(h: fcQPermission_new())
+  let tmp = gen_qpermissions_types.QPermission(h: fcQPermission_new(), owned: true)
   tmp
 proc create*(T: type gen_qpermissions_types.QPermission,
     fromVal: gen_qpermissions_types.QPermission): gen_qpermissions_types.QPermission =
-  let tmp = gen_qpermissions_types.QPermission(h: fcQPermission_new2(fromVal.h))
+  let tmp = gen_qpermissions_types.QPermission(h: fcQPermission_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qpermissions_types.QPermission) =
-  fcQPermission_delete(self.h)

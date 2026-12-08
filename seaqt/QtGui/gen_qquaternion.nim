@@ -97,7 +97,6 @@ proc fcQQuaternion_new3(scalar: float32, xpos: float32, ypos: float32, zpos: flo
 proc fcQQuaternion_new4(scalar: float32, vector: pointer): ptr cQQuaternion {.importc: "QQuaternion_new_float_QVector3D".}
 proc fcQQuaternion_new5(vector: pointer): ptr cQQuaternion {.importc: "QQuaternion_new_QVector4D".}
 proc fcQQuaternion_new6(fromVal: pointer): ptr cQQuaternion {.importc: "QQuaternion_new_QQuaternion".}
-proc fcQQuaternion_delete(self: pointer) {.importc: "QQuaternion_delete".}
 proc fcQQuaternionAxis_x(self: pointer): float32 {.importc: "QQuaternion__Axis_x".}
 proc fcQQuaternionAxis_setX(self: pointer, x: float32): void {.importc: "QQuaternion__Axis_setX".}
 proc fcQQuaternionAxis_y(self: pointer): float32 {.importc: "QQuaternion__Axis_y".}
@@ -106,14 +105,12 @@ proc fcQQuaternionAxis_z(self: pointer): float32 {.importc: "QQuaternion__Axis_z
 proc fcQQuaternionAxis_setZ(self: pointer, z: float32): void {.importc: "QQuaternion__Axis_setZ".}
 proc fcQQuaternionAxis_fromVector3D(v: pointer): pointer {.importc: "QQuaternion__Axis_fromVector3D".}
 proc fcQQuaternionAxis_toVector3D(self: pointer): pointer {.importc: "QQuaternion__Axis_toVector3D".}
-proc fcQQuaternionAxis_delete(self: pointer) {.importc: "QQuaternion__Axis_delete".}
 proc fcQQuaternionAxes_x(self: pointer): pointer {.importc: "QQuaternion__Axes_x".}
 proc fcQQuaternionAxes_setX(self: pointer, x: pointer): void {.importc: "QQuaternion__Axes_setX".}
 proc fcQQuaternionAxes_y(self: pointer): pointer {.importc: "QQuaternion__Axes_y".}
 proc fcQQuaternionAxes_setY(self: pointer, y: pointer): void {.importc: "QQuaternion__Axes_setY".}
 proc fcQQuaternionAxes_z(self: pointer): pointer {.importc: "QQuaternion__Axes_z".}
 proc fcQQuaternionAxes_setZ(self: pointer, z: pointer): void {.importc: "QQuaternion__Axes_setZ".}
-proc fcQQuaternionAxes_delete(self: pointer) {.importc: "QQuaternion__Axes_delete".}
 
 proc isNull*(self: gen_qquaternion_types.QQuaternion): bool =
   fcQQuaternion_isNull(self.h)
@@ -122,7 +119,7 @@ proc isIdentity*(self: gen_qquaternion_types.QQuaternion): bool =
   fcQQuaternion_isIdentity(self.h)
 
 proc vector*(self: gen_qquaternion_types.QQuaternion): gen_qvectornd_types.QVector3D =
-  gen_qvectornd_types.QVector3D(h: fcQQuaternion_vector(self.h))
+  gen_qvectornd_types.QVector3D(h: fcQQuaternion_vector(self.h), owned: true)
 
 proc setVector*(self: gen_qquaternion_types.QQuaternion, vector: gen_qvectornd_types.QVector3D): void =
   fcQQuaternion_setVectorVector(self.h, vector.h)
@@ -164,114 +161,112 @@ proc lengthSquared*(self: gen_qquaternion_types.QQuaternion): float32 =
   fcQQuaternion_lengthSquared(self.h)
 
 proc normalized*(self: gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_normalized(self.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_normalized(self.h), owned: true)
 
 proc normalize*(self: gen_qquaternion_types.QQuaternion): void =
   fcQQuaternion_normalize(self.h)
 
 proc inverted*(self: gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_inverted(self.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_inverted(self.h), owned: true)
 
 proc conjugated*(self: gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_conjugated(self.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_conjugated(self.h), owned: true)
 
 proc rotatedVector*(self: gen_qquaternion_types.QQuaternion, vector: gen_qvectornd_types.QVector3D): gen_qvectornd_types.QVector3D =
-  gen_qvectornd_types.QVector3D(h: fcQQuaternion_rotatedVector(self.h, vector.h))
+  gen_qvectornd_types.QVector3D(h: fcQQuaternion_rotatedVector(self.h, vector.h), owned: true)
 
 proc operatorPlusAssign*(self: gen_qquaternion_types.QQuaternion, quaternion: gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorPlusAssign(self.h, quaternion.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorPlusAssign(self.h, quaternion.h), owned: false)
 
 proc operatorMinusAssign*(self: gen_qquaternion_types.QQuaternion, quaternion: gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorMinusAssign(self.h, quaternion.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorMinusAssign(self.h, quaternion.h), owned: false)
 
 proc operatorMultiplyAssign*(self: gen_qquaternion_types.QQuaternion, factor: float32): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorMultiplyAssignFactor(self.h, factor))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorMultiplyAssignFactor(self.h, factor), owned: false)
 
 proc operatorMultiplyAssign*(self: gen_qquaternion_types.QQuaternion, quaternion: gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorMultiplyAssignQuaternion(self.h, quaternion.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorMultiplyAssignQuaternion(self.h, quaternion.h), owned: false)
 
 proc operatorDivideAssign*(self: gen_qquaternion_types.QQuaternion, divisor: float32): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorDivideAssign(self.h, divisor))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_operatorDivideAssign(self.h, divisor), owned: false)
 
 proc toVector4D*(self: gen_qquaternion_types.QQuaternion): gen_qvectornd_types.QVector4D =
-  gen_qvectornd_types.QVector4D(h: fcQQuaternion_toVector4D(self.h))
+  gen_qvectornd_types.QVector4D(h: fcQQuaternion_toVector4D(self.h), owned: true)
 
 proc ToQVariant*(self: gen_qquaternion_types.QQuaternion): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQQuaternion_ToQVariant(self.h))
+  gen_qvariant_types.QVariant(h: fcQQuaternion_ToQVariant(self.h), owned: true)
 
 proc getAxisAndAngle*(self: gen_qquaternion_types.QQuaternion, axis: gen_qvectornd_types.QVector3D, angle: ptr float32): void =
   fcQQuaternion_getAxisAndAngleAxisAngle(self.h, axis.h, angle)
 
 proc fromAxisAndAngle*(_: type gen_qquaternion_types.QQuaternion, axis: gen_qvectornd_types.QVector3D, angle: float32): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromAxisAndAngleAxisAngle(axis.h, angle))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromAxisAndAngleAxisAngle(axis.h, angle), owned: true)
 
 proc getAxisAndAngle*(self: gen_qquaternion_types.QQuaternion, x: ptr float32, y: ptr float32, z: ptr float32, angle: ptr float32): void =
   fcQQuaternion_getAxisAndAngleXYZAngle(self.h, x, y, z, angle)
 
 proc fromAxisAndAngle*(_: type gen_qquaternion_types.QQuaternion, x: float32, y: float32, z: float32, angle: float32): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromAxisAndAngleXYZAngle(x, y, z, angle))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromAxisAndAngleXYZAngle(x, y, z, angle), owned: true)
 
 proc toEulerAngles*(self: gen_qquaternion_types.QQuaternion): gen_qvectornd_types.QVector3D =
-  gen_qvectornd_types.QVector3D(h: fcQQuaternion_toEulerAngles(self.h))
+  gen_qvectornd_types.QVector3D(h: fcQQuaternion_toEulerAngles(self.h), owned: true)
 
 proc getEulerAngles*(self: gen_qquaternion_types.QQuaternion, pitch: ptr float32, yaw: ptr float32, roll: ptr float32): void =
   fcQQuaternion_getEulerAngles(self.h, pitch, yaw, roll)
 
 proc fromEulerAngles*(_: type gen_qquaternion_types.QQuaternion, pitch: float32, yaw: float32, roll: float32): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromEulerAnglesPitchYawRoll(pitch, yaw, roll))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromEulerAnglesPitchYawRoll(pitch, yaw, roll), owned: true)
 
 proc toAxes*(self: gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternionAxes =
-  gen_qquaternion_types.QQuaternionAxes(h: fcQQuaternion_toAxes(self.h))
+  gen_qquaternion_types.QQuaternionAxes(h: fcQQuaternion_toAxes(self.h), owned: true)
 
 proc fromAxes*(_: type gen_qquaternion_types.QQuaternion, axes: gen_qquaternion_types.QQuaternionAxes): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromAxesAxes(axes.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromAxesAxes(axes.h), owned: true)
 
 proc getAxes*(self: gen_qquaternion_types.QQuaternion, xAxis: gen_qvectornd_types.QVector3D, yAxis: gen_qvectornd_types.QVector3D, zAxis: gen_qvectornd_types.QVector3D): void =
   fcQQuaternion_getAxes(self.h, xAxis.h, yAxis.h, zAxis.h)
 
 proc fromAxes*(_: type gen_qquaternion_types.QQuaternion, xAxis: gen_qvectornd_types.QVector3D, yAxis: gen_qvectornd_types.QVector3D, zAxis: gen_qvectornd_types.QVector3D): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromAxesXAxisYAxisZAxis(xAxis.h, yAxis.h, zAxis.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromAxesXAxisYAxisZAxis(xAxis.h, yAxis.h, zAxis.h), owned: true)
 
 proc fromDirection*(_: type gen_qquaternion_types.QQuaternion, direction: gen_qvectornd_types.QVector3D, up: gen_qvectornd_types.QVector3D): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromDirection(direction.h, up.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_fromDirection(direction.h, up.h), owned: true)
 
 proc rotationTo*(_: type gen_qquaternion_types.QQuaternion, fromVal: gen_qvectornd_types.QVector3D, to: gen_qvectornd_types.QVector3D): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_rotationTo(fromVal.h, to.h))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_rotationTo(fromVal.h, to.h), owned: true)
 
 proc slerp*(_: type gen_qquaternion_types.QQuaternion, q1: gen_qquaternion_types.QQuaternion, q2: gen_qquaternion_types.QQuaternion, t: float32): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_slerp(q1.h, q2.h, t))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_slerp(q1.h, q2.h, t), owned: true)
 
 proc nlerp*(_: type gen_qquaternion_types.QQuaternion, q1: gen_qquaternion_types.QQuaternion, q2: gen_qquaternion_types.QQuaternion, t: float32): gen_qquaternion_types.QQuaternion =
-  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_nlerp(q1.h, q2.h, t))
+  gen_qquaternion_types.QQuaternion(h: fcQQuaternion_nlerp(q1.h, q2.h, t), owned: true)
 
 proc operatorAssign*(self: gen_qquaternion_types.QQuaternion, fromVal: gen_qquaternion_types.QQuaternion): void =
   fcQQuaternion_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternion =
-  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new())
+  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new(), owned: true)
   tmp
 proc create*(T: type gen_qquaternion_types.QQuaternion,
     param1: cint): gen_qquaternion_types.QQuaternion =
-  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new2(cint(param1)))
+  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new2(cint(param1)), owned: true)
   tmp
 proc create*(T: type gen_qquaternion_types.QQuaternion,
     scalar: float32, xpos: float32, ypos: float32, zpos: float32): gen_qquaternion_types.QQuaternion =
-  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new3(scalar, xpos, ypos, zpos))
+  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new3(scalar, xpos, ypos, zpos), owned: true)
   tmp
 proc create*(T: type gen_qquaternion_types.QQuaternion,
     scalar: float32, vector: gen_qvectornd_types.QVector3D): gen_qquaternion_types.QQuaternion =
-  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new4(scalar, vector.h))
+  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new4(scalar, vector.h), owned: true)
   tmp
 proc create*(T: type gen_qquaternion_types.QQuaternion,
     vector: gen_qvectornd_types.QVector4D): gen_qquaternion_types.QQuaternion =
-  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new5(vector.h))
+  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new5(vector.h), owned: true)
   tmp
 proc create*(T: type gen_qquaternion_types.QQuaternion,
     fromVal: gen_qquaternion_types.QQuaternion): gen_qquaternion_types.QQuaternion =
-  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new6(fromVal.h))
+  let tmp = gen_qquaternion_types.QQuaternion(h: fcQQuaternion_new6(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qquaternion_types.QQuaternion) =
-  fcQQuaternion_delete(self.h)
 proc x*(self: gen_qquaternion_types.QQuaternionAxis): float32 =
   fcQQuaternionAxis_x(self.h)
 
@@ -291,30 +286,26 @@ proc setZ*(self: gen_qquaternion_types.QQuaternionAxis, z: float32): void =
   fcQQuaternionAxis_setZ(self.h, z)
 
 proc fromVector3D*(_: type gen_qquaternion_types.QQuaternionAxis, v: gen_qvectornd_types.QVector3D): gen_qquaternion_types.QQuaternionAxis =
-  gen_qquaternion_types.QQuaternionAxis(h: fcQQuaternionAxis_fromVector3D(v.h))
+  gen_qquaternion_types.QQuaternionAxis(h: fcQQuaternionAxis_fromVector3D(v.h), owned: true)
 
 proc toVector3D*(self: gen_qquaternion_types.QQuaternionAxis): gen_qvectornd_types.QVector3D =
-  gen_qvectornd_types.QVector3D(h: fcQQuaternionAxis_toVector3D(self.h))
+  gen_qvectornd_types.QVector3D(h: fcQQuaternionAxis_toVector3D(self.h), owned: true)
 
-proc delete*(self: gen_qquaternion_types.QQuaternionAxis) =
-  fcQQuaternionAxis_delete(self.h)
 proc x*(self: gen_qquaternion_types.QQuaternionAxes): gen_qquaternion_types.QQuaternionAxis =
-  gen_qquaternion_types.QQuaternionAxis(h: fcQQuaternionAxes_x(self.h))
+  gen_qquaternion_types.QQuaternionAxis(h: fcQQuaternionAxes_x(self.h), owned: true)
 
 proc setX*(self: gen_qquaternion_types.QQuaternionAxes, x: gen_qquaternion_types.QQuaternionAxis): void =
   fcQQuaternionAxes_setX(self.h, x.h)
 
 proc y*(self: gen_qquaternion_types.QQuaternionAxes): gen_qquaternion_types.QQuaternionAxis =
-  gen_qquaternion_types.QQuaternionAxis(h: fcQQuaternionAxes_y(self.h))
+  gen_qquaternion_types.QQuaternionAxis(h: fcQQuaternionAxes_y(self.h), owned: true)
 
 proc setY*(self: gen_qquaternion_types.QQuaternionAxes, y: gen_qquaternion_types.QQuaternionAxis): void =
   fcQQuaternionAxes_setY(self.h, y.h)
 
 proc z*(self: gen_qquaternion_types.QQuaternionAxes): gen_qquaternion_types.QQuaternionAxis =
-  gen_qquaternion_types.QQuaternionAxis(h: fcQQuaternionAxes_z(self.h))
+  gen_qquaternion_types.QQuaternionAxis(h: fcQQuaternionAxes_z(self.h), owned: true)
 
 proc setZ*(self: gen_qquaternion_types.QQuaternionAxes, z: gen_qquaternion_types.QQuaternionAxis): void =
   fcQQuaternionAxes_setZ(self.h, z.h)
 
-proc delete*(self: gen_qquaternion_types.QQuaternionAxes) =
-  fcQQuaternionAxes_delete(self.h)

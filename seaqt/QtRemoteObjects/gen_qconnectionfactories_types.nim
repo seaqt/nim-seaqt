@@ -33,7 +33,7 @@ proc `=sink`(dest: var QtROClientIoDevice, source: QtROClientIoDevice) =
   dest.h = source.h
   dest.owned = source.owned
 
-type QtROServerFactory* {.inheritable, pure.} = object
+type QtROServerFactory* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -57,7 +57,7 @@ proc delete*(self: sink QtROServerFactory) =
   wasMoved(self)
   fcQtROServerFactory_delete(h)
 
-type QtROClientFactory* {.inheritable, pure.} = object
+type QtROClientFactory* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

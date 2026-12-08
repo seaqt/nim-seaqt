@@ -99,10 +99,9 @@ proc fcQAudioBufferOutput_new2(vtbl: pointer, vdata: csize_t, format: pointer): 
 proc fcQAudioBufferOutput_new3(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQAudioBufferOutput {.importc: "QAudioBufferOutput_new_parent".}
 proc fcQAudioBufferOutput_new4(vtbl: pointer, vdata: csize_t, format: pointer, parent: pointer): ptr cQAudioBufferOutput {.importc: "QAudioBufferOutput_new_format_parent".}
 proc fcQAudioBufferOutput_staticMetaObject(): pointer {.importc: "QAudioBufferOutput_staticMetaObject".}
-proc fcQAudioBufferOutput_delete(self: pointer) {.importc: "QAudioBufferOutput_delete".}
 
 proc metaObject*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQAudioBufferOutput_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQAudioBufferOutput_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput, param1: cstring): pointer =
   fcQAudioBufferOutput_metacast(self.h, param1)
@@ -117,7 +116,7 @@ proc tr*(_: type gen_qaudiobufferoutput_types.QAudioBufferOutput, s: cstring): s
   vx_ret
 
 proc format*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput): gen_qaudioformat_types.QAudioFormat =
-  gen_qaudioformat_types.QAudioFormat(h: fcQAudioBufferOutput_format(self.h))
+  gen_qaudioformat_types.QAudioFormat(h: fcQAudioBufferOutput_format(self.h), owned: true)
 
 proc audioBufferReceived*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput, buffer: gen_qaudiobuffer_types.QAudioBuffer): void =
   fcQAudioBufferOutput_audioBufferReceived(self.h, buffer.h)
@@ -125,7 +124,7 @@ proc audioBufferReceived*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput,
 type QAudioBufferOutputaudioBufferReceivedSlot* = proc(buffer: gen_qaudiobuffer_types.QAudioBuffer)
 proc fcQAudioBufferOutput_slot_callback_audioBufferReceived(slot: int, buffer: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QAudioBufferOutputaudioBufferReceivedSlot](cast[pointer](slot))
-  let slotval1 = gen_qaudiobuffer_types.QAudioBuffer(h: buffer)
+  let slotval1 = gen_qaudiobuffer_types.QAudioBuffer(h: buffer, owned: false)
 
   nimfunc[](slotval1)
 
@@ -161,7 +160,8 @@ type QAudioBufferOutputchildEventProc* = proc(self: QAudioBufferOutput, event: g
 type QAudioBufferOutputcustomEventProc* = proc(self: QAudioBufferOutput, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QAudioBufferOutputconnectNotifyProc* = proc(self: QAudioBufferOutput, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QAudioBufferOutputdisconnectNotifyProc* = proc(self: QAudioBufferOutput, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QAudioBufferOutputVTable* = object
+
+type QAudioBufferOutputVTable* {.inheritable, pure.} = object
   vtbl: cQAudioBufferOutputVTable
   metaObject*: QAudioBufferOutputmetaObjectProc
   metacast*: QAudioBufferOutputmetacastProc
@@ -175,7 +175,7 @@ type QAudioBufferOutputVTable* = object
   disconnectNotify*: QAudioBufferOutputdisconnectNotifyProc
 
 proc QAudioBufferOutputmetaObject*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQAudioBufferOutput_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQAudioBufferOutput_virtualbase_metaObject(self.h), owned: false)
 
 proc QAudioBufferOutputmetacast*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput, param1: cstring): pointer =
   fcQAudioBufferOutput_virtualbase_metacast(self.h, param1)
@@ -209,7 +209,10 @@ proc fcQAudioBufferOutput_vtable_callback_metaObject(self: pointer): pointer {.c
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
   let self = QAudioBufferOutput(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAudioBufferOutput_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
@@ -230,46 +233,46 @@ proc fcQAudioBufferOutput_vtable_callback_metacall(self: pointer, param1: cint, 
 proc fcQAudioBufferOutput_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
   let self = QAudioBufferOutput(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQAudioBufferOutput_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
   let self = QAudioBufferOutput(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQAudioBufferOutput_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
   let self = QAudioBufferOutput(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQAudioBufferOutput_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
   let self = QAudioBufferOutput(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQAudioBufferOutput_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
   let self = QAudioBufferOutput(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQAudioBufferOutput_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
   let self = QAudioBufferOutput(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQAudioBufferOutput_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAudioBufferOutputVTable](fcQAudioBufferOutput_vdata(self)[])
   let self = QAudioBufferOutput(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQAudioBufferOutput* {.inheritable.} = ref object of QAudioBufferOutput
@@ -299,7 +302,10 @@ method disconnectNotify*(self: VirtualQAudioBufferOutput, signal: gen_qmetaobjec
 proc fcQAudioBufferOutput_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAudioBufferOutput_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
@@ -317,45 +323,45 @@ proc fcQAudioBufferOutput_method_callback_metacall(self: pointer, param1: cint, 
 
 proc fcQAudioBufferOutput_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQAudioBufferOutput_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQAudioBufferOutput_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQAudioBufferOutput_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQAudioBufferOutput_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQAudioBufferOutput_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQAudioBufferOutput_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAudioBufferOutput](fcQAudioBufferOutput_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQAudioBufferOutput_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQAudioBufferOutput_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput): cint =
   fcQAudioBufferOutput_protectedbase_senderSignalIndex(self.h)
@@ -393,7 +399,7 @@ proc create*(T: type gen_qaudiobufferoutput_types.QAudioBufferOutput,
     vtbl[].vtbl.connectNotify = fcQAudioBufferOutput_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQAudioBufferOutput_vtable_callback_disconnectNotify
-  let tmp = gen_qaudiobufferoutput_types.QAudioBufferOutput(h: fcQAudioBufferOutput_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaudiobufferoutput_types.QAudioBufferOutput(h: fcQAudioBufferOutput_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAudioBufferOutput_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaudiobufferoutput_types.QAudioBufferOutput,
@@ -424,7 +430,7 @@ proc create*(T: type gen_qaudiobufferoutput_types.QAudioBufferOutput,
     vtbl[].vtbl.connectNotify = fcQAudioBufferOutput_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQAudioBufferOutput_vtable_callback_disconnectNotify
-  let tmp = gen_qaudiobufferoutput_types.QAudioBufferOutput(h: fcQAudioBufferOutput_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), format.h))
+  let tmp = gen_qaudiobufferoutput_types.QAudioBufferOutput(h: fcQAudioBufferOutput_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), format.h), owned: true)
   fcQAudioBufferOutput_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaudiobufferoutput_types.QAudioBufferOutput,
@@ -455,7 +461,7 @@ proc create*(T: type gen_qaudiobufferoutput_types.QAudioBufferOutput,
     vtbl[].vtbl.connectNotify = fcQAudioBufferOutput_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQAudioBufferOutput_vtable_callback_disconnectNotify
-  let tmp = gen_qaudiobufferoutput_types.QAudioBufferOutput(h: fcQAudioBufferOutput_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qaudiobufferoutput_types.QAudioBufferOutput(h: fcQAudioBufferOutput_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQAudioBufferOutput_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaudiobufferoutput_types.QAudioBufferOutput,
@@ -486,13 +492,14 @@ proc create*(T: type gen_qaudiobufferoutput_types.QAudioBufferOutput,
     vtbl[].vtbl.connectNotify = fcQAudioBufferOutput_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQAudioBufferOutput_vtable_callback_disconnectNotify
-  let tmp = gen_qaudiobufferoutput_types.QAudioBufferOutput(h: fcQAudioBufferOutput_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), format.h, parent.h))
+  let tmp = gen_qaudiobufferoutput_types.QAudioBufferOutput(h: fcQAudioBufferOutput_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), format.h, parent.h), owned: true)
   fcQAudioBufferOutput_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAudioBufferOutput_mvtbl = cQAudioBufferOutputVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAudioBufferOutput()[])](self.fcQAudioBufferOutput_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQAudioBufferOutput_method_callback_metaObject,
   metacast: fcQAudioBufferOutput_method_callback_metacast,
@@ -538,5 +545,3 @@ proc create*(T: type gen_qaudiobufferoutput_types.QAudioBufferOutput,
 
 proc staticMetaObject*(_: type gen_qaudiobufferoutput_types.QAudioBufferOutput): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQAudioBufferOutput_staticMetaObject())
-proc delete*(self: gen_qaudiobufferoutput_types.QAudioBufferOutput) =
-  fcQAudioBufferOutput_delete(self.h)

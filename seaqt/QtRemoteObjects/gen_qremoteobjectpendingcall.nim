@@ -66,7 +66,6 @@ proc fcQRemoteObjectPendingCall_fromCompletedCall(returnValue: pointer): pointer
 proc fcQRemoteObjectPendingCall_waitForFinishedTimeout(self: pointer, timeout: cint): bool {.importc: "QRemoteObjectPendingCall_waitForFinished_timeout".}
 proc fcQRemoteObjectPendingCall_new(): ptr cQRemoteObjectPendingCall {.importc: "QRemoteObjectPendingCall_new".}
 proc fcQRemoteObjectPendingCall_new2(fromVal: pointer): ptr cQRemoteObjectPendingCall {.importc: "QRemoteObjectPendingCall_new_from".}
-proc fcQRemoteObjectPendingCall_delete(self: pointer) {.importc: "QRemoteObjectPendingCall_delete".}
 proc fcQRemoteObjectPendingCallWatcher_metaObject(self: pointer): pointer {.importc: "QRemoteObjectPendingCallWatcher_metaObject".}
 proc fcQRemoteObjectPendingCallWatcher_metacast(self: pointer, param1: cstring): pointer {.importc: "QRemoteObjectPendingCallWatcher_metacast".}
 proc fcQRemoteObjectPendingCallWatcher_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QRemoteObjectPendingCallWatcher_metacall".}
@@ -109,13 +108,12 @@ proc fcQRemoteObjectPendingCallWatcher_protectedbase_isSignalConnected(self: poi
 proc fcQRemoteObjectPendingCallWatcher_new(vtbl: pointer, vdata: csize_t, call: pointer): ptr cQRemoteObjectPendingCallWatcher {.importc: "QRemoteObjectPendingCallWatcher_new_call".}
 proc fcQRemoteObjectPendingCallWatcher_new2(vtbl: pointer, vdata: csize_t, call: pointer, parent: pointer): ptr cQRemoteObjectPendingCallWatcher {.importc: "QRemoteObjectPendingCallWatcher_new_call_parent".}
 proc fcQRemoteObjectPendingCallWatcher_staticMetaObject(): pointer {.importc: "QRemoteObjectPendingCallWatcher_staticMetaObject".}
-proc fcQRemoteObjectPendingCallWatcher_delete(self: pointer) {.importc: "QRemoteObjectPendingCallWatcher_delete".}
 
 proc operatorAssign*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall, fromVal: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall): void =
   fcQRemoteObjectPendingCall_operatorAssign(self.h, fromVal.h)
 
 proc returnValue*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQRemoteObjectPendingCall_returnValue(self.h))
+  gen_qvariant_types.QVariant(h: fcQRemoteObjectPendingCall_returnValue(self.h), owned: true)
 
 proc error*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall): cint =
   cint(fcQRemoteObjectPendingCall_error(self.h))
@@ -127,22 +125,20 @@ proc waitForFinished*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPend
   fcQRemoteObjectPendingCall_waitForFinished(self.h)
 
 proc fromCompletedCall*(_: type gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall, returnValue: gen_qvariant_types.QVariant): gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall =
-  gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectPendingCall_fromCompletedCall(returnValue.h))
+  gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectPendingCall_fromCompletedCall(returnValue.h), owned: true)
 
 proc waitForFinished*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall, timeout: cint): bool =
   fcQRemoteObjectPendingCall_waitForFinishedTimeout(self.h, timeout)
 
 proc create*(T: type gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall): gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall =
-  let tmp = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectPendingCall_new())
+  let tmp = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectPendingCall_new(), owned: true)
   tmp
 proc create*(T: type gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall,
     fromVal: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall): gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall =
-  let tmp = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectPendingCall_new2(fromVal.h))
+  let tmp = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectPendingCall_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall) =
-  fcQRemoteObjectPendingCall_delete(self.h)
 proc metaObject*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectPendingCallWatcher_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectPendingCallWatcher_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher, param1: cstring): pointer =
   fcQRemoteObjectPendingCallWatcher_metacast(self.h, param1)
@@ -168,7 +164,7 @@ proc finished*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall
 type QRemoteObjectPendingCallWatcherfinishedSlot* = proc(selfVal: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher)
 proc fcQRemoteObjectPendingCallWatcher_slot_callback_finished(slot: int, selfVal: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QRemoteObjectPendingCallWatcherfinishedSlot](cast[pointer](slot))
-  let slotval1 = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher(h: selfVal)
+  let slotval1 = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher(h: selfVal, owned: false)
 
   nimfunc[](slotval1)
 
@@ -204,7 +200,8 @@ type QRemoteObjectPendingCallWatcherchildEventProc* = proc(self: QRemoteObjectPe
 type QRemoteObjectPendingCallWatchercustomEventProc* = proc(self: QRemoteObjectPendingCallWatcher, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QRemoteObjectPendingCallWatcherconnectNotifyProc* = proc(self: QRemoteObjectPendingCallWatcher, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QRemoteObjectPendingCallWatcherdisconnectNotifyProc* = proc(self: QRemoteObjectPendingCallWatcher, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QRemoteObjectPendingCallWatcherVTable* = object
+
+type QRemoteObjectPendingCallWatcherVTable* {.inheritable, pure.} = object
   vtbl: cQRemoteObjectPendingCallWatcherVTable
   metaObject*: QRemoteObjectPendingCallWatchermetaObjectProc
   metacast*: QRemoteObjectPendingCallWatchermetacastProc
@@ -218,7 +215,7 @@ type QRemoteObjectPendingCallWatcherVTable* = object
   disconnectNotify*: QRemoteObjectPendingCallWatcherdisconnectNotifyProc
 
 proc QRemoteObjectPendingCallWatchermetaObject*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectPendingCallWatcher_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectPendingCallWatcher_virtualbase_metaObject(self.h), owned: false)
 
 proc QRemoteObjectPendingCallWatchermetacast*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher, param1: cstring): pointer =
   fcQRemoteObjectPendingCallWatcher_virtualbase_metacast(self.h, param1)
@@ -252,7 +249,10 @@ proc fcQRemoteObjectPendingCallWatcher_vtable_callback_metaObject(self: pointer)
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   let self = QRemoteObjectPendingCallWatcher(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectPendingCallWatcher_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
@@ -273,46 +273,46 @@ proc fcQRemoteObjectPendingCallWatcher_vtable_callback_metacall(self: pointer, p
 proc fcQRemoteObjectPendingCallWatcher_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   let self = QRemoteObjectPendingCallWatcher(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQRemoteObjectPendingCallWatcher_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   let self = QRemoteObjectPendingCallWatcher(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectPendingCallWatcher_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   let self = QRemoteObjectPendingCallWatcher(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQRemoteObjectPendingCallWatcher_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   let self = QRemoteObjectPendingCallWatcher(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQRemoteObjectPendingCallWatcher_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   let self = QRemoteObjectPendingCallWatcher(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQRemoteObjectPendingCallWatcher_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   let self = QRemoteObjectPendingCallWatcher(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQRemoteObjectPendingCallWatcher_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectPendingCallWatcherVTable](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   let self = QRemoteObjectPendingCallWatcher(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQRemoteObjectPendingCallWatcher* {.inheritable.} = ref object of QRemoteObjectPendingCallWatcher
@@ -342,7 +342,10 @@ method disconnectNotify*(self: VirtualQRemoteObjectPendingCallWatcher, signal: g
 proc fcQRemoteObjectPendingCallWatcher_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectPendingCallWatcher_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
@@ -360,45 +363,45 @@ proc fcQRemoteObjectPendingCallWatcher_method_callback_metacall(self: pointer, p
 
 proc fcQRemoteObjectPendingCallWatcher_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQRemoteObjectPendingCallWatcher_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectPendingCallWatcher_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQRemoteObjectPendingCallWatcher_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQRemoteObjectPendingCallWatcher_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQRemoteObjectPendingCallWatcher_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQRemoteObjectPendingCallWatcher_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectPendingCallWatcher](fcQRemoteObjectPendingCallWatcher_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectPendingCallWatcher_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectPendingCallWatcher_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher): cint =
   fcQRemoteObjectPendingCallWatcher_protectedbase_senderSignalIndex(self.h)
@@ -437,7 +440,7 @@ proc create*(T: type gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall
     vtbl[].vtbl.connectNotify = fcQRemoteObjectPendingCallWatcher_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectPendingCallWatcher_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher(h: fcQRemoteObjectPendingCallWatcher_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), call.h))
+  let tmp = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher(h: fcQRemoteObjectPendingCallWatcher_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), call.h), owned: true)
   fcQRemoteObjectPendingCallWatcher_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher,
@@ -468,13 +471,14 @@ proc create*(T: type gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall
     vtbl[].vtbl.connectNotify = fcQRemoteObjectPendingCallWatcher_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectPendingCallWatcher_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher(h: fcQRemoteObjectPendingCallWatcher_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), call.h, parent.h))
+  let tmp = gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher(h: fcQRemoteObjectPendingCallWatcher_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), call.h, parent.h), owned: true)
   fcQRemoteObjectPendingCallWatcher_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQRemoteObjectPendingCallWatcher_mvtbl = cQRemoteObjectPendingCallWatcherVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQRemoteObjectPendingCallWatcher()[])](self.fcQRemoteObjectPendingCallWatcher_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQRemoteObjectPendingCallWatcher_method_callback_metaObject,
   metacast: fcQRemoteObjectPendingCallWatcher_method_callback_metacast,
@@ -505,5 +509,3 @@ proc create*(T: type gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall
 
 proc staticMetaObject*(_: type gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectPendingCallWatcher_staticMetaObject())
-proc delete*(self: gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCallWatcher) =
-  fcQRemoteObjectPendingCallWatcher_delete(self.h)

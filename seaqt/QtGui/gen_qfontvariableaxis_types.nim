@@ -1,4 +1,4 @@
-type QFontVariableAxis* {.inheritable, pure.} = object
+type QFontVariableAxis* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

@@ -1,4 +1,4 @@
-type QPlaybackOptions* {.inheritable, pure.} = object
+type QPlaybackOptions* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

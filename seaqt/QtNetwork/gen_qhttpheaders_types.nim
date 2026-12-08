@@ -1,4 +1,4 @@
-type QHttpHeaderRangeSpec* {.inheritable, pure.} = object
+type QHttpHeaderRangeSpec* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink QHttpHeaderRangeSpec) =
   wasMoved(self)
   fcQHttpHeaderRangeSpec_delete(h)
 
-type QHttpHeaderRangeSet* {.inheritable, pure.} = object
+type QHttpHeaderRangeSet* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -42,7 +42,7 @@ proc delete*(self: sink QHttpHeaderRangeSet) =
   wasMoved(self)
   fcQHttpHeaderRangeSet_delete(h)
 
-type QHttpHeaders* {.inheritable, pure.} = object
+type QHttpHeaders* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

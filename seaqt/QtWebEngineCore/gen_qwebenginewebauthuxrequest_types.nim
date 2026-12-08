@@ -9,7 +9,7 @@ proc `=sink`(dest: var QWebEngineWebAuthUxRequest, source: QWebEngineWebAuthUxRe
   dest.h = source.h
   dest.owned = source.owned
 
-type QWebEngineWebAuthPinRequest* {.inheritable, pure.} = object
+type QWebEngineWebAuthPinRequest* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

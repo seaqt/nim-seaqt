@@ -1,4 +1,4 @@
-type QQuaternion* {.inheritable, pure.} = object
+type QQuaternion* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink QQuaternion) =
   wasMoved(self)
   fcQQuaternion_delete(h)
 
-type QQuaternionAxis* {.inheritable, pure.} = object
+type QQuaternionAxis* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -42,7 +42,7 @@ proc delete*(self: sink QQuaternionAxis) =
   wasMoved(self)
   fcQQuaternionAxis_delete(h)
 
-type QQuaternionAxes* {.inheritable, pure.} = object
+type QQuaternionAxes* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

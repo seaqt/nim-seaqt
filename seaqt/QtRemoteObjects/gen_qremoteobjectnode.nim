@@ -135,7 +135,6 @@ proc fcQRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(self:
 proc fcQRemoteObjectAbstractPersistedStore_new(vtbl: pointer, vdata: csize_t): ptr cQRemoteObjectAbstractPersistedStore {.importc: "QRemoteObjectAbstractPersistedStore_new".}
 proc fcQRemoteObjectAbstractPersistedStore_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQRemoteObjectAbstractPersistedStore {.importc: "QRemoteObjectAbstractPersistedStore_new_parent".}
 proc fcQRemoteObjectAbstractPersistedStore_staticMetaObject(): pointer {.importc: "QRemoteObjectAbstractPersistedStore_staticMetaObject".}
-proc fcQRemoteObjectAbstractPersistedStore_delete(self: pointer) {.importc: "QRemoteObjectAbstractPersistedStore_delete".}
 proc fcQRemoteObjectNode_metaObject(self: pointer): pointer {.importc: "QRemoteObjectNode_metaObject".}
 proc fcQRemoteObjectNode_metacast(self: pointer, param1: cstring): pointer {.importc: "QRemoteObjectNode_metacast".}
 proc fcQRemoteObjectNode_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QRemoteObjectNode_metacall".}
@@ -205,7 +204,6 @@ proc fcQRemoteObjectNode_new2(vtbl: pointer, vdata: csize_t, registryAddress: po
 proc fcQRemoteObjectNode_new3(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQRemoteObjectNode {.importc: "QRemoteObjectNode_new_parent".}
 proc fcQRemoteObjectNode_new4(vtbl: pointer, vdata: csize_t, registryAddress: pointer, parent: pointer): ptr cQRemoteObjectNode {.importc: "QRemoteObjectNode_new_registryAddress_parent".}
 proc fcQRemoteObjectNode_staticMetaObject(): pointer {.importc: "QRemoteObjectNode_staticMetaObject".}
-proc fcQRemoteObjectNode_delete(self: pointer) {.importc: "QRemoteObjectNode_delete".}
 proc fcQRemoteObjectHostBase_metaObject(self: pointer): pointer {.importc: "QRemoteObjectHostBase_metaObject".}
 proc fcQRemoteObjectHostBase_metacast(self: pointer, param1: cstring): pointer {.importc: "QRemoteObjectHostBase_metacast".}
 proc fcQRemoteObjectHostBase_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QRemoteObjectHostBase_metacall".}
@@ -227,7 +225,6 @@ proc fcQRemoteObjectHostBase_protectedbase_senderSignalIndex(self: pointer): cin
 proc fcQRemoteObjectHostBase_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QRemoteObjectHostBase_protectedbase_receivers".}
 proc fcQRemoteObjectHostBase_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QRemoteObjectHostBase_protectedbase_isSignalConnected".}
 proc fcQRemoteObjectHostBase_staticMetaObject(): pointer {.importc: "QRemoteObjectHostBase_staticMetaObject".}
-proc fcQRemoteObjectHostBase_delete(self: pointer) {.importc: "QRemoteObjectHostBase_delete".}
 proc fcQRemoteObjectHost_metaObject(self: pointer): pointer {.importc: "QRemoteObjectHost_metaObject".}
 proc fcQRemoteObjectHost_metacast(self: pointer, param1: cstring): pointer {.importc: "QRemoteObjectHost_metacast".}
 proc fcQRemoteObjectHost_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QRemoteObjectHost_metacall".}
@@ -284,7 +281,6 @@ proc fcQRemoteObjectHost_new5(vtbl: pointer, vdata: csize_t, address: pointer, r
 proc fcQRemoteObjectHost_new6(vtbl: pointer, vdata: csize_t, address: pointer, registryAddress: pointer, allowedSchemas: cint): ptr cQRemoteObjectHost {.importc: "QRemoteObjectHost_new_address_registryAddress_allowedSchemas".}
 proc fcQRemoteObjectHost_new7(vtbl: pointer, vdata: csize_t, address: pointer, registryAddress: pointer, allowedSchemas: cint, parent: pointer): ptr cQRemoteObjectHost {.importc: "QRemoteObjectHost_new_address_registryAddress_allowedSchemas_parent".}
 proc fcQRemoteObjectHost_staticMetaObject(): pointer {.importc: "QRemoteObjectHost_staticMetaObject".}
-proc fcQRemoteObjectHost_delete(self: pointer) {.importc: "QRemoteObjectHost_delete".}
 proc fcQRemoteObjectRegistryHost_metaObject(self: pointer): pointer {.importc: "QRemoteObjectRegistryHost_metaObject".}
 proc fcQRemoteObjectRegistryHost_metacast(self: pointer, param1: cstring): pointer {.importc: "QRemoteObjectRegistryHost_metacast".}
 proc fcQRemoteObjectRegistryHost_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QRemoteObjectRegistryHost_metacall".}
@@ -333,10 +329,9 @@ proc fcQRemoteObjectRegistryHost_new(vtbl: pointer, vdata: csize_t): ptr cQRemot
 proc fcQRemoteObjectRegistryHost_new2(vtbl: pointer, vdata: csize_t, registryAddress: pointer): ptr cQRemoteObjectRegistryHost {.importc: "QRemoteObjectRegistryHost_new_registryAddress".}
 proc fcQRemoteObjectRegistryHost_new3(vtbl: pointer, vdata: csize_t, registryAddress: pointer, parent: pointer): ptr cQRemoteObjectRegistryHost {.importc: "QRemoteObjectRegistryHost_new_registryAddress_parent".}
 proc fcQRemoteObjectRegistryHost_staticMetaObject(): pointer {.importc: "QRemoteObjectRegistryHost_staticMetaObject".}
-proc fcQRemoteObjectRegistryHost_delete(self: pointer) {.importc: "QRemoteObjectRegistryHost_delete".}
 
 proc metaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectAbstractPersistedStore_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectAbstractPersistedStore_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore, param1: cstring): pointer =
   fcQRemoteObjectAbstractPersistedStore_metacast(self.h, param1)
@@ -362,7 +357,7 @@ proc restoreProperties*(self: gen_qremoteobjectnode_types.QRemoteObjectAbstractP
   var vx_ret = newSeq[gen_qvariant_types.QVariant](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i])
+    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -390,7 +385,8 @@ type QRemoteObjectAbstractPersistedStorechildEventProc* = proc(self: QRemoteObje
 type QRemoteObjectAbstractPersistedStorecustomEventProc* = proc(self: QRemoteObjectAbstractPersistedStore, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QRemoteObjectAbstractPersistedStoreconnectNotifyProc* = proc(self: QRemoteObjectAbstractPersistedStore, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QRemoteObjectAbstractPersistedStoredisconnectNotifyProc* = proc(self: QRemoteObjectAbstractPersistedStore, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QRemoteObjectAbstractPersistedStoreVTable* = object
+
+type QRemoteObjectAbstractPersistedStoreVTable* {.inheritable, pure.} = object
   vtbl: cQRemoteObjectAbstractPersistedStoreVTable
   metaObject*: QRemoteObjectAbstractPersistedStoremetaObjectProc
   metacast*: QRemoteObjectAbstractPersistedStoremetacastProc
@@ -406,7 +402,7 @@ type QRemoteObjectAbstractPersistedStoreVTable* = object
   disconnectNotify*: QRemoteObjectAbstractPersistedStoredisconnectNotifyProc
 
 proc QRemoteObjectAbstractPersistedStoremetaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectAbstractPersistedStore_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectAbstractPersistedStore_virtualbase_metaObject(self.h), owned: false)
 
 proc QRemoteObjectAbstractPersistedStoremetacast*(self: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore, param1: cstring): pointer =
   fcQRemoteObjectAbstractPersistedStore_virtualbase_metacast(self.h, param1)
@@ -440,7 +436,10 @@ proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_metaObject(self: poin
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   let self = QRemoteObjectAbstractPersistedStore(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
@@ -473,7 +472,7 @@ proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_saveProperties(self: 
   var vvaluesx_ret = newSeq[gen_qvariant_types.QVariant](int(vvalues_ma.len))
   let vvalues_outCast = cast[ptr UncheckedArray[pointer]](vvalues_ma.data)
   for i in 0 ..< vvalues_ma.len:
-    vvaluesx_ret[i] = gen_qvariant_types.QVariant(h: vvalues_outCast[i])
+    vvaluesx_ret[i] = gen_qvariant_types.QVariant(h: vvalues_outCast[i], owned: true)
   c_free(vvalues_ma.data)
   let slotval3 = vvaluesx_ret
   vtbl[].saveProperties(self, slotval1, slotval2, slotval3)
@@ -492,53 +491,56 @@ proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_restoreProperties(sel
   var virtualReturn = vtbl[].restoreProperties(self, slotval1, slotval2)
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
 proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   let self = QRemoteObjectAbstractPersistedStore(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   let self = QRemoteObjectAbstractPersistedStore(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   let self = QRemoteObjectAbstractPersistedStore(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   let self = QRemoteObjectAbstractPersistedStore(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   let self = QRemoteObjectAbstractPersistedStore(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   let self = QRemoteObjectAbstractPersistedStore(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQRemoteObjectAbstractPersistedStore_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectAbstractPersistedStoreVTable](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   let self = QRemoteObjectAbstractPersistedStore(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQRemoteObjectAbstractPersistedStore* {.inheritable.} = ref object of QRemoteObjectAbstractPersistedStore
@@ -572,7 +574,10 @@ method disconnectNotify*(self: VirtualQRemoteObjectAbstractPersistedStore, signa
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
@@ -602,7 +607,7 @@ proc fcQRemoteObjectAbstractPersistedStore_method_callback_saveProperties(self: 
   var vvaluesx_ret = newSeq[gen_qvariant_types.QVariant](int(vvalues_ma.len))
   let vvalues_outCast = cast[ptr UncheckedArray[pointer]](vvalues_ma.data)
   for i in 0 ..< vvalues_ma.len:
-    vvaluesx_ret[i] = gen_qvariant_types.QVariant(h: vvalues_outCast[i])
+    vvaluesx_ret[i] = gen_qvariant_types.QVariant(h: vvalues_outCast[i], owned: true)
   c_free(vvalues_ma.data)
   let slotval3 = vvaluesx_ret
   inst.saveProperties(slotval1, slotval2, slotval3)
@@ -620,51 +625,54 @@ proc fcQRemoteObjectAbstractPersistedStore_method_callback_restoreProperties(sel
   var virtualReturn = inst.restoreProperties(slotval1, slotval2)
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQRemoteObjectAbstractPersistedStore_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectAbstractPersistedStore](fcQRemoteObjectAbstractPersistedStore_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectAbstractPersistedStore_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectAbstractPersistedStore_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore): cint =
   fcQRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(self.h)
@@ -706,7 +714,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedS
     vtbl[].vtbl.connectNotify = fcQRemoteObjectAbstractPersistedStore_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectAbstractPersistedStore_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore(h: fcQRemoteObjectAbstractPersistedStore_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore(h: fcQRemoteObjectAbstractPersistedStore_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQRemoteObjectAbstractPersistedStore_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore,
@@ -741,13 +749,14 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedS
     vtbl[].vtbl.connectNotify = fcQRemoteObjectAbstractPersistedStore_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectAbstractPersistedStore_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore(h: fcQRemoteObjectAbstractPersistedStore_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore(h: fcQRemoteObjectAbstractPersistedStore_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQRemoteObjectAbstractPersistedStore_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQRemoteObjectAbstractPersistedStore_mvtbl = cQRemoteObjectAbstractPersistedStoreVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQRemoteObjectAbstractPersistedStore()[])](self.fcQRemoteObjectAbstractPersistedStore_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQRemoteObjectAbstractPersistedStore_method_callback_metaObject,
   metacast: fcQRemoteObjectAbstractPersistedStore_method_callback_metacast,
@@ -779,10 +788,8 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedS
 
 proc staticMetaObject*(_: type gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectAbstractPersistedStore_staticMetaObject())
-proc delete*(self: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore) =
-  fcQRemoteObjectAbstractPersistedStore_delete(self.h)
 proc metaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectNode): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectNode_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectNode_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, param1: cstring): pointer =
   fcQRemoteObjectNode_metacast(self.h, param1)
@@ -806,13 +813,13 @@ proc setName*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, name: openArr
   fcQRemoteObjectNode_setName(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
 
 proc acquireDynamic*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, name: openArray[char]): gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica =
-  gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica(h: fcQRemoteObjectNode_acquireDynamic(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica(h: fcQRemoteObjectNode_acquireDynamic(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: false)
 
 proc acquireModel*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, name: openArray[char]): gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica =
-  gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica(h: fcQRemoteObjectNode_acquireModelName(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica(h: fcQRemoteObjectNode_acquireModelName(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: false)
 
 proc registryUrl*(self: gen_qremoteobjectnode_types.QRemoteObjectNode): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQRemoteObjectNode_registryUrl(self.h))
+  gen_qurl_types.QUrl(h: fcQRemoteObjectNode_registryUrl(self.h), owned: true)
 
 proc setRegistryUrl*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, registryAddress: gen_qurl_types.QUrl): bool =
   fcQRemoteObjectNode_setRegistryUrl(self.h, registryAddress.h)
@@ -821,10 +828,10 @@ proc waitForRegistry*(self: gen_qremoteobjectnode_types.QRemoteObjectNode): bool
   fcQRemoteObjectNode_waitForRegistry(self.h)
 
 proc registry*(self: gen_qremoteobjectnode_types.QRemoteObjectNode): gen_qremoteobjectregistry_types.QRemoteObjectRegistry =
-  gen_qremoteobjectregistry_types.QRemoteObjectRegistry(h: fcQRemoteObjectNode_registry(self.h))
+  gen_qremoteobjectregistry_types.QRemoteObjectRegistry(h: fcQRemoteObjectNode_registry(self.h), owned: false)
 
 proc persistedStore*(self: gen_qremoteobjectnode_types.QRemoteObjectNode): gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore =
-  gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore(h: fcQRemoteObjectNode_persistedStore(self.h))
+  gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore(h: fcQRemoteObjectNode_persistedStore(self.h), owned: false)
 
 proc setPersistedStore*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, persistedStore: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore): void =
   fcQRemoteObjectNode_setPersistedStore(self.h, persistedStore.h)
@@ -844,7 +851,7 @@ proc registryUrlChanged*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, re
 type QRemoteObjectNoderegistryUrlChangedSlot* = proc(registryUrl: gen_qurl_types.QUrl)
 proc fcQRemoteObjectNode_slot_callback_registryUrlChanged(slot: int, registryUrl: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QRemoteObjectNoderegistryUrlChangedSlot](cast[pointer](slot))
-  let slotval1 = gen_qurl_types.QUrl(h: registryUrl)
+  let slotval1 = gen_qurl_types.QUrl(h: registryUrl, owned: false)
 
   nimfunc[](slotval1)
 
@@ -864,7 +871,7 @@ proc persistedStoreChanged*(self: gen_qremoteobjectnode_types.QRemoteObjectNode,
 type QRemoteObjectNodepersistedStoreChangedSlot* = proc(persistedStore: gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore)
 proc fcQRemoteObjectNode_slot_callback_persistedStoreChanged(slot: int, persistedStore: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QRemoteObjectNodepersistedStoreChangedSlot](cast[pointer](slot))
-  let slotval1 = gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore(h: persistedStore)
+  let slotval1 = gen_qremoteobjectnode_types.QRemoteObjectAbstractPersistedStore(h: persistedStore, owned: false)
 
   nimfunc[](slotval1)
 
@@ -931,14 +938,14 @@ proc tr*(_: type gen_qremoteobjectnode_types.QRemoteObjectNode, s: cstring, c: c
   vx_ret
 
 proc acquireModel*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, name: openArray[char], action: cint): gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica =
-  gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica(h: fcQRemoteObjectNode_acquireModelNameAction(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))), cint(action)))
+  gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica(h: fcQRemoteObjectNode_acquireModelNameAction(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))), cint(action)), owned: false)
 
 proc acquireModel*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, name: openArray[char], action: cint, rolesHint: openArray[cint]): gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica =
   var rolesHint_CArray = newSeq[cint](len(rolesHint))
   for i in 0..<len(rolesHint):
     rolesHint_CArray[i] = rolesHint[i]
 
-  gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica(h: fcQRemoteObjectNode_acquireModelNameActionRolesHint(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))), cint(action), struct_seaqt_array(len: csize_t(len(rolesHint)), data: if len(rolesHint) == 0: nil else: addr(rolesHint_CArray[0]))))
+  gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica(h: fcQRemoteObjectNode_acquireModelNameActionRolesHint(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))), cint(action), struct_seaqt_array(len: csize_t(len(rolesHint)), data: if len(rolesHint) == 0: nil else: addr(rolesHint_CArray[0]))), owned: false)
 
 proc waitForRegistry*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, timeout: cint): bool =
   fcQRemoteObjectNode_waitForRegistryTimeout(self.h, timeout)
@@ -955,7 +962,8 @@ type QRemoteObjectNodechildEventProc* = proc(self: QRemoteObjectNode, event: gen
 type QRemoteObjectNodecustomEventProc* = proc(self: QRemoteObjectNode, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QRemoteObjectNodeconnectNotifyProc* = proc(self: QRemoteObjectNode, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QRemoteObjectNodedisconnectNotifyProc* = proc(self: QRemoteObjectNode, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QRemoteObjectNodeVTable* = object
+
+type QRemoteObjectNodeVTable* {.inheritable, pure.} = object
   vtbl: cQRemoteObjectNodeVTable
   metaObject*: QRemoteObjectNodemetaObjectProc
   metacast*: QRemoteObjectNodemetacastProc
@@ -971,7 +979,7 @@ type QRemoteObjectNodeVTable* = object
   disconnectNotify*: QRemoteObjectNodedisconnectNotifyProc
 
 proc QRemoteObjectNodemetaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectNode): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectNode_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectNode_virtualbase_metaObject(self.h), owned: false)
 
 proc QRemoteObjectNodemetacast*(self: gen_qremoteobjectnode_types.QRemoteObjectNode, param1: cstring): pointer =
   fcQRemoteObjectNode_virtualbase_metacast(self.h, param1)
@@ -1011,7 +1019,10 @@ proc fcQRemoteObjectNode_vtable_callback_metaObject(self: pointer): pointer {.cd
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectNode_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
@@ -1041,53 +1052,53 @@ proc fcQRemoteObjectNode_vtable_callback_setName(self: pointer, name: struct_sea
 proc fcQRemoteObjectNode_vtable_callback_setRegistryUrl(self: pointer, registryAddress: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
-  let slotval1 = gen_qurl_types.QUrl(h: registryAddress)
+  let slotval1 = gen_qurl_types.QUrl(h: registryAddress, owned: false)
   var virtualReturn = vtbl[].setRegistryUrl(self, slotval1)
   virtualReturn
 
 proc fcQRemoteObjectNode_vtable_callback_timerEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQRemoteObjectNode_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQRemoteObjectNode_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectNode_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQRemoteObjectNode_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQRemoteObjectNode_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQRemoteObjectNode_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectNodeVTable](fcQRemoteObjectNode_vdata(self)[])
   let self = QRemoteObjectNode(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQRemoteObjectNode* {.inheritable.} = ref object of QRemoteObjectNode
@@ -1121,7 +1132,10 @@ method disconnectNotify*(self: VirtualQRemoteObjectNode, signal: gen_qmetaobject
 proc fcQRemoteObjectNode_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectNode_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
@@ -1147,51 +1161,51 @@ proc fcQRemoteObjectNode_method_callback_setName(self: pointer, name: struct_sea
 
 proc fcQRemoteObjectNode_method_callback_setRegistryUrl(self: pointer, registryAddress: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
-  let slotval1 = gen_qurl_types.QUrl(h: registryAddress)
+  let slotval1 = gen_qurl_types.QUrl(h: registryAddress, owned: false)
   var virtualReturn = inst.setRegistryUrl(slotval1)
   virtualReturn
 
 proc fcQRemoteObjectNode_method_callback_timerEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQRemoteObjectNode_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQRemoteObjectNode_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectNode_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQRemoteObjectNode_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQRemoteObjectNode_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQRemoteObjectNode_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectNode](fcQRemoteObjectNode_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qremoteobjectnode_types.QRemoteObjectNode): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectNode_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectNode_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectnode_types.QRemoteObjectNode): cint =
   fcQRemoteObjectNode_protectedbase_senderSignalIndex(self.h)
@@ -1233,7 +1247,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectNode,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectNode_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectNode_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectNode_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectNode_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQRemoteObjectNode_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectNode,
@@ -1268,7 +1282,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectNode,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectNode_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectNode_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectNode_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), registryAddress.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectNode_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), registryAddress.h), owned: true)
   fcQRemoteObjectNode_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectNode,
@@ -1303,7 +1317,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectNode,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectNode_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectNode_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectNode_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectNode_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQRemoteObjectNode_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectNode,
@@ -1338,13 +1352,14 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectNode,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectNode_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectNode_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectNode_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), registryAddress.h, parent.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectNode_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), registryAddress.h, parent.h), owned: true)
   fcQRemoteObjectNode_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQRemoteObjectNode_mvtbl = cQRemoteObjectNodeVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQRemoteObjectNode()[])](self.fcQRemoteObjectNode_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQRemoteObjectNode_method_callback_metaObject,
   metacast: fcQRemoteObjectNode_method_callback_metacast,
@@ -1392,10 +1407,8 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectNode,
 
 proc staticMetaObject*(_: type gen_qremoteobjectnode_types.QRemoteObjectNode): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectNode_staticMetaObject())
-proc delete*(self: gen_qremoteobjectnode_types.QRemoteObjectNode) =
-  fcQRemoteObjectNode_delete(self.h)
 proc metaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectHostBase): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectHostBase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectHostBase_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectnode_types.QRemoteObjectHostBase, param1: cstring): pointer =
   fcQRemoteObjectHostBase_metacast(self.h, param1)
@@ -1460,7 +1473,7 @@ proc proxy*(self: gen_qremoteobjectnode_types.QRemoteObjectHostBase, registryUrl
   fcQRemoteObjectHostBase_proxyRegistryUrlHostUrl(self.h, registryUrl.h, hostUrl.h)
 
 proc sender*(self: gen_qremoteobjectnode_types.QRemoteObjectHostBase): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectHostBase_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectHostBase_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectnode_types.QRemoteObjectHostBase): cint =
   fcQRemoteObjectHostBase_protectedbase_senderSignalIndex(self.h)
@@ -1473,10 +1486,8 @@ proc isSignalConnected*(self: gen_qremoteobjectnode_types.QRemoteObjectHostBase,
 
 proc staticMetaObject*(_: type gen_qremoteobjectnode_types.QRemoteObjectHostBase): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectHostBase_staticMetaObject())
-proc delete*(self: gen_qremoteobjectnode_types.QRemoteObjectHostBase) =
-  fcQRemoteObjectHostBase_delete(self.h)
 proc metaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectHost): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectHost_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectHost_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectnode_types.QRemoteObjectHost, param1: cstring): pointer =
   fcQRemoteObjectHost_metacast(self.h, param1)
@@ -1491,7 +1502,7 @@ proc tr*(_: type gen_qremoteobjectnode_types.QRemoteObjectHost, s: cstring): str
   vx_ret
 
 proc hostUrl*(self: gen_qremoteobjectnode_types.QRemoteObjectHost): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQRemoteObjectHost_hostUrl(self.h))
+  gen_qurl_types.QUrl(h: fcQRemoteObjectHost_hostUrl(self.h), owned: true)
 
 proc setHostUrl*(self: gen_qremoteobjectnode_types.QRemoteObjectHost, hostAddress: gen_qurl_types.QUrl, allowedSchemas: cint): bool =
   fcQRemoteObjectHost_setHostUrl(self.h, hostAddress.h, cint(allowedSchemas))
@@ -1543,7 +1554,8 @@ type QRemoteObjectHostchildEventProc* = proc(self: QRemoteObjectHost, event: gen
 type QRemoteObjectHostcustomEventProc* = proc(self: QRemoteObjectHost, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QRemoteObjectHostconnectNotifyProc* = proc(self: QRemoteObjectHost, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QRemoteObjectHostdisconnectNotifyProc* = proc(self: QRemoteObjectHost, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QRemoteObjectHostVTable* = object
+
+type QRemoteObjectHostVTable* {.inheritable, pure.} = object
   vtbl: cQRemoteObjectHostVTable
   metaObject*: QRemoteObjectHostmetaObjectProc
   metacast*: QRemoteObjectHostmetacastProc
@@ -1561,7 +1573,7 @@ type QRemoteObjectHostVTable* = object
   disconnectNotify*: QRemoteObjectHostdisconnectNotifyProc
 
 proc QRemoteObjectHostmetaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectHost): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectHost_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectHost_virtualbase_metaObject(self.h), owned: false)
 
 proc QRemoteObjectHostmetacast*(self: gen_qremoteobjectnode_types.QRemoteObjectHost, param1: cstring): pointer =
   fcQRemoteObjectHost_virtualbase_metacast(self.h, param1)
@@ -1570,7 +1582,7 @@ proc QRemoteObjectHostmetacall*(self: gen_qremoteobjectnode_types.QRemoteObjectH
   fcQRemoteObjectHost_virtualbase_metacall(self.h, cint(param1), param2, param3)
 
 proc QRemoteObjectHosthostUrl*(self: gen_qremoteobjectnode_types.QRemoteObjectHost): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQRemoteObjectHost_virtualbase_hostUrl(self.h))
+  gen_qurl_types.QUrl(h: fcQRemoteObjectHost_virtualbase_hostUrl(self.h), owned: true)
 
 proc QRemoteObjectHostsetHostUrl*(self: gen_qremoteobjectnode_types.QRemoteObjectHost, hostAddress: gen_qurl_types.QUrl, allowedSchemas: cint): bool =
   fcQRemoteObjectHost_virtualbase_setHostUrl(self.h, hostAddress.h, cint(allowedSchemas))
@@ -1607,7 +1619,10 @@ proc fcQRemoteObjectHost_vtable_callback_metaObject(self: pointer): pointer {.cd
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectHost_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
@@ -1629,12 +1644,15 @@ proc fcQRemoteObjectHost_vtable_callback_hostUrl(self: pointer): pointer {.cdecl
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
   var virtualReturn = vtbl[].hostUrl(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectHost_vtable_callback_setHostUrl(self: pointer, hostAddress: pointer, allowedSchemas: cint): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qurl_types.QUrl(h: hostAddress)
+  let slotval1 = gen_qurl_types.QUrl(h: hostAddress, owned: false)
   let slotval2 = cint(allowedSchemas)
   var virtualReturn = vtbl[].setHostUrl(self, slotval1, slotval2)
   virtualReturn
@@ -1651,53 +1669,53 @@ proc fcQRemoteObjectHost_vtable_callback_setName(self: pointer, name: struct_sea
 proc fcQRemoteObjectHost_vtable_callback_setRegistryUrl(self: pointer, registryAddress: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qurl_types.QUrl(h: registryAddress)
+  let slotval1 = gen_qurl_types.QUrl(h: registryAddress, owned: false)
   var virtualReturn = vtbl[].setRegistryUrl(self, slotval1)
   virtualReturn
 
 proc fcQRemoteObjectHost_vtable_callback_timerEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQRemoteObjectHost_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQRemoteObjectHost_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectHost_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQRemoteObjectHost_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQRemoteObjectHost_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQRemoteObjectHost_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectHostVTable](fcQRemoteObjectHost_vdata(self)[])
   let self = QRemoteObjectHost(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQRemoteObjectHost* {.inheritable.} = ref object of QRemoteObjectHost
@@ -1735,7 +1753,10 @@ method disconnectNotify*(self: VirtualQRemoteObjectHost, signal: gen_qmetaobject
 proc fcQRemoteObjectHost_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectHost_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
@@ -1754,11 +1775,14 @@ proc fcQRemoteObjectHost_method_callback_metacall(self: pointer, param1: cint, p
 proc fcQRemoteObjectHost_method_callback_hostUrl(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
   var virtualReturn = inst.hostUrl()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectHost_method_callback_setHostUrl(self: pointer, hostAddress: pointer, allowedSchemas: cint): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qurl_types.QUrl(h: hostAddress)
+  let slotval1 = gen_qurl_types.QUrl(h: hostAddress, owned: false)
   let slotval2 = cint(allowedSchemas)
   var virtualReturn = inst.setHostUrl(slotval1, slotval2)
   virtualReturn
@@ -1773,51 +1797,51 @@ proc fcQRemoteObjectHost_method_callback_setName(self: pointer, name: struct_sea
 
 proc fcQRemoteObjectHost_method_callback_setRegistryUrl(self: pointer, registryAddress: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qurl_types.QUrl(h: registryAddress)
+  let slotval1 = gen_qurl_types.QUrl(h: registryAddress, owned: false)
   var virtualReturn = inst.setRegistryUrl(slotval1)
   virtualReturn
 
 proc fcQRemoteObjectHost_method_callback_timerEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQRemoteObjectHost_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQRemoteObjectHost_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectHost_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQRemoteObjectHost_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQRemoteObjectHost_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQRemoteObjectHost_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectHost](fcQRemoteObjectHost_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qremoteobjectnode_types.QRemoteObjectHost): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectHost_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectHost_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectnode_types.QRemoteObjectHost): cint =
   fcQRemoteObjectHost_protectedbase_senderSignalIndex(self.h)
@@ -1863,7 +1887,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQRemoteObjectHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
@@ -1902,7 +1926,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h), owned: true)
   fcQRemoteObjectHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
@@ -1941,7 +1965,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h, parent.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h, parent.h), owned: true)
   fcQRemoteObjectHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
@@ -1980,7 +2004,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQRemoteObjectHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
@@ -2019,7 +2043,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new5(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h, registryAddress.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new5(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h, registryAddress.h), owned: true)
   fcQRemoteObjectHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
@@ -2058,7 +2082,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new6(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h, registryAddress.h, cint(allowedSchemas)))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new6(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h, registryAddress.h, cint(allowedSchemas)), owned: true)
   fcQRemoteObjectHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
@@ -2097,13 +2121,14 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new7(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h, registryAddress.h, cint(allowedSchemas), parent.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectHost(h: fcQRemoteObjectHost_new7(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), address.h, registryAddress.h, cint(allowedSchemas), parent.h), owned: true)
   fcQRemoteObjectHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQRemoteObjectHost_mvtbl = cQRemoteObjectHostVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQRemoteObjectHost()[])](self.fcQRemoteObjectHost_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQRemoteObjectHost_method_callback_metaObject,
   metacast: fcQRemoteObjectHost_method_callback_metacast,
@@ -2177,10 +2202,8 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectHost,
 
 proc staticMetaObject*(_: type gen_qremoteobjectnode_types.QRemoteObjectHost): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectHost_staticMetaObject())
-proc delete*(self: gen_qremoteobjectnode_types.QRemoteObjectHost) =
-  fcQRemoteObjectHost_delete(self.h)
 proc metaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectRegistryHost_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectRegistryHost_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost, param1: cstring): pointer =
   fcQRemoteObjectRegistryHost_metacast(self.h, param1)
@@ -2223,7 +2246,8 @@ type QRemoteObjectRegistryHostchildEventProc* = proc(self: QRemoteObjectRegistry
 type QRemoteObjectRegistryHostcustomEventProc* = proc(self: QRemoteObjectRegistryHost, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QRemoteObjectRegistryHostconnectNotifyProc* = proc(self: QRemoteObjectRegistryHost, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QRemoteObjectRegistryHostdisconnectNotifyProc* = proc(self: QRemoteObjectRegistryHost, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QRemoteObjectRegistryHostVTable* = object
+
+type QRemoteObjectRegistryHostVTable* {.inheritable, pure.} = object
   vtbl: cQRemoteObjectRegistryHostVTable
   metaObject*: QRemoteObjectRegistryHostmetaObjectProc
   metacast*: QRemoteObjectRegistryHostmetacastProc
@@ -2241,7 +2265,7 @@ type QRemoteObjectRegistryHostVTable* = object
   disconnectNotify*: QRemoteObjectRegistryHostdisconnectNotifyProc
 
 proc QRemoteObjectRegistryHostmetaObject*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectRegistryHost_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectRegistryHost_virtualbase_metaObject(self.h), owned: false)
 
 proc QRemoteObjectRegistryHostmetacast*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost, param1: cstring): pointer =
   fcQRemoteObjectRegistryHost_virtualbase_metacast(self.h, param1)
@@ -2256,7 +2280,7 @@ proc QRemoteObjectRegistryHostsetName*(self: gen_qremoteobjectnode_types.QRemote
   fcQRemoteObjectRegistryHost_virtualbase_setName(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
 
 proc QRemoteObjectRegistryHosthostUrl*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQRemoteObjectRegistryHost_virtualbase_hostUrl(self.h))
+  gen_qurl_types.QUrl(h: fcQRemoteObjectRegistryHost_virtualbase_hostUrl(self.h), owned: true)
 
 proc QRemoteObjectRegistryHostsetHostUrl*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost, hostAddress: gen_qurl_types.QUrl, allowedSchemas: cint): bool =
   fcQRemoteObjectRegistryHost_virtualbase_setHostUrl(self.h, hostAddress.h, cint(allowedSchemas))
@@ -2287,7 +2311,10 @@ proc fcQRemoteObjectRegistryHost_vtable_callback_metaObject(self: pointer): poin
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectRegistryHost_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
@@ -2308,7 +2335,7 @@ proc fcQRemoteObjectRegistryHost_vtable_callback_metacall(self: pointer, param1:
 proc fcQRemoteObjectRegistryHost_vtable_callback_setRegistryUrl(self: pointer, registryUrl: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qurl_types.QUrl(h: registryUrl)
+  let slotval1 = gen_qurl_types.QUrl(h: registryUrl, owned: false)
   var virtualReturn = vtbl[].setRegistryUrl(self, slotval1)
   virtualReturn
 
@@ -2325,12 +2352,15 @@ proc fcQRemoteObjectRegistryHost_vtable_callback_hostUrl(self: pointer): pointer
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
   var virtualReturn = vtbl[].hostUrl(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectRegistryHost_vtable_callback_setHostUrl(self: pointer, hostAddress: pointer, allowedSchemas: cint): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qurl_types.QUrl(h: hostAddress)
+  let slotval1 = gen_qurl_types.QUrl(h: hostAddress, owned: false)
   let slotval2 = cint(allowedSchemas)
   var virtualReturn = vtbl[].setHostUrl(self, slotval1, slotval2)
   virtualReturn
@@ -2338,46 +2368,46 @@ proc fcQRemoteObjectRegistryHost_vtable_callback_setHostUrl(self: pointer, hostA
 proc fcQRemoteObjectRegistryHost_vtable_callback_timerEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQRemoteObjectRegistryHost_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQRemoteObjectRegistryHost_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectRegistryHost_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQRemoteObjectRegistryHost_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQRemoteObjectRegistryHost_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQRemoteObjectRegistryHost_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectRegistryHostVTable](fcQRemoteObjectRegistryHost_vdata(self)[])
   let self = QRemoteObjectRegistryHost(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQRemoteObjectRegistryHost* {.inheritable.} = ref object of QRemoteObjectRegistryHost
@@ -2415,7 +2445,10 @@ method disconnectNotify*(self: VirtualQRemoteObjectRegistryHost, signal: gen_qme
 proc fcQRemoteObjectRegistryHost_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectRegistryHost_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
@@ -2433,7 +2466,7 @@ proc fcQRemoteObjectRegistryHost_method_callback_metacall(self: pointer, param1:
 
 proc fcQRemoteObjectRegistryHost_method_callback_setRegistryUrl(self: pointer, registryUrl: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qurl_types.QUrl(h: registryUrl)
+  let slotval1 = gen_qurl_types.QUrl(h: registryUrl, owned: false)
   var virtualReturn = inst.setRegistryUrl(slotval1)
   virtualReturn
 
@@ -2448,56 +2481,59 @@ proc fcQRemoteObjectRegistryHost_method_callback_setName(self: pointer, name: st
 proc fcQRemoteObjectRegistryHost_method_callback_hostUrl(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
   var virtualReturn = inst.hostUrl()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectRegistryHost_method_callback_setHostUrl(self: pointer, hostAddress: pointer, allowedSchemas: cint): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qurl_types.QUrl(h: hostAddress)
+  let slotval1 = gen_qurl_types.QUrl(h: hostAddress, owned: false)
   let slotval2 = cint(allowedSchemas)
   var virtualReturn = inst.setHostUrl(slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectRegistryHost_method_callback_timerEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: param1, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQRemoteObjectRegistryHost_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQRemoteObjectRegistryHost_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectRegistryHost_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQRemoteObjectRegistryHost_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQRemoteObjectRegistryHost_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQRemoteObjectRegistryHost_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectRegistryHost](fcQRemoteObjectRegistryHost_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectRegistryHost_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectRegistryHost_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost): cint =
   fcQRemoteObjectRegistryHost_protectedbase_senderSignalIndex(self.h)
@@ -2543,7 +2579,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectRegistryHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectRegistryHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectRegistryHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectRegistryHost(h: fcQRemoteObjectRegistryHost_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectRegistryHost(h: fcQRemoteObjectRegistryHost_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQRemoteObjectRegistryHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectRegistryHost,
@@ -2582,7 +2618,7 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectRegistryHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectRegistryHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectRegistryHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectRegistryHost(h: fcQRemoteObjectRegistryHost_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), registryAddress.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectRegistryHost(h: fcQRemoteObjectRegistryHost_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), registryAddress.h), owned: true)
   fcQRemoteObjectRegistryHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectRegistryHost,
@@ -2621,13 +2657,14 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectRegistryHost,
     vtbl[].vtbl.connectNotify = fcQRemoteObjectRegistryHost_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectRegistryHost_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectnode_types.QRemoteObjectRegistryHost(h: fcQRemoteObjectRegistryHost_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), registryAddress.h, parent.h))
+  let tmp = gen_qremoteobjectnode_types.QRemoteObjectRegistryHost(h: fcQRemoteObjectRegistryHost_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), registryAddress.h, parent.h), owned: true)
   fcQRemoteObjectRegistryHost_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQRemoteObjectRegistryHost_mvtbl = cQRemoteObjectRegistryHostVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQRemoteObjectRegistryHost()[])](self.fcQRemoteObjectRegistryHost_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQRemoteObjectRegistryHost_method_callback_metaObject,
   metacast: fcQRemoteObjectRegistryHost_method_callback_metacast,
@@ -2669,5 +2706,3 @@ proc create*(T: type gen_qremoteobjectnode_types.QRemoteObjectRegistryHost,
 
 proc staticMetaObject*(_: type gen_qremoteobjectnode_types.QRemoteObjectRegistryHost): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectRegistryHost_staticMetaObject())
-proc delete*(self: gen_qremoteobjectnode_types.QRemoteObjectRegistryHost) =
-  fcQRemoteObjectRegistryHost_delete(self.h)
