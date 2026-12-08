@@ -76,13 +76,11 @@ proc fcQBitArray_new(): ptr cQBitArray {.importc: "QBitArray_new".}
 proc fcQBitArray_new2(size: cint): ptr cQBitArray {.importc: "QBitArray_new_size".}
 proc fcQBitArray_new3(fromVal: pointer): ptr cQBitArray {.importc: "QBitArray_new_from".}
 proc fcQBitArray_new4(size: cint, val: bool): ptr cQBitArray {.importc: "QBitArray_new_size_val".}
-proc fcQBitArray_delete(self: pointer) {.importc: "QBitArray_delete".}
 proc fcQBitRef_ToBool(self: pointer): bool {.importc: "QBitRef_ToBool".}
 proc fcQBitRef_operatorNot(self: pointer): bool {.importc: "QBitRef_operatorNot".}
 proc fcQBitRef_operatorAssignFrom(self: pointer, fromVal: pointer): void {.importc: "QBitRef_operatorAssign_from".}
 proc fcQBitRef_operatorAssignVal(self: pointer, val: bool): void {.importc: "QBitRef_operatorAssign_val".}
 proc fcQBitRef_new(fromVal: pointer): ptr cQBitRef {.importc: "QBitRef_new".}
-proc fcQBitRef_delete(self: pointer) {.importc: "QBitRef_delete".}
 
 proc operatorAssign*(self: gen_qbitarray_types.QBitArray, fromVal: gen_qbitarray_types.QBitArray): void =
   fcQBitArray_operatorAssign(self.h, fromVal.h)
@@ -136,13 +134,13 @@ proc at*(self: gen_qbitarray_types.QBitArray, i: cint): bool =
   fcQBitArray_at(self.h, i)
 
 proc operatorSubscript*(self: gen_qbitarray_types.QBitArray, i: cint): gen_qbitarray_types.QBitRef =
-  gen_qbitarray_types.QBitRef(h: fcQBitArray_operatorSubscriptInt(self.h, i))
+  gen_qbitarray_types.QBitRef(h: fcQBitArray_operatorSubscriptInt(self.h, i), owned: true)
 
 proc operatorSubscript2*(self: gen_qbitarray_types.QBitArray, i: cint): bool =
   fcQBitArray_operatorSubscriptConstInt(self.h, i)
 
 proc operatorSubscript*(self: gen_qbitarray_types.QBitArray, i: cuint): gen_qbitarray_types.QBitRef =
-  gen_qbitarray_types.QBitRef(h: fcQBitArray_operatorSubscriptUint(self.h, i))
+  gen_qbitarray_types.QBitRef(h: fcQBitArray_operatorSubscriptUint(self.h, i), owned: true)
 
 proc operatorSubscript2*(self: gen_qbitarray_types.QBitArray, i: cuint): bool =
   fcQBitArray_operatorSubscriptConstUint(self.h, i)
@@ -175,28 +173,26 @@ proc bits*(self: gen_qbitarray_types.QBitArray): cstring =
   (fcQBitArray_bits(self.h))
 
 proc fromBits*(_: type gen_qbitarray_types.QBitArray, data: cstring, len: int64): gen_qbitarray_types.QBitArray =
-  gen_qbitarray_types.QBitArray(h: fcQBitArray_fromBits(data, len))
+  gen_qbitarray_types.QBitArray(h: fcQBitArray_fromBits(data, len), owned: true)
 
 proc fill*(self: gen_qbitarray_types.QBitArray, val: bool, size: cint): bool =
   fcQBitArray_fillValSize(self.h, val, size)
 
 proc create*(T: type gen_qbitarray_types.QBitArray): gen_qbitarray_types.QBitArray =
-  let tmp = gen_qbitarray_types.QBitArray(h: fcQBitArray_new())
+  let tmp = gen_qbitarray_types.QBitArray(h: fcQBitArray_new(), owned: true)
   tmp
 proc create*(T: type gen_qbitarray_types.QBitArray,
     size: cint): gen_qbitarray_types.QBitArray =
-  let tmp = gen_qbitarray_types.QBitArray(h: fcQBitArray_new2(size))
+  let tmp = gen_qbitarray_types.QBitArray(h: fcQBitArray_new2(size), owned: true)
   tmp
 proc create*(T: type gen_qbitarray_types.QBitArray,
     fromVal: gen_qbitarray_types.QBitArray): gen_qbitarray_types.QBitArray =
-  let tmp = gen_qbitarray_types.QBitArray(h: fcQBitArray_new3(fromVal.h))
+  let tmp = gen_qbitarray_types.QBitArray(h: fcQBitArray_new3(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qbitarray_types.QBitArray,
     size: cint, val: bool): gen_qbitarray_types.QBitArray =
-  let tmp = gen_qbitarray_types.QBitArray(h: fcQBitArray_new4(size, val))
+  let tmp = gen_qbitarray_types.QBitArray(h: fcQBitArray_new4(size, val), owned: true)
   tmp
-proc delete*(self: gen_qbitarray_types.QBitArray) =
-  fcQBitArray_delete(self.h)
 proc ToBool*(self: gen_qbitarray_types.QBitRef): bool =
   fcQBitRef_ToBool(self.h)
 
@@ -211,7 +207,5 @@ proc operatorAssign*(self: gen_qbitarray_types.QBitRef, val: bool): void =
 
 proc create*(T: type gen_qbitarray_types.QBitRef,
     fromVal: gen_qbitarray_types.QBitRef): gen_qbitarray_types.QBitRef =
-  let tmp = gen_qbitarray_types.QBitRef(h: fcQBitRef_new(fromVal.h))
+  let tmp = gen_qbitarray_types.QBitRef(h: fcQBitRef_new(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qbitarray_types.QBitRef) =
-  fcQBitRef_delete(self.h)

@@ -101,7 +101,6 @@ proc fcQFontMetrics_elidedTextTextModeWidthFlags(self: pointer, text: struct_sea
 proc fcQFontMetrics_new(param1: pointer): ptr cQFontMetrics {.importc: "QFontMetrics_new_QFont".}
 proc fcQFontMetrics_new2(font: pointer, pd: pointer): ptr cQFontMetrics {.importc: "QFontMetrics_new_QFont_QPaintDevice".}
 proc fcQFontMetrics_new3(fromVal: pointer): ptr cQFontMetrics {.importc: "QFontMetrics_new_QFontMetrics".}
-proc fcQFontMetrics_delete(self: pointer) {.importc: "QFontMetrics_delete".}
 proc fcQFontMetricsF_operatorAssign_QFontMetricsF(self: pointer, fromVal: pointer): void {.importc: "QFontMetricsF_operatorAssign_QFontMetricsF".}
 proc fcQFontMetricsF_operatorAssign_QFontMetrics(self: pointer, param1: pointer): void {.importc: "QFontMetricsF_operatorAssign_QFontMetrics".}
 proc fcQFontMetricsF_swap(self: pointer, other: pointer): void {.importc: "QFontMetricsF_swap".}
@@ -147,7 +146,6 @@ proc fcQFontMetricsF_new(font: pointer): ptr cQFontMetricsF {.importc: "QFontMet
 proc fcQFontMetricsF_new2(font: pointer, pd: pointer): ptr cQFontMetricsF {.importc: "QFontMetricsF_new_QFont_QPaintDevice".}
 proc fcQFontMetricsF_new3(param1: pointer): ptr cQFontMetricsF {.importc: "QFontMetricsF_new_QFontMetrics".}
 proc fcQFontMetricsF_new4(fromVal: pointer): ptr cQFontMetricsF {.importc: "QFontMetricsF_new_QFontMetricsF".}
-proc fcQFontMetricsF_delete(self: pointer) {.importc: "QFontMetricsF_delete".}
 
 proc operatorAssign*(self: gen_qfontmetrics_types.QFontMetrics, fromVal: gen_qfontmetrics_types.QFontMetrics): void =
   fcQFontMetrics_operatorAssign(self.h, fromVal.h)
@@ -219,22 +217,22 @@ proc charWidth*(self: gen_qfontmetrics_types.QFontMetrics, str: openArray[char],
   fcQFontMetrics_charWidth(self.h, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), pos)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetrics, param1: gen_qchar_types.QChar): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QChar(self.h, param1.h))
+  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QChar(self.h, param1.h), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetrics, text: openArray[char]): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QString(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QString(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetrics, r: gen_qrect_types.QRect, flags: cint, text: openArray[char]): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QRectInt_QString(self.h, r.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QRectInt_QString(self.h, r.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetrics, x: cint, y: cint, w: cint, h: cint, flags: cint, text: openArray[char]): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRectIntIntIntIntInt_QString(self.h, x, y, w, h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRectIntIntIntIntInt_QString(self.h, x, y, w, h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc size*(self: gen_qfontmetrics_types.QFontMetrics, flags: cint, str: openArray[char]): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQFontMetrics_sizeFlagsStr(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str)))))
+  gen_qsize_types.QSize(h: fcQFontMetrics_sizeFlagsStr(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str)))), owned: true)
 
 proc tightBoundingRect*(self: gen_qfontmetrics_types.QFontMetrics, text: openArray[char]): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_tightBoundingRect(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRect(h: fcQFontMetrics_tightBoundingRect(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc elidedText*(self: gen_qfontmetrics_types.QFontMetrics, text: openArray[char], mode: cint, width: cint): string =
   let v_ms = fcQFontMetrics_elidedTextTextModeWidth(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), cint(mode), width)
@@ -270,22 +268,22 @@ proc horizontalAdvance*(self: gen_qfontmetrics_types.QFontMetrics, param1: openA
   fcQFontMetrics_horizontalAdvance_QStringInt(self.h, struct_seaqt_string(data: if len(param1) > 0: addr param1[0] else: nil, len: csize_t(len(param1))), len)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetrics, r: gen_qrect_types.QRect, flags: cint, text: openArray[char], tabstops: cint): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QRectInt_QStringInt(self.h, r.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), tabstops))
+  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QRectInt_QStringInt(self.h, r.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), tabstops), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetrics, r: gen_qrect_types.QRect, flags: cint, text: openArray[char], tabstops: cint, tabarray: ptr cint): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QRectInt_QStringIntInt(self.h, r.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), tabstops, tabarray))
+  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRect_QRectInt_QStringIntInt(self.h, r.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), tabstops, tabarray), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetrics, x: cint, y: cint, w: cint, h: cint, flags: cint, text: openArray[char], tabstops: cint): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRectIntIntIntIntInt_QStringInt(self.h, x, y, w, h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), tabstops))
+  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRectIntIntIntIntInt_QStringInt(self.h, x, y, w, h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), tabstops), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetrics, x: cint, y: cint, w: cint, h: cint, flags: cint, text: openArray[char], tabstops: cint, tabarray: ptr cint): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRectIntIntIntIntInt_QStringIntInt(self.h, x, y, w, h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), tabstops, tabarray))
+  gen_qrect_types.QRect(h: fcQFontMetrics_boundingRectIntIntIntIntInt_QStringIntInt(self.h, x, y, w, h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), tabstops, tabarray), owned: true)
 
 proc size*(self: gen_qfontmetrics_types.QFontMetrics, flags: cint, str: openArray[char], tabstops: cint): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQFontMetrics_sizeFlagsStrTabstops(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), tabstops))
+  gen_qsize_types.QSize(h: fcQFontMetrics_sizeFlagsStrTabstops(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), tabstops), owned: true)
 
 proc size*(self: gen_qfontmetrics_types.QFontMetrics, flags: cint, str: openArray[char], tabstops: cint, tabarray: ptr cint): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQFontMetrics_sizeFlagsStrTabstopsTabarray(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), tabstops, tabarray))
+  gen_qsize_types.QSize(h: fcQFontMetrics_sizeFlagsStrTabstopsTabarray(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), tabstops, tabarray), owned: true)
 
 proc elidedText*(self: gen_qfontmetrics_types.QFontMetrics, text: openArray[char], mode: cint, width: cint, flags: cint): string =
   let v_ms = fcQFontMetrics_elidedTextTextModeWidthFlags(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), cint(mode), width, flags)
@@ -295,18 +293,16 @@ proc elidedText*(self: gen_qfontmetrics_types.QFontMetrics, text: openArray[char
 
 proc create*(T: type gen_qfontmetrics_types.QFontMetrics,
     param1: gen_qfont_types.QFont): gen_qfontmetrics_types.QFontMetrics =
-  let tmp = gen_qfontmetrics_types.QFontMetrics(h: fcQFontMetrics_new(param1.h))
+  let tmp = gen_qfontmetrics_types.QFontMetrics(h: fcQFontMetrics_new(param1.h), owned: true)
   tmp
 proc create*(T: type gen_qfontmetrics_types.QFontMetrics,
     font: gen_qfont_types.QFont, pd: gen_qpaintdevice_types.QPaintDevice): gen_qfontmetrics_types.QFontMetrics =
-  let tmp = gen_qfontmetrics_types.QFontMetrics(h: fcQFontMetrics_new2(font.h, pd.h))
+  let tmp = gen_qfontmetrics_types.QFontMetrics(h: fcQFontMetrics_new2(font.h, pd.h), owned: true)
   tmp
 proc create*(T: type gen_qfontmetrics_types.QFontMetrics,
     fromVal: gen_qfontmetrics_types.QFontMetrics): gen_qfontmetrics_types.QFontMetrics =
-  let tmp = gen_qfontmetrics_types.QFontMetrics(h: fcQFontMetrics_new3(fromVal.h))
+  let tmp = gen_qfontmetrics_types.QFontMetrics(h: fcQFontMetrics_new3(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qfontmetrics_types.QFontMetrics) =
-  fcQFontMetrics_delete(self.h)
 proc operatorAssign*(self: gen_qfontmetrics_types.QFontMetricsF, fromVal: gen_qfontmetrics_types.QFontMetricsF): void =
   fcQFontMetricsF_operatorAssign_QFontMetricsF(self.h, fromVal.h)
 
@@ -374,19 +370,19 @@ proc horizontalAdvance*(self: gen_qfontmetrics_types.QFontMetricsF, param1: gen_
   fcQFontMetricsF_horizontalAdvance_QChar(self.h, param1.h)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetricsF, stringVal: openArray[char]): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))))
+  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QString(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetricsF, param1: gen_qchar_types.QChar): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QChar(self.h, param1.h))
+  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QChar(self.h, param1.h), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetricsF, r: gen_qrect_types.QRectF, flags: cint, stringVal: openArray[char]): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QRectFInt_QString(self.h, r.h, flags, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))))
+  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QRectFInt_QString(self.h, r.h, flags, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal)))), owned: true)
 
 proc size*(self: gen_qfontmetrics_types.QFontMetricsF, flags: cint, str: openArray[char]): gen_qsize_types.QSizeF =
-  gen_qsize_types.QSizeF(h: fcQFontMetricsF_sizeFlagsStr(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str)))))
+  gen_qsize_types.QSizeF(h: fcQFontMetricsF_sizeFlagsStr(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str)))), owned: true)
 
 proc tightBoundingRect*(self: gen_qfontmetrics_types.QFontMetricsF, text: openArray[char]): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQFontMetricsF_tightBoundingRect(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRectF(h: fcQFontMetricsF_tightBoundingRect(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc elidedText*(self: gen_qfontmetrics_types.QFontMetricsF, text: openArray[char], mode: cint, width: float64): string =
   let v_ms = fcQFontMetricsF_elidedTextTextModeWidth(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), cint(mode), width)
@@ -419,16 +415,16 @@ proc horizontalAdvance*(self: gen_qfontmetrics_types.QFontMetricsF, stringVal: o
   fcQFontMetricsF_horizontalAdvance_QStringInt(self.h, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), length)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetricsF, r: gen_qrect_types.QRectF, flags: cint, stringVal: openArray[char], tabstops: cint): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QRectFInt_QStringInt(self.h, r.h, flags, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), tabstops))
+  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QRectFInt_QStringInt(self.h, r.h, flags, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), tabstops), owned: true)
 
 proc boundingRect*(self: gen_qfontmetrics_types.QFontMetricsF, r: gen_qrect_types.QRectF, flags: cint, stringVal: openArray[char], tabstops: cint, tabarray: ptr cint): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QRectFInt_QStringIntInt(self.h, r.h, flags, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), tabstops, tabarray))
+  gen_qrect_types.QRectF(h: fcQFontMetricsF_boundingRect_QRectFInt_QStringIntInt(self.h, r.h, flags, struct_seaqt_string(data: if len(stringVal) > 0: addr stringVal[0] else: nil, len: csize_t(len(stringVal))), tabstops, tabarray), owned: true)
 
 proc size*(self: gen_qfontmetrics_types.QFontMetricsF, flags: cint, str: openArray[char], tabstops: cint): gen_qsize_types.QSizeF =
-  gen_qsize_types.QSizeF(h: fcQFontMetricsF_sizeFlagsStrTabstops(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), tabstops))
+  gen_qsize_types.QSizeF(h: fcQFontMetricsF_sizeFlagsStrTabstops(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), tabstops), owned: true)
 
 proc size*(self: gen_qfontmetrics_types.QFontMetricsF, flags: cint, str: openArray[char], tabstops: cint, tabarray: ptr cint): gen_qsize_types.QSizeF =
-  gen_qsize_types.QSizeF(h: fcQFontMetricsF_sizeFlagsStrTabstopsTabarray(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), tabstops, tabarray))
+  gen_qsize_types.QSizeF(h: fcQFontMetricsF_sizeFlagsStrTabstopsTabarray(self.h, flags, struct_seaqt_string(data: if len(str) > 0: addr str[0] else: nil, len: csize_t(len(str))), tabstops, tabarray), owned: true)
 
 proc elidedText*(self: gen_qfontmetrics_types.QFontMetricsF, text: openArray[char], mode: cint, width: float64, flags: cint): string =
   let v_ms = fcQFontMetricsF_elidedTextTextModeWidthFlags(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), cint(mode), width, flags)
@@ -438,19 +434,17 @@ proc elidedText*(self: gen_qfontmetrics_types.QFontMetricsF, text: openArray[cha
 
 proc create*(T: type gen_qfontmetrics_types.QFontMetricsF,
     font: gen_qfont_types.QFont): gen_qfontmetrics_types.QFontMetricsF =
-  let tmp = gen_qfontmetrics_types.QFontMetricsF(h: fcQFontMetricsF_new(font.h))
+  let tmp = gen_qfontmetrics_types.QFontMetricsF(h: fcQFontMetricsF_new(font.h), owned: true)
   tmp
 proc create*(T: type gen_qfontmetrics_types.QFontMetricsF,
     font: gen_qfont_types.QFont, pd: gen_qpaintdevice_types.QPaintDevice): gen_qfontmetrics_types.QFontMetricsF =
-  let tmp = gen_qfontmetrics_types.QFontMetricsF(h: fcQFontMetricsF_new2(font.h, pd.h))
+  let tmp = gen_qfontmetrics_types.QFontMetricsF(h: fcQFontMetricsF_new2(font.h, pd.h), owned: true)
   tmp
 proc create*(T: type gen_qfontmetrics_types.QFontMetricsF,
     param1: gen_qfontmetrics_types.QFontMetrics): gen_qfontmetrics_types.QFontMetricsF =
-  let tmp = gen_qfontmetrics_types.QFontMetricsF(h: fcQFontMetricsF_new3(param1.h))
+  let tmp = gen_qfontmetrics_types.QFontMetricsF(h: fcQFontMetricsF_new3(param1.h), owned: true)
   tmp
 proc create*(T: type gen_qfontmetrics_types.QFontMetricsF,
     fromVal: gen_qfontmetrics_types.QFontMetricsF): gen_qfontmetrics_types.QFontMetricsF =
-  let tmp = gen_qfontmetrics_types.QFontMetricsF(h: fcQFontMetricsF_new4(fromVal.h))
+  let tmp = gen_qfontmetrics_types.QFontMetricsF(h: fcQFontMetricsF_new4(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qfontmetrics_types.QFontMetricsF) =
-  fcQFontMetricsF_delete(self.h)

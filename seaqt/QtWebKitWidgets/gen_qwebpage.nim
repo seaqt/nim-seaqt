@@ -447,7 +447,6 @@ proc fcQWebPage_protectedbase_isSignalConnected(self: pointer, signal: pointer):
 proc fcQWebPage_new(vtbl: pointer, vdata: csize_t): ptr cQWebPage {.importc: "QWebPage_new".}
 proc fcQWebPage_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQWebPage {.importc: "QWebPage_new_parent".}
 proc fcQWebPage_staticMetaObject(): pointer {.importc: "QWebPage_staticMetaObject".}
-proc fcQWebPage_delete(self: pointer) {.importc: "QWebPage_delete".}
 proc fcQWebPageViewportAttributes_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QWebPage__ViewportAttributes_operatorAssign".}
 proc fcQWebPageViewportAttributes_initialScaleFactor(self: pointer): float64 {.importc: "QWebPage__ViewportAttributes_initialScaleFactor".}
 proc fcQWebPageViewportAttributes_minimumScaleFactor(self: pointer): float64 {.importc: "QWebPage__ViewportAttributes_minimumScaleFactor".}
@@ -458,24 +457,19 @@ proc fcQWebPageViewportAttributes_isValid(self: pointer): bool {.importc: "QWebP
 proc fcQWebPageViewportAttributes_size(self: pointer): pointer {.importc: "QWebPage__ViewportAttributes_size".}
 proc fcQWebPageViewportAttributes_new(): ptr cQWebPageViewportAttributes {.importc: "QWebPage__ViewportAttributes_new".}
 proc fcQWebPageViewportAttributes_new2(fromVal: pointer): ptr cQWebPageViewportAttributes {.importc: "QWebPage__ViewportAttributes_new_from".}
-proc fcQWebPageViewportAttributes_delete(self: pointer) {.importc: "QWebPage__ViewportAttributes_delete".}
 proc fcQWebPageExtensionOption_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QWebPage__ExtensionOption_operatorAssign".}
 proc fcQWebPageExtensionOption_new(fromVal: pointer): ptr cQWebPageExtensionOption {.importc: "QWebPage__ExtensionOption_new".}
-proc fcQWebPageExtensionOption_delete(self: pointer) {.importc: "QWebPage__ExtensionOption_delete".}
 proc fcQWebPageExtensionReturn_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QWebPage__ExtensionReturn_operatorAssign".}
 proc fcQWebPageExtensionReturn_new(fromVal: pointer): ptr cQWebPageExtensionReturn {.importc: "QWebPage__ExtensionReturn_new_from".}
 proc fcQWebPageExtensionReturn_new2(): ptr cQWebPageExtensionReturn {.importc: "QWebPage__ExtensionReturn_new".}
-proc fcQWebPageExtensionReturn_delete(self: pointer) {.importc: "QWebPage__ExtensionReturn_delete".}
 proc fcQWebPageChooseMultipleFilesExtensionOption_parentFrame(self: pointer): pointer {.importc: "QWebPage__ChooseMultipleFilesExtensionOption_parentFrame".}
 proc fcQWebPageChooseMultipleFilesExtensionOption_setParentFrame(self: pointer, parentFrame: pointer): void {.importc: "QWebPage__ChooseMultipleFilesExtensionOption_setParentFrame".}
 proc fcQWebPageChooseMultipleFilesExtensionOption_suggestedFileNames(self: pointer): struct_seaqt_array {.importc: "QWebPage__ChooseMultipleFilesExtensionOption_suggestedFileNames".}
 proc fcQWebPageChooseMultipleFilesExtensionOption_setSuggestedFileNames(self: pointer, suggestedFileNames: struct_seaqt_array): void {.importc: "QWebPage__ChooseMultipleFilesExtensionOption_setSuggestedFileNames".}
 proc fcQWebPageChooseMultipleFilesExtensionOption_new(): ptr cQWebPageChooseMultipleFilesExtensionOption {.importc: "QWebPage__ChooseMultipleFilesExtensionOption_new".}
-proc fcQWebPageChooseMultipleFilesExtensionOption_delete(self: pointer) {.importc: "QWebPage__ChooseMultipleFilesExtensionOption_delete".}
 proc fcQWebPageChooseMultipleFilesExtensionReturn_fileNames(self: pointer): struct_seaqt_array {.importc: "QWebPage__ChooseMultipleFilesExtensionReturn_fileNames".}
 proc fcQWebPageChooseMultipleFilesExtensionReturn_setFileNames(self: pointer, fileNames: struct_seaqt_array): void {.importc: "QWebPage__ChooseMultipleFilesExtensionReturn_setFileNames".}
 proc fcQWebPageChooseMultipleFilesExtensionReturn_new(): ptr cQWebPageChooseMultipleFilesExtensionReturn {.importc: "QWebPage__ChooseMultipleFilesExtensionReturn_new".}
-proc fcQWebPageChooseMultipleFilesExtensionReturn_delete(self: pointer) {.importc: "QWebPage__ChooseMultipleFilesExtensionReturn_delete".}
 proc fcQWebPageErrorPageExtensionOption_url(self: pointer): pointer {.importc: "QWebPage__ErrorPageExtensionOption_url".}
 proc fcQWebPageErrorPageExtensionOption_setUrl(self: pointer, url: pointer): void {.importc: "QWebPage__ErrorPageExtensionOption_setUrl".}
 proc fcQWebPageErrorPageExtensionOption_frame(self: pointer): pointer {.importc: "QWebPage__ErrorPageExtensionOption_frame".}
@@ -489,7 +483,6 @@ proc fcQWebPageErrorPageExtensionOption_setErrorString(self: pointer, errorStrin
 proc fcQWebPageErrorPageExtensionOption_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QWebPage__ErrorPageExtensionOption_operatorAssign".}
 proc fcQWebPageErrorPageExtensionOption_new(fromVal: pointer): ptr cQWebPageErrorPageExtensionOption {.importc: "QWebPage__ErrorPageExtensionOption_new_from".}
 proc fcQWebPageErrorPageExtensionOption_new2(): ptr cQWebPageErrorPageExtensionOption {.importc: "QWebPage__ErrorPageExtensionOption_new".}
-proc fcQWebPageErrorPageExtensionOption_delete(self: pointer) {.importc: "QWebPage__ErrorPageExtensionOption_delete".}
 proc fcQWebPageErrorPageExtensionReturn_contentType(self: pointer): struct_seaqt_string {.importc: "QWebPage__ErrorPageExtensionReturn_contentType".}
 proc fcQWebPageErrorPageExtensionReturn_setContentType(self: pointer, contentType: struct_seaqt_string): void {.importc: "QWebPage__ErrorPageExtensionReturn_setContentType".}
 proc fcQWebPageErrorPageExtensionReturn_encoding(self: pointer): struct_seaqt_string {.importc: "QWebPage__ErrorPageExtensionReturn_encoding".}
@@ -501,10 +494,9 @@ proc fcQWebPageErrorPageExtensionReturn_setContent(self: pointer, content: struc
 proc fcQWebPageErrorPageExtensionReturn_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QWebPage__ErrorPageExtensionReturn_operatorAssign".}
 proc fcQWebPageErrorPageExtensionReturn_new(): ptr cQWebPageErrorPageExtensionReturn {.importc: "QWebPage__ErrorPageExtensionReturn_new".}
 proc fcQWebPageErrorPageExtensionReturn_new2(fromVal: pointer): ptr cQWebPageErrorPageExtensionReturn {.importc: "QWebPage__ErrorPageExtensionReturn_new_from".}
-proc fcQWebPageErrorPageExtensionReturn_delete(self: pointer) {.importc: "QWebPage__ErrorPageExtensionReturn_delete".}
 
 proc metaObject*(self: gen_qwebpage_types.QWebPage): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQWebPage_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQWebPage_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qwebpage_types.QWebPage, param1: cstring): pointer =
   fcQWebPage_metacast(self.h, param1)
@@ -525,43 +517,43 @@ proc trUtf8*(_: type gen_qwebpage_types.QWebPage, s: cstring): string =
   vx_ret
 
 proc mainFrame*(self: gen_qwebpage_types.QWebPage): gen_qwebframe_types.QWebFrame =
-  gen_qwebframe_types.QWebFrame(h: fcQWebPage_mainFrame(self.h))
+  gen_qwebframe_types.QWebFrame(h: fcQWebPage_mainFrame(self.h), owned: false)
 
 proc currentFrame*(self: gen_qwebpage_types.QWebPage): gen_qwebframe_types.QWebFrame =
-  gen_qwebframe_types.QWebFrame(h: fcQWebPage_currentFrame(self.h))
+  gen_qwebframe_types.QWebFrame(h: fcQWebPage_currentFrame(self.h), owned: false)
 
 proc frameAt*(self: gen_qwebpage_types.QWebPage, pos: gen_qpoint_types.QPoint): gen_qwebframe_types.QWebFrame =
-  gen_qwebframe_types.QWebFrame(h: fcQWebPage_frameAt(self.h, pos.h))
+  gen_qwebframe_types.QWebFrame(h: fcQWebPage_frameAt(self.h, pos.h), owned: false)
 
 proc history*(self: gen_qwebpage_types.QWebPage): gen_qwebhistory_types.QWebHistory =
-  gen_qwebhistory_types.QWebHistory(h: fcQWebPage_history(self.h))
+  gen_qwebhistory_types.QWebHistory(h: fcQWebPage_history(self.h), owned: false)
 
 proc settings*(self: gen_qwebpage_types.QWebPage): gen_qwebsettings_types.QWebSettings =
-  gen_qwebsettings_types.QWebSettings(h: fcQWebPage_settings(self.h))
+  gen_qwebsettings_types.QWebSettings(h: fcQWebPage_settings(self.h), owned: false)
 
 proc setView*(self: gen_qwebpage_types.QWebPage, view: gen_qwidget_types.QWidget): void =
   fcQWebPage_setView(self.h, view.h)
 
 proc view*(self: gen_qwebpage_types.QWebPage): gen_qwidget_types.QWidget =
-  gen_qwidget_types.QWidget(h: fcQWebPage_view(self.h))
+  gen_qwidget_types.QWidget(h: fcQWebPage_view(self.h), owned: false)
 
 proc isModified*(self: gen_qwebpage_types.QWebPage): bool =
   fcQWebPage_isModified(self.h)
 
 proc undoStack*(self: gen_qwebpage_types.QWebPage): gen_qundostack_types.QUndoStack =
-  gen_qundostack_types.QUndoStack(h: fcQWebPage_undoStack(self.h))
+  gen_qundostack_types.QUndoStack(h: fcQWebPage_undoStack(self.h), owned: false)
 
 proc setNetworkAccessManager*(self: gen_qwebpage_types.QWebPage, manager: gen_qnetworkaccessmanager_types.QNetworkAccessManager): void =
   fcQWebPage_setNetworkAccessManager(self.h, manager.h)
 
 proc networkAccessManager*(self: gen_qwebpage_types.QWebPage): gen_qnetworkaccessmanager_types.QNetworkAccessManager =
-  gen_qnetworkaccessmanager_types.QNetworkAccessManager(h: fcQWebPage_networkAccessManager(self.h))
+  gen_qnetworkaccessmanager_types.QNetworkAccessManager(h: fcQWebPage_networkAccessManager(self.h), owned: false)
 
 proc setPluginFactory*(self: gen_qwebpage_types.QWebPage, factory: gen_qwebpluginfactory_types.QWebPluginFactory): void =
   fcQWebPage_setPluginFactory(self.h, factory.h)
 
 proc pluginFactory*(self: gen_qwebpage_types.QWebPage): gen_qwebpluginfactory_types.QWebPluginFactory =
-  gen_qwebpluginfactory_types.QWebPluginFactory(h: fcQWebPage_pluginFactory(self.h))
+  gen_qwebpluginfactory_types.QWebPluginFactory(h: fcQWebPage_pluginFactory(self.h), owned: false)
 
 proc totalBytes*(self: gen_qwebpage_types.QWebPage): culonglong =
   fcQWebPage_totalBytes(self.h)
@@ -594,10 +586,10 @@ proc selectedHtml*(self: gen_qwebpage_types.QWebPage): string =
   vx_ret
 
 proc action*(self: gen_qwebpage_types.QWebPage, action: cint): gen_qaction_types.QAction =
-  gen_qaction_types.QAction(h: fcQWebPage_action(self.h, cint(action)))
+  gen_qaction_types.QAction(h: fcQWebPage_action(self.h, cint(action)), owned: false)
 
 proc customAction*(self: gen_qwebpage_types.QWebPage, action: cint): gen_qaction_types.QAction =
-  gen_qaction_types.QAction(h: fcQWebPage_customAction(self.h, action))
+  gen_qaction_types.QAction(h: fcQWebPage_customAction(self.h, action), owned: false)
 
 proc triggerAction*(self: gen_qwebpage_types.QWebPage, action: cint, checked: bool): void =
   fcQWebPage_triggerAction(self.h, cint(action), checked)
@@ -612,16 +604,16 @@ proc resetDevicePixelRatio*(self: gen_qwebpage_types.QWebPage): void =
   fcQWebPage_resetDevicePixelRatio(self.h)
 
 proc viewportSize*(self: gen_qwebpage_types.QWebPage): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQWebPage_viewportSize(self.h))
+  gen_qsize_types.QSize(h: fcQWebPage_viewportSize(self.h), owned: true)
 
 proc setViewportSize*(self: gen_qwebpage_types.QWebPage, size: gen_qsize_types.QSize): void =
   fcQWebPage_setViewportSize(self.h, size.h)
 
 proc viewportAttributesForSize*(self: gen_qwebpage_types.QWebPage, availableSize: gen_qsize_types.QSize): gen_qwebpage_types.QWebPageViewportAttributes =
-  gen_qwebpage_types.QWebPageViewportAttributes(h: fcQWebPage_viewportAttributesForSize(self.h, availableSize.h))
+  gen_qwebpage_types.QWebPageViewportAttributes(h: fcQWebPage_viewportAttributesForSize(self.h, availableSize.h), owned: true)
 
 proc preferredContentsSize*(self: gen_qwebpage_types.QWebPage): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQWebPage_preferredContentsSize(self.h))
+  gen_qsize_types.QSize(h: fcQWebPage_preferredContentsSize(self.h), owned: true)
 
 proc setPreferredContentsSize*(self: gen_qwebpage_types.QWebPage, size: gen_qsize_types.QSize): void =
   fcQWebPage_setPreferredContentsSize(self.h, size.h)
@@ -636,7 +628,7 @@ proc focusNextPrevChild*(self: gen_qwebpage_types.QWebPage, next: bool): bool =
   fcQWebPage_focusNextPrevChild(self.h, next)
 
 proc inputMethodQuery*(self: gen_qwebpage_types.QWebPage, property: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQWebPage_inputMethodQuery(self.h, cint(property)))
+  gen_qvariant_types.QVariant(h: fcQWebPage_inputMethodQuery(self.h, cint(property)), owned: true)
 
 proc findText*(self: gen_qwebpage_types.QWebPage, subString: openArray[char]): bool =
   fcQWebPage_findTextSubString(self.h, struct_seaqt_string(data: if len(subString) > 0: addr subString[0] else: nil, len: csize_t(len(subString))))
@@ -657,7 +649,7 @@ proc setPalette*(self: gen_qwebpage_types.QWebPage, palette: gen_qpalette_types.
   fcQWebPage_setPalette(self.h, palette.h)
 
 proc palette*(self: gen_qwebpage_types.QWebPage): gen_qpalette_types.QPalette =
-  gen_qpalette_types.QPalette(h: fcQWebPage_palette(self.h))
+  gen_qpalette_types.QPalette(h: fcQWebPage_palette(self.h), owned: true)
 
 proc setContentEditable*(self: gen_qwebpage_types.QWebPage, editable: bool): void =
   fcQWebPage_setContentEditable(self.h, editable)
@@ -672,7 +664,7 @@ proc updatePositionDependentActions*(self: gen_qwebpage_types.QWebPage, pos: gen
   fcQWebPage_updatePositionDependentActions(self.h, pos.h)
 
 proc createStandardContextMenu*(self: gen_qwebpage_types.QWebPage): gen_qmenu_types.QMenu =
-  gen_qmenu_types.QMenu(h: fcQWebPage_createStandardContextMenu(self.h))
+  gen_qmenu_types.QMenu(h: fcQWebPage_createStandardContextMenu(self.h), owned: false)
 
 proc setFeaturePermission*(self: gen_qwebpage_types.QWebPage, frame: gen_qwebframe_types.QWebFrame, feature: cint, policy: cint): void =
   fcQWebPage_setFeaturePermission(self.h, frame.h, cint(feature), cint(policy))
@@ -839,7 +831,7 @@ proc frameCreated*(self: gen_qwebpage_types.QWebPage, frame: gen_qwebframe_types
 type QWebPageframeCreatedSlot* = proc(frame: gen_qwebframe_types.QWebFrame)
 proc fcQWebPage_slot_callback_frameCreated(slot: int, frame: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPageframeCreatedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
 
   nimfunc[](slotval1)
 
@@ -859,7 +851,7 @@ proc geometryChangeRequested*(self: gen_qwebpage_types.QWebPage, geom: gen_qrect
 type QWebPagegeometryChangeRequestedSlot* = proc(geom: gen_qrect_types.QRect)
 proc fcQWebPage_slot_callback_geometryChangeRequested(slot: int, geom: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagegeometryChangeRequestedSlot](cast[pointer](slot))
-  let slotval1 = gen_qrect_types.QRect(h: geom)
+  let slotval1 = gen_qrect_types.QRect(h: geom, owned: false)
 
   nimfunc[](slotval1)
 
@@ -879,7 +871,7 @@ proc repaintRequested*(self: gen_qwebpage_types.QWebPage, dirtyRect: gen_qrect_t
 type QWebPagerepaintRequestedSlot* = proc(dirtyRect: gen_qrect_types.QRect)
 proc fcQWebPage_slot_callback_repaintRequested(slot: int, dirtyRect: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagerepaintRequestedSlot](cast[pointer](slot))
-  let slotval1 = gen_qrect_types.QRect(h: dirtyRect)
+  let slotval1 = gen_qrect_types.QRect(h: dirtyRect, owned: false)
 
   nimfunc[](slotval1)
 
@@ -903,7 +895,7 @@ proc fcQWebPage_slot_callback_scrollRequested(slot: int, dx: cint, dy: cint, scr
 
   let slotval2 = dy
 
-  let slotval3 = gen_qrect_types.QRect(h: scrollViewRect)
+  let slotval3 = gen_qrect_types.QRect(h: scrollViewRect, owned: false)
 
   nimfunc[](slotval1, slotval2, slotval3)
 
@@ -941,7 +933,7 @@ proc printRequested*(self: gen_qwebpage_types.QWebPage, frame: gen_qwebframe_typ
 type QWebPageprintRequestedSlot* = proc(frame: gen_qwebframe_types.QWebFrame)
 proc fcQWebPage_slot_callback_printRequested(slot: int, frame: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPageprintRequestedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
 
   nimfunc[](slotval1)
 
@@ -961,7 +953,7 @@ proc linkClicked*(self: gen_qwebpage_types.QWebPage, url: gen_qurl_types.QUrl): 
 type QWebPagelinkClickedSlot* = proc(url: gen_qurl_types.QUrl)
 proc fcQWebPage_slot_callback_linkClicked(slot: int, url: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagelinkClickedSlot](cast[pointer](slot))
-  let slotval1 = gen_qurl_types.QUrl(h: url)
+  let slotval1 = gen_qurl_types.QUrl(h: url, owned: false)
 
   nimfunc[](slotval1)
 
@@ -1041,7 +1033,7 @@ proc unsupportedContent*(self: gen_qwebpage_types.QWebPage, reply: gen_qnetworkr
 type QWebPageunsupportedContentSlot* = proc(reply: gen_qnetworkreply_types.QNetworkReply)
 proc fcQWebPage_slot_callback_unsupportedContent(slot: int, reply: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPageunsupportedContentSlot](cast[pointer](slot))
-  let slotval1 = gen_qnetworkreply_types.QNetworkReply(h: reply)
+  let slotval1 = gen_qnetworkreply_types.QNetworkReply(h: reply, owned: false)
 
   nimfunc[](slotval1)
 
@@ -1061,7 +1053,7 @@ proc downloadRequested*(self: gen_qwebpage_types.QWebPage, request: gen_qnetwork
 type QWebPagedownloadRequestedSlot* = proc(request: gen_qnetworkrequest_types.QNetworkRequest)
 proc fcQWebPage_slot_callback_downloadRequested(slot: int, request: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagedownloadRequestedSlot](cast[pointer](slot))
-  let slotval1 = gen_qnetworkrequest_types.QNetworkRequest(h: request)
+  let slotval1 = gen_qnetworkrequest_types.QNetworkRequest(h: request, owned: false)
 
   nimfunc[](slotval1)
 
@@ -1081,7 +1073,7 @@ proc focusedElementChanged*(self: gen_qwebpage_types.QWebPage, element: gen_qweb
 type QWebPagefocusedElementChangedSlot* = proc(element: gen_qwebelement_types.QWebElement)
 proc fcQWebPage_slot_callback_focusedElementChanged(slot: int, element: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagefocusedElementChangedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebelement_types.QWebElement(h: element)
+  let slotval1 = gen_qwebelement_types.QWebElement(h: element, owned: false)
 
   nimfunc[](slotval1)
 
@@ -1137,7 +1129,7 @@ proc databaseQuotaExceeded*(self: gen_qwebpage_types.QWebPage, frame: gen_qwebfr
 type QWebPagedatabaseQuotaExceededSlot* = proc(frame: gen_qwebframe_types.QWebFrame, databaseName: openArray[char])
 proc fcQWebPage_slot_callback_databaseQuotaExceeded(slot: int, frame: pointer, databaseName: struct_seaqt_string) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagedatabaseQuotaExceededSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
 
   let vdatabaseName_ms = databaseName
   let vdatabaseNamex_ret = string.fromBytes(vdatabaseName_ms)
@@ -1162,7 +1154,7 @@ proc applicationCacheQuotaExceeded*(self: gen_qwebpage_types.QWebPage, origin: g
 type QWebPageapplicationCacheQuotaExceededSlot* = proc(origin: gen_qwebsecurityorigin_types.QWebSecurityOrigin, defaultOriginQuota: culonglong, totalSpaceNeeded: culonglong)
 proc fcQWebPage_slot_callback_applicationCacheQuotaExceeded(slot: int, origin: pointer, defaultOriginQuota: culonglong, totalSpaceNeeded: culonglong) {.cdecl.} =
   let nimfunc = cast[ptr QWebPageapplicationCacheQuotaExceededSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebsecurityorigin_types.QWebSecurityOrigin(h: origin)
+  let slotval1 = gen_qwebsecurityorigin_types.QWebSecurityOrigin(h: origin, owned: false)
 
   let slotval2 = defaultOriginQuota
 
@@ -1186,9 +1178,9 @@ proc saveFrameStateRequested*(self: gen_qwebpage_types.QWebPage, frame: gen_qweb
 type QWebPagesaveFrameStateRequestedSlot* = proc(frame: gen_qwebframe_types.QWebFrame, item: gen_qwebhistory_types.QWebHistoryItem)
 proc fcQWebPage_slot_callback_saveFrameStateRequested(slot: int, frame: pointer, item: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagesaveFrameStateRequestedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
 
-  let slotval2 = gen_qwebhistory_types.QWebHistoryItem(h: item)
+  let slotval2 = gen_qwebhistory_types.QWebHistoryItem(h: item, owned: false)
 
   nimfunc[](slotval1, slotval2)
 
@@ -1208,7 +1200,7 @@ proc restoreFrameStateRequested*(self: gen_qwebpage_types.QWebPage, frame: gen_q
 type QWebPagerestoreFrameStateRequestedSlot* = proc(frame: gen_qwebframe_types.QWebFrame)
 proc fcQWebPage_slot_callback_restoreFrameStateRequested(slot: int, frame: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagerestoreFrameStateRequestedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
 
   nimfunc[](slotval1)
 
@@ -1246,7 +1238,7 @@ proc featurePermissionRequested*(self: gen_qwebpage_types.QWebPage, frame: gen_q
 type QWebPagefeaturePermissionRequestedSlot* = proc(frame: gen_qwebframe_types.QWebFrame, feature: cint)
 proc fcQWebPage_slot_callback_featurePermissionRequested(slot: int, frame: pointer, feature: cint) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagefeaturePermissionRequestedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
 
   let slotval2 = cint(feature)
 
@@ -1268,7 +1260,7 @@ proc featurePermissionRequestCanceled*(self: gen_qwebpage_types.QWebPage, frame:
 type QWebPagefeaturePermissionRequestCanceledSlot* = proc(frame: gen_qwebframe_types.QWebFrame, feature: cint)
 proc fcQWebPage_slot_callback_featurePermissionRequestCanceled(slot: int, frame: pointer, feature: cint) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagefeaturePermissionRequestCanceledSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
 
   let slotval2 = cint(feature)
 
@@ -1290,7 +1282,7 @@ proc fullScreenRequested*(self: gen_qwebpage_types.QWebPage, fullScreenRequest: 
 type QWebPagefullScreenRequestedSlot* = proc(fullScreenRequest: gen_qwebfullscreenrequest_types.QWebFullScreenRequest)
 proc fcQWebPage_slot_callback_fullScreenRequested(slot: int, fullScreenRequest: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QWebPagefullScreenRequestedSlot](cast[pointer](slot))
-  let slotval1 = gen_qwebfullscreenrequest_types.QWebFullScreenRequest(h: fullScreenRequest)
+  let slotval1 = gen_qwebfullscreenrequest_types.QWebFullScreenRequest(h: fullScreenRequest, owned: true)
 
   nimfunc[](slotval1)
 
@@ -1407,7 +1399,8 @@ type QWebPagechildEventProc* = proc(self: QWebPage, event: gen_qcoreevent_types.
 type QWebPagecustomEventProc* = proc(self: QWebPage, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QWebPageconnectNotifyProc* = proc(self: QWebPage, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QWebPagedisconnectNotifyProc* = proc(self: QWebPage, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QWebPageVTable* = object
+
+type QWebPageVTable* {.inheritable, pure.} = object
   vtbl: cQWebPageVTable
   metaObject*: QWebPagemetaObjectProc
   metacast*: QWebPagemetacastProc
@@ -1433,7 +1426,7 @@ type QWebPageVTable* = object
   disconnectNotify*: QWebPagedisconnectNotifyProc
 
 proc QWebPagemetaObject*(self: gen_qwebpage_types.QWebPage): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQWebPage_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQWebPage_virtualbase_metaObject(self.h), owned: false)
 
 proc QWebPagemetacast*(self: gen_qwebpage_types.QWebPage, param1: cstring): pointer =
   fcQWebPage_virtualbase_metacast(self.h, param1)
@@ -1457,7 +1450,7 @@ proc QWebPageshouldInterruptJavaScript*(self: gen_qwebpage_types.QWebPage): bool
   fcQWebPage_virtualbase_shouldInterruptJavaScript(self.h)
 
 proc QWebPagecreateWindow*(self: gen_qwebpage_types.QWebPage, typeVal: cint): gen_qwebpage_types.QWebPage =
-  gen_qwebpage_types.QWebPage(h: fcQWebPage_virtualbase_createWindow(self.h, cint(typeVal)))
+  gen_qwebpage_types.QWebPage(h: fcQWebPage_virtualbase_createWindow(self.h, cint(typeVal)), owned: false)
 
 proc QWebPagecreatePlugin*(self: gen_qwebpage_types.QWebPage, classid: openArray[char], url: gen_qurl_types.QUrl, paramNames: openArray[string], paramValues: openArray[string]): gen_qobject_types.QObject =
   var paramNames_CArray = newSeq[struct_seaqt_string](len(paramNames))
@@ -1468,7 +1461,7 @@ proc QWebPagecreatePlugin*(self: gen_qwebpage_types.QWebPage, classid: openArray
   for i in 0..<len(paramValues):
     paramValues_CArray[i] = struct_seaqt_string(data: if len(paramValues[i]) > 0: addr paramValues[i][0] else: nil, len: csize_t(len(paramValues[i])))
 
-  gen_qobject_types.QObject(h: fcQWebPage_virtualbase_createPlugin(self.h, struct_seaqt_string(data: if len(classid) > 0: addr classid[0] else: nil, len: csize_t(len(classid))), url.h, struct_seaqt_array(len: csize_t(len(paramNames)), data: if len(paramNames) == 0: nil else: addr(paramNames_CArray[0])), struct_seaqt_array(len: csize_t(len(paramValues)), data: if len(paramValues) == 0: nil else: addr(paramValues_CArray[0]))))
+  gen_qobject_types.QObject(h: fcQWebPage_virtualbase_createPlugin(self.h, struct_seaqt_string(data: if len(classid) > 0: addr classid[0] else: nil, len: csize_t(len(classid))), url.h, struct_seaqt_array(len: csize_t(len(paramNames)), data: if len(paramNames) == 0: nil else: addr(paramNames_CArray[0])), struct_seaqt_array(len: csize_t(len(paramValues)), data: if len(paramValues) == 0: nil else: addr(paramValues_CArray[0]))), owned: false)
 
 proc QWebPageacceptNavigationRequest*(self: gen_qwebpage_types.QWebPage, frame: gen_qwebframe_types.QWebFrame, request: gen_qnetworkrequest_types.QNetworkRequest, typeVal: cint): bool =
   fcQWebPage_virtualbase_acceptNavigationRequest(self.h, frame.h, request.h, cint(typeVal))
@@ -1517,7 +1510,10 @@ proc fcQWebPage_vtable_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQWebPage_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
@@ -1545,7 +1541,7 @@ proc fcQWebPage_vtable_callback_triggerAction(self: pointer, action: cint, check
 proc fcQWebPage_vtable_callback_event(self: pointer, param1: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: param1, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
@@ -1553,8 +1549,8 @@ proc fcQWebPage_vtable_callback_extension(self: pointer, extension: cint, option
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
   let slotval1 = cint(extension)
-  let slotval2 = gen_qwebpage_types.QWebPageExtensionOption(h: option)
-  let slotval3 = gen_qwebpage_types.QWebPageExtensionReturn(h: output)
+  let slotval2 = gen_qwebpage_types.QWebPageExtensionOption(h: option, owned: false)
+  let slotval3 = gen_qwebpage_types.QWebPageExtensionReturn(h: output, owned: false)
   var virtualReturn = vtbl[].extension(self, slotval1, slotval2, slotval3)
   virtualReturn
 
@@ -1576,7 +1572,10 @@ proc fcQWebPage_vtable_callback_createWindow(self: pointer, typeVal: cint): poin
   let self = QWebPage(h: self)
   let slotval1 = cint(typeVal)
   var virtualReturn = vtbl[].createWindow(self, slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQWebPage_vtable_callback_createPlugin(self: pointer, classid: struct_seaqt_string, url: pointer, paramNames: struct_seaqt_array, paramValues: struct_seaqt_array): pointer {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
@@ -1585,7 +1584,7 @@ proc fcQWebPage_vtable_callback_createPlugin(self: pointer, classid: struct_seaq
   let vclassidx_ret = string.fromBytes(vclassid_ms)
   c_free(vclassid_ms.data)
   let slotval1 = vclassidx_ret
-  let slotval2 = gen_qurl_types.QUrl(h: url)
+  let slotval2 = gen_qurl_types.QUrl(h: url, owned: false)
   var vparamNames_ma = paramNames
   var vparamNamesx_ret = newSeq[string](int(vparamNames_ma.len))
   let vparamNames_outCast = cast[ptr UncheckedArray[struct_seaqt_string]](vparamNames_ma.data)
@@ -1607,13 +1606,16 @@ proc fcQWebPage_vtable_callback_createPlugin(self: pointer, classid: struct_seaq
   c_free(vparamValues_ma.data)
   let slotval4 = vparamValuesx_ret
   var virtualReturn = vtbl[].createPlugin(self, slotval1, slotval2, slotval3, slotval4)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQWebPage_vtable_callback_acceptNavigationRequest(self: pointer, frame: pointer, request: pointer, typeVal: cint): bool {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
-  let slotval2 = gen_qnetworkrequest_types.QNetworkRequest(h: request)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
+  let slotval2 = gen_qnetworkrequest_types.QNetworkRequest(h: request, owned: false)
   let slotval3 = cint(typeVal)
   var virtualReturn = vtbl[].acceptNavigationRequest(self, slotval1, slotval2, slotval3)
   virtualReturn
@@ -1621,7 +1623,7 @@ proc fcQWebPage_vtable_callback_acceptNavigationRequest(self: pointer, frame: po
 proc fcQWebPage_vtable_callback_chooseFile(self: pointer, originatingFrame: pointer, oldFile: struct_seaqt_string): struct_seaqt_string {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame, owned: false)
   let voldFile_ms = oldFile
   let voldFilex_ret = string.fromBytes(voldFile_ms)
   c_free(voldFile_ms.data)
@@ -1634,7 +1636,7 @@ proc fcQWebPage_vtable_callback_chooseFile(self: pointer, originatingFrame: poin
 proc fcQWebPage_vtable_callback_javaScriptAlert(self: pointer, originatingFrame: pointer, msg: struct_seaqt_string): void {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame, owned: false)
   let vmsg_ms = msg
   let vmsgx_ret = string.fromBytes(vmsg_ms)
   c_free(vmsg_ms.data)
@@ -1644,7 +1646,7 @@ proc fcQWebPage_vtable_callback_javaScriptAlert(self: pointer, originatingFrame:
 proc fcQWebPage_vtable_callback_javaScriptConfirm(self: pointer, originatingFrame: pointer, msg: struct_seaqt_string): bool {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame, owned: false)
   let vmsg_ms = msg
   let vmsgx_ret = string.fromBytes(vmsg_ms)
   c_free(vmsg_ms.data)
@@ -1669,7 +1671,7 @@ proc fcQWebPage_vtable_callback_javaScriptConsoleMessage(self: pointer, message:
 proc fcQWebPage_vtable_callback_userAgentForUrl(self: pointer, url: pointer): struct_seaqt_string {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qurl_types.QUrl(h: url)
+  let slotval1 = gen_qurl_types.QUrl(h: url, owned: false)
   var virtualReturn = vtbl[].userAgentForUrl(self, slotval1)
   var virtualReturn_copy = if len(virtualReturn) > 0: c_malloc(csize_t(len(virtualReturn))) else: nil
   if len(virtualReturn) > 0: copyMem(virtualReturn_copy, addr virtualReturn[0], csize_t(len(virtualReturn)))
@@ -1678,39 +1680,39 @@ proc fcQWebPage_vtable_callback_userAgentForUrl(self: pointer, url: pointer): st
 proc fcQWebPage_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQWebPage_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQWebPage_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQWebPage_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQWebPage_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQWebPage_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QWebPageVTable](fcQWebPage_vdata(self)[])
   let self = QWebPage(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQWebPage* {.inheritable.} = ref object of QWebPage
@@ -1764,7 +1766,10 @@ method disconnectNotify*(self: VirtualQWebPage, signal: gen_qmetaobject_types.QM
 proc fcQWebPage_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQWebPage_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
@@ -1788,15 +1793,15 @@ proc fcQWebPage_method_callback_triggerAction(self: pointer, action: cint, check
 
 proc fcQWebPage_method_callback_event(self: pointer, param1: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: param1, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQWebPage_method_callback_extension(self: pointer, extension: cint, option: pointer, output: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
   let slotval1 = cint(extension)
-  let slotval2 = gen_qwebpage_types.QWebPageExtensionOption(h: option)
-  let slotval3 = gen_qwebpage_types.QWebPageExtensionReturn(h: output)
+  let slotval2 = gen_qwebpage_types.QWebPageExtensionOption(h: option, owned: false)
+  let slotval3 = gen_qwebpage_types.QWebPageExtensionReturn(h: output, owned: false)
   var virtualReturn = inst.extension(slotval1, slotval2, slotval3)
   virtualReturn
 
@@ -1815,7 +1820,10 @@ proc fcQWebPage_method_callback_createWindow(self: pointer, typeVal: cint): poin
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
   let slotval1 = cint(typeVal)
   var virtualReturn = inst.createWindow(slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQWebPage_method_callback_createPlugin(self: pointer, classid: struct_seaqt_string, url: pointer, paramNames: struct_seaqt_array, paramValues: struct_seaqt_array): pointer {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
@@ -1823,7 +1831,7 @@ proc fcQWebPage_method_callback_createPlugin(self: pointer, classid: struct_seaq
   let vclassidx_ret = string.fromBytes(vclassid_ms)
   c_free(vclassid_ms.data)
   let slotval1 = vclassidx_ret
-  let slotval2 = gen_qurl_types.QUrl(h: url)
+  let slotval2 = gen_qurl_types.QUrl(h: url, owned: false)
   var vparamNames_ma = paramNames
   var vparamNamesx_ret = newSeq[string](int(vparamNames_ma.len))
   let vparamNames_outCast = cast[ptr UncheckedArray[struct_seaqt_string]](vparamNames_ma.data)
@@ -1845,19 +1853,22 @@ proc fcQWebPage_method_callback_createPlugin(self: pointer, classid: struct_seaq
   c_free(vparamValues_ma.data)
   let slotval4 = vparamValuesx_ret
   var virtualReturn = inst.createPlugin(slotval1, slotval2, slotval3, slotval4)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQWebPage_method_callback_acceptNavigationRequest(self: pointer, frame: pointer, request: pointer, typeVal: cint): bool {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame)
-  let slotval2 = gen_qnetworkrequest_types.QNetworkRequest(h: request)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: frame, owned: false)
+  let slotval2 = gen_qnetworkrequest_types.QNetworkRequest(h: request, owned: false)
   let slotval3 = cint(typeVal)
   var virtualReturn = inst.acceptNavigationRequest(slotval1, slotval2, slotval3)
   virtualReturn
 
 proc fcQWebPage_method_callback_chooseFile(self: pointer, originatingFrame: pointer, oldFile: struct_seaqt_string): struct_seaqt_string {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame, owned: false)
   let voldFile_ms = oldFile
   let voldFilex_ret = string.fromBytes(voldFile_ms)
   c_free(voldFile_ms.data)
@@ -1869,7 +1880,7 @@ proc fcQWebPage_method_callback_chooseFile(self: pointer, originatingFrame: poin
 
 proc fcQWebPage_method_callback_javaScriptAlert(self: pointer, originatingFrame: pointer, msg: struct_seaqt_string): void {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame, owned: false)
   let vmsg_ms = msg
   let vmsgx_ret = string.fromBytes(vmsg_ms)
   c_free(vmsg_ms.data)
@@ -1878,7 +1889,7 @@ proc fcQWebPage_method_callback_javaScriptAlert(self: pointer, originatingFrame:
 
 proc fcQWebPage_method_callback_javaScriptConfirm(self: pointer, originatingFrame: pointer, msg: struct_seaqt_string): bool {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame)
+  let slotval1 = gen_qwebframe_types.QWebFrame(h: originatingFrame, owned: false)
   let vmsg_ms = msg
   let vmsgx_ret = string.fromBytes(vmsg_ms)
   c_free(vmsg_ms.data)
@@ -1901,7 +1912,7 @@ proc fcQWebPage_method_callback_javaScriptConsoleMessage(self: pointer, message:
 
 proc fcQWebPage_method_callback_userAgentForUrl(self: pointer, url: pointer): struct_seaqt_string {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qurl_types.QUrl(h: url)
+  let slotval1 = gen_qurl_types.QUrl(h: url, owned: false)
   var virtualReturn = inst.userAgentForUrl(slotval1)
   var virtualReturn_copy = if len(virtualReturn) > 0: c_malloc(csize_t(len(virtualReturn))) else: nil
   if len(virtualReturn) > 0: copyMem(virtualReturn_copy, addr virtualReturn[0], csize_t(len(virtualReturn)))
@@ -1909,39 +1920,39 @@ proc fcQWebPage_method_callback_userAgentForUrl(self: pointer, url: pointer): st
 
 proc fcQWebPage_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQWebPage_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQWebPage_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQWebPage_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQWebPage_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQWebPage_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQWebPage](fcQWebPage_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qwebpage_types.QWebPage): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQWebPage_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQWebPage_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qwebpage_types.QWebPage): cint =
   fcQWebPage_protectedbase_senderSignalIndex(self.h)
@@ -2003,7 +2014,7 @@ proc create*(T: type gen_qwebpage_types.QWebPage,
     vtbl[].vtbl.connectNotify = fcQWebPage_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQWebPage_vtable_callback_disconnectNotify
-  let tmp = gen_qwebpage_types.QWebPage(h: fcQWebPage_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qwebpage_types.QWebPage(h: fcQWebPage_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQWebPage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qwebpage_types.QWebPage,
@@ -2058,13 +2069,14 @@ proc create*(T: type gen_qwebpage_types.QWebPage,
     vtbl[].vtbl.connectNotify = fcQWebPage_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQWebPage_vtable_callback_disconnectNotify
-  let tmp = gen_qwebpage_types.QWebPage(h: fcQWebPage_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qwebpage_types.QWebPage(h: fcQWebPage_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQWebPage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQWebPage_mvtbl = cQWebPageVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQWebPage()[])](self.fcQWebPage_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQWebPage_method_callback_metaObject,
   metacast: fcQWebPage_method_callback_metacast,
@@ -2106,8 +2118,6 @@ proc create*(T: type gen_qwebpage_types.QWebPage,
 
 proc staticMetaObject*(_: type gen_qwebpage_types.QWebPage): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebPage_staticMetaObject())
-proc delete*(self: gen_qwebpage_types.QWebPage) =
-  fcQWebPage_delete(self.h)
 proc operatorAssign*(self: gen_qwebpage_types.QWebPageViewportAttributes, fromVal: gen_qwebpage_types.QWebPageViewportAttributes): void =
   fcQWebPageViewportAttributes_operatorAssign(self.h, fromVal.h)
 
@@ -2130,40 +2140,34 @@ proc isValid*(self: gen_qwebpage_types.QWebPageViewportAttributes): bool =
   fcQWebPageViewportAttributes_isValid(self.h)
 
 proc size*(self: gen_qwebpage_types.QWebPageViewportAttributes): gen_qsize_types.QSizeF =
-  gen_qsize_types.QSizeF(h: fcQWebPageViewportAttributes_size(self.h))
+  gen_qsize_types.QSizeF(h: fcQWebPageViewportAttributes_size(self.h), owned: true)
 
 proc create*(T: type gen_qwebpage_types.QWebPageViewportAttributes): gen_qwebpage_types.QWebPageViewportAttributes =
-  let tmp = gen_qwebpage_types.QWebPageViewportAttributes(h: fcQWebPageViewportAttributes_new())
+  let tmp = gen_qwebpage_types.QWebPageViewportAttributes(h: fcQWebPageViewportAttributes_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebpage_types.QWebPageViewportAttributes,
     fromVal: gen_qwebpage_types.QWebPageViewportAttributes): gen_qwebpage_types.QWebPageViewportAttributes =
-  let tmp = gen_qwebpage_types.QWebPageViewportAttributes(h: fcQWebPageViewportAttributes_new2(fromVal.h))
+  let tmp = gen_qwebpage_types.QWebPageViewportAttributes(h: fcQWebPageViewportAttributes_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qwebpage_types.QWebPageViewportAttributes) =
-  fcQWebPageViewportAttributes_delete(self.h)
 proc operatorAssign*(self: gen_qwebpage_types.QWebPageExtensionOption, fromVal: gen_qwebpage_types.QWebPageExtensionOption): void =
   fcQWebPageExtensionOption_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qwebpage_types.QWebPageExtensionOption,
     fromVal: gen_qwebpage_types.QWebPageExtensionOption): gen_qwebpage_types.QWebPageExtensionOption =
-  let tmp = gen_qwebpage_types.QWebPageExtensionOption(h: fcQWebPageExtensionOption_new(fromVal.h))
+  let tmp = gen_qwebpage_types.QWebPageExtensionOption(h: fcQWebPageExtensionOption_new(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qwebpage_types.QWebPageExtensionOption) =
-  fcQWebPageExtensionOption_delete(self.h)
 proc operatorAssign*(self: gen_qwebpage_types.QWebPageExtensionReturn, fromVal: gen_qwebpage_types.QWebPageExtensionReturn): void =
   fcQWebPageExtensionReturn_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qwebpage_types.QWebPageExtensionReturn,
     fromVal: gen_qwebpage_types.QWebPageExtensionReturn): gen_qwebpage_types.QWebPageExtensionReturn =
-  let tmp = gen_qwebpage_types.QWebPageExtensionReturn(h: fcQWebPageExtensionReturn_new(fromVal.h))
+  let tmp = gen_qwebpage_types.QWebPageExtensionReturn(h: fcQWebPageExtensionReturn_new(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qwebpage_types.QWebPageExtensionReturn): gen_qwebpage_types.QWebPageExtensionReturn =
-  let tmp = gen_qwebpage_types.QWebPageExtensionReturn(h: fcQWebPageExtensionReturn_new2())
+  let tmp = gen_qwebpage_types.QWebPageExtensionReturn(h: fcQWebPageExtensionReturn_new2(), owned: true)
   tmp
-proc delete*(self: gen_qwebpage_types.QWebPageExtensionReturn) =
-  fcQWebPageExtensionReturn_delete(self.h)
 proc parentFrame*(self: gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionOption): gen_qwebframe_types.QWebFrame =
-  gen_qwebframe_types.QWebFrame(h: fcQWebPageChooseMultipleFilesExtensionOption_parentFrame(self.h))
+  gen_qwebframe_types.QWebFrame(h: fcQWebPageChooseMultipleFilesExtensionOption_parentFrame(self.h), owned: false)
 
 proc setParentFrame*(self: gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionOption, parentFrame: gen_qwebframe_types.QWebFrame): void =
   fcQWebPageChooseMultipleFilesExtensionOption_setParentFrame(self.h, parentFrame.h)
@@ -2188,10 +2192,8 @@ proc setSuggestedFileNames*(self: gen_qwebpage_types.QWebPageChooseMultipleFiles
   fcQWebPageChooseMultipleFilesExtensionOption_setSuggestedFileNames(self.h, struct_seaqt_array(len: csize_t(len(suggestedFileNames)), data: if len(suggestedFileNames) == 0: nil else: addr(suggestedFileNames_CArray[0])))
 
 proc create*(T: type gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionOption): gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionOption =
-  let tmp = gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionOption(h: fcQWebPageChooseMultipleFilesExtensionOption_new())
+  let tmp = gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionOption(h: fcQWebPageChooseMultipleFilesExtensionOption_new(), owned: true)
   tmp
-proc delete*(self: gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionOption) =
-  fcQWebPageChooseMultipleFilesExtensionOption_delete(self.h)
 proc fileNames*(self: gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionReturn): seq[string] =
   var vfileNames_ma = fcQWebPageChooseMultipleFilesExtensionReturn_fileNames(self.h)
   var vfileNamesx_ret = newSeq[string](int(vfileNames_ma.len))
@@ -2212,18 +2214,16 @@ proc setFileNames*(self: gen_qwebpage_types.QWebPageChooseMultipleFilesExtension
   fcQWebPageChooseMultipleFilesExtensionReturn_setFileNames(self.h, struct_seaqt_array(len: csize_t(len(fileNames)), data: if len(fileNames) == 0: nil else: addr(fileNames_CArray[0])))
 
 proc create*(T: type gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionReturn): gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionReturn =
-  let tmp = gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionReturn(h: fcQWebPageChooseMultipleFilesExtensionReturn_new())
+  let tmp = gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionReturn(h: fcQWebPageChooseMultipleFilesExtensionReturn_new(), owned: true)
   tmp
-proc delete*(self: gen_qwebpage_types.QWebPageChooseMultipleFilesExtensionReturn) =
-  fcQWebPageChooseMultipleFilesExtensionReturn_delete(self.h)
 proc url*(self: gen_qwebpage_types.QWebPageErrorPageExtensionOption): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQWebPageErrorPageExtensionOption_url(self.h))
+  gen_qurl_types.QUrl(h: fcQWebPageErrorPageExtensionOption_url(self.h), owned: true)
 
 proc setUrl*(self: gen_qwebpage_types.QWebPageErrorPageExtensionOption, url: gen_qurl_types.QUrl): void =
   fcQWebPageErrorPageExtensionOption_setUrl(self.h, url.h)
 
 proc frame*(self: gen_qwebpage_types.QWebPageErrorPageExtensionOption): gen_qwebframe_types.QWebFrame =
-  gen_qwebframe_types.QWebFrame(h: fcQWebPageErrorPageExtensionOption_frame(self.h))
+  gen_qwebframe_types.QWebFrame(h: fcQWebPageErrorPageExtensionOption_frame(self.h), owned: false)
 
 proc setFrame*(self: gen_qwebpage_types.QWebPageErrorPageExtensionOption, frame: gen_qwebframe_types.QWebFrame): void =
   fcQWebPageErrorPageExtensionOption_setFrame(self.h, frame.h)
@@ -2254,13 +2254,11 @@ proc operatorAssign*(self: gen_qwebpage_types.QWebPageErrorPageExtensionOption, 
 
 proc create*(T: type gen_qwebpage_types.QWebPageErrorPageExtensionOption,
     fromVal: gen_qwebpage_types.QWebPageErrorPageExtensionOption): gen_qwebpage_types.QWebPageErrorPageExtensionOption =
-  let tmp = gen_qwebpage_types.QWebPageErrorPageExtensionOption(h: fcQWebPageErrorPageExtensionOption_new(fromVal.h))
+  let tmp = gen_qwebpage_types.QWebPageErrorPageExtensionOption(h: fcQWebPageErrorPageExtensionOption_new(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qwebpage_types.QWebPageErrorPageExtensionOption): gen_qwebpage_types.QWebPageErrorPageExtensionOption =
-  let tmp = gen_qwebpage_types.QWebPageErrorPageExtensionOption(h: fcQWebPageErrorPageExtensionOption_new2())
+  let tmp = gen_qwebpage_types.QWebPageErrorPageExtensionOption(h: fcQWebPageErrorPageExtensionOption_new2(), owned: true)
   tmp
-proc delete*(self: gen_qwebpage_types.QWebPageErrorPageExtensionOption) =
-  fcQWebPageErrorPageExtensionOption_delete(self.h)
 proc contentType*(self: gen_qwebpage_types.QWebPageErrorPageExtensionReturn): string =
   let vcontentType_ms = fcQWebPageErrorPageExtensionReturn_contentType(self.h)
   let vcontentTypex_ret = string.fromBytes(vcontentType_ms)
@@ -2280,7 +2278,7 @@ proc setEncoding*(self: gen_qwebpage_types.QWebPageErrorPageExtensionReturn, enc
   fcQWebPageErrorPageExtensionReturn_setEncoding(self.h, struct_seaqt_string(data: if len(encoding) > 0: addr encoding[0] else: nil, len: csize_t(len(encoding))))
 
 proc baseUrl*(self: gen_qwebpage_types.QWebPageErrorPageExtensionReturn): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQWebPageErrorPageExtensionReturn_baseUrl(self.h))
+  gen_qurl_types.QUrl(h: fcQWebPageErrorPageExtensionReturn_baseUrl(self.h), owned: true)
 
 proc setBaseUrl*(self: gen_qwebpage_types.QWebPageErrorPageExtensionReturn, baseUrl: gen_qurl_types.QUrl): void =
   fcQWebPageErrorPageExtensionReturn_setBaseUrl(self.h, baseUrl.h)
@@ -2298,11 +2296,9 @@ proc operatorAssign*(self: gen_qwebpage_types.QWebPageErrorPageExtensionReturn, 
   fcQWebPageErrorPageExtensionReturn_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qwebpage_types.QWebPageErrorPageExtensionReturn): gen_qwebpage_types.QWebPageErrorPageExtensionReturn =
-  let tmp = gen_qwebpage_types.QWebPageErrorPageExtensionReturn(h: fcQWebPageErrorPageExtensionReturn_new())
+  let tmp = gen_qwebpage_types.QWebPageErrorPageExtensionReturn(h: fcQWebPageErrorPageExtensionReturn_new(), owned: true)
   tmp
 proc create*(T: type gen_qwebpage_types.QWebPageErrorPageExtensionReturn,
     fromVal: gen_qwebpage_types.QWebPageErrorPageExtensionReturn): gen_qwebpage_types.QWebPageErrorPageExtensionReturn =
-  let tmp = gen_qwebpage_types.QWebPageErrorPageExtensionReturn(h: fcQWebPageErrorPageExtensionReturn_new2(fromVal.h))
+  let tmp = gen_qwebpage_types.QWebPageErrorPageExtensionReturn(h: fcQWebPageErrorPageExtensionReturn_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qwebpage_types.QWebPageErrorPageExtensionReturn) =
-  fcQWebPageErrorPageExtensionReturn_delete(self.h)

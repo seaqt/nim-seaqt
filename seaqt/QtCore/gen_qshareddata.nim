@@ -41,14 +41,11 @@ type cQSharedData*{.exportc: "QSharedData", incompleteStruct.} = object
 
 proc fcQSharedData_new(): ptr cQSharedData {.importc: "QSharedData_new".}
 proc fcQSharedData_new2(fromVal: pointer): ptr cQSharedData {.importc: "QSharedData_new_from".}
-proc fcQSharedData_delete(self: pointer) {.importc: "QSharedData_delete".}
 
 proc create*(T: type gen_qshareddata_types.QSharedData): gen_qshareddata_types.QSharedData =
-  let tmp = gen_qshareddata_types.QSharedData(h: fcQSharedData_new())
+  let tmp = gen_qshareddata_types.QSharedData(h: fcQSharedData_new(), owned: true)
   tmp
 proc create*(T: type gen_qshareddata_types.QSharedData,
     fromVal: gen_qshareddata_types.QSharedData): gen_qshareddata_types.QSharedData =
-  let tmp = gen_qshareddata_types.QSharedData(h: fcQSharedData_new2(fromVal.h))
+  let tmp = gen_qshareddata_types.QSharedData(h: fcQSharedData_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qshareddata_types.QSharedData) =
-  fcQSharedData_delete(self.h)

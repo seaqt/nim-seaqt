@@ -65,19 +65,17 @@ proc fcQSGOpaqueTextureMaterial_verticalWrapMode(self: pointer): cint {.importc:
 proc fcQSGOpaqueTextureMaterial_setAnisotropyLevel(self: pointer, level: cint): void {.importc: "QSGOpaqueTextureMaterial_setAnisotropyLevel".}
 proc fcQSGOpaqueTextureMaterial_anisotropyLevel(self: pointer): cint {.importc: "QSGOpaqueTextureMaterial_anisotropyLevel".}
 proc fcQSGOpaqueTextureMaterial_new(): ptr cQSGOpaqueTextureMaterial {.importc: "QSGOpaqueTextureMaterial_new".}
-proc fcQSGOpaqueTextureMaterial_delete(self: pointer) {.importc: "QSGOpaqueTextureMaterial_delete".}
 proc fcQSGTextureMaterial_createShader(self: pointer): pointer {.importc: "QSGTextureMaterial_createShader".}
 proc fcQSGTextureMaterial_new(): ptr cQSGTextureMaterial {.importc: "QSGTextureMaterial_new".}
-proc fcQSGTextureMaterial_delete(self: pointer) {.importc: "QSGTextureMaterial_delete".}
 
 proc createShader*(self: gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial): gen_qsgmaterialshader_types.QSGMaterialShader =
-  gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGOpaqueTextureMaterial_createShader(self.h))
+  gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGOpaqueTextureMaterial_createShader(self.h), owned: false)
 
 proc setTexture*(self: gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial, texture: gen_qsgtexture_types.QSGTexture): void =
   fcQSGOpaqueTextureMaterial_setTexture(self.h, texture.h)
 
 proc texture*(self: gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial): gen_qsgtexture_types.QSGTexture =
-  gen_qsgtexture_types.QSGTexture(h: fcQSGOpaqueTextureMaterial_texture(self.h))
+  gen_qsgtexture_types.QSGTexture(h: fcQSGOpaqueTextureMaterial_texture(self.h), owned: false)
 
 proc setMipmapFiltering*(self: gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial, filteringType: cint): void =
   fcQSGOpaqueTextureMaterial_setMipmapFiltering(self.h, cint(filteringType))
@@ -110,15 +108,11 @@ proc anisotropyLevel*(self: gen_qsgtexturematerial_types.QSGOpaqueTextureMateria
   cint(fcQSGOpaqueTextureMaterial_anisotropyLevel(self.h))
 
 proc create*(T: type gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial): gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial =
-  let tmp = gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial(h: fcQSGOpaqueTextureMaterial_new())
+  let tmp = gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial(h: fcQSGOpaqueTextureMaterial_new(), owned: true)
   tmp
-proc delete*(self: gen_qsgtexturematerial_types.QSGOpaqueTextureMaterial) =
-  fcQSGOpaqueTextureMaterial_delete(self.h)
 proc createShader*(self: gen_qsgtexturematerial_types.QSGTextureMaterial): gen_qsgmaterialshader_types.QSGMaterialShader =
-  gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGTextureMaterial_createShader(self.h))
+  gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGTextureMaterial_createShader(self.h), owned: false)
 
 proc create*(T: type gen_qsgtexturematerial_types.QSGTextureMaterial): gen_qsgtexturematerial_types.QSGTextureMaterial =
-  let tmp = gen_qsgtexturematerial_types.QSGTextureMaterial(h: fcQSGTextureMaterial_new())
+  let tmp = gen_qsgtexturematerial_types.QSGTextureMaterial(h: fcQSGTextureMaterial_new(), owned: true)
   tmp
-proc delete*(self: gen_qsgtexturematerial_types.QSGTextureMaterial) =
-  fcQSGTextureMaterial_delete(self.h)

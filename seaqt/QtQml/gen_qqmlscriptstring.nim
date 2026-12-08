@@ -50,7 +50,6 @@ proc fcQQmlScriptString_numberLiteral(self: pointer, ok: ptr bool): float64 {.im
 proc fcQQmlScriptString_booleanLiteral(self: pointer, ok: ptr bool): bool {.importc: "QQmlScriptString_booleanLiteral".}
 proc fcQQmlScriptString_new(): ptr cQQmlScriptString {.importc: "QQmlScriptString_new".}
 proc fcQQmlScriptString_new2(fromVal: pointer): ptr cQQmlScriptString {.importc: "QQmlScriptString_new_from".}
-proc fcQQmlScriptString_delete(self: pointer) {.importc: "QQmlScriptString_delete".}
 
 proc operatorAssign*(self: gen_qqmlscriptstring_types.QQmlScriptString, fromVal: gen_qqmlscriptstring_types.QQmlScriptString): void =
   fcQQmlScriptString_operatorAssign(self.h, fromVal.h)
@@ -83,11 +82,9 @@ proc booleanLiteral*(self: gen_qqmlscriptstring_types.QQmlScriptString, ok: ptr 
   fcQQmlScriptString_booleanLiteral(self.h, ok)
 
 proc create*(T: type gen_qqmlscriptstring_types.QQmlScriptString): gen_qqmlscriptstring_types.QQmlScriptString =
-  let tmp = gen_qqmlscriptstring_types.QQmlScriptString(h: fcQQmlScriptString_new())
+  let tmp = gen_qqmlscriptstring_types.QQmlScriptString(h: fcQQmlScriptString_new(), owned: true)
   tmp
 proc create*(T: type gen_qqmlscriptstring_types.QQmlScriptString,
     fromVal: gen_qqmlscriptstring_types.QQmlScriptString): gen_qqmlscriptstring_types.QQmlScriptString =
-  let tmp = gen_qqmlscriptstring_types.QQmlScriptString(h: fcQQmlScriptString_new2(fromVal.h))
+  let tmp = gen_qqmlscriptstring_types.QQmlScriptString(h: fcQQmlScriptString_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qqmlscriptstring_types.QQmlScriptString) =
-  fcQQmlScriptString_delete(self.h)

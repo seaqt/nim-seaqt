@@ -76,13 +76,12 @@ proc fcQFileIconProvider_virtualbase_iconType(self: pointer, typeVal: cint): poi
 proc fcQFileIconProvider_virtualbase_iconInfo(self: pointer, info: pointer): pointer {.importc: "QFileIconProvider_virtualbase_icon_info".}
 proc fcQFileIconProvider_virtualbase_typeX(self: pointer, info: pointer): struct_seaqt_string {.importc: "QFileIconProvider_virtualbase_type".}
 proc fcQFileIconProvider_new(vtbl: pointer, vdata: csize_t): ptr cQFileIconProvider {.importc: "QFileIconProvider_new".}
-proc fcQFileIconProvider_delete(self: pointer) {.importc: "QFileIconProvider_delete".}
 
 proc icon*(self: gen_qfileiconprovider_types.QFileIconProvider, typeVal: cint): gen_qicon_types.QIcon =
-  gen_qicon_types.QIcon(h: fcQFileIconProvider_iconType(self.h, cint(typeVal)))
+  gen_qicon_types.QIcon(h: fcQFileIconProvider_iconType(self.h, cint(typeVal)), owned: true)
 
 proc icon*(self: gen_qfileiconprovider_types.QFileIconProvider, info: gen_qfileinfo_types.QFileInfo): gen_qicon_types.QIcon =
-  gen_qicon_types.QIcon(h: fcQFileIconProvider_iconInfo(self.h, info.h))
+  gen_qicon_types.QIcon(h: fcQFileIconProvider_iconInfo(self.h, info.h), owned: true)
 
 proc typeX*(self: gen_qfileiconprovider_types.QFileIconProvider, info: gen_qfileinfo_types.QFileInfo): string =
   let v_ms = fcQFileIconProvider_typeX(self.h, info.h)
@@ -99,17 +98,18 @@ proc options*(self: gen_qfileiconprovider_types.QFileIconProvider): cint =
 type QFileIconProvidericonTypeProc* = proc(self: QFileIconProvider, typeVal: cint): gen_qicon_types.QIcon {.raises: [], gcsafe.}
 type QFileIconProvidericonInfoProc* = proc(self: QFileIconProvider, info: gen_qfileinfo_types.QFileInfo): gen_qicon_types.QIcon {.raises: [], gcsafe.}
 type QFileIconProvidertypeXProc* = proc(self: QFileIconProvider, info: gen_qfileinfo_types.QFileInfo): string {.raises: [], gcsafe.}
-type QFileIconProviderVTable* = object
+
+type QFileIconProviderVTable* {.inheritable, pure.} = object
   vtbl: cQFileIconProviderVTable
   iconType*: QFileIconProvidericonTypeProc
   iconInfo*: QFileIconProvidericonInfoProc
   typeX*: QFileIconProvidertypeXProc
 
 proc QFileIconProvidericon*(self: gen_qfileiconprovider_types.QFileIconProvider, typeVal: cint): gen_qicon_types.QIcon =
-  gen_qicon_types.QIcon(h: fcQFileIconProvider_virtualbase_iconType(self.h, cint(typeVal)))
+  gen_qicon_types.QIcon(h: fcQFileIconProvider_virtualbase_iconType(self.h, cint(typeVal)), owned: true)
 
 proc QFileIconProvidericon*(self: gen_qfileiconprovider_types.QFileIconProvider, info: gen_qfileinfo_types.QFileInfo): gen_qicon_types.QIcon =
-  gen_qicon_types.QIcon(h: fcQFileIconProvider_virtualbase_iconInfo(self.h, info.h))
+  gen_qicon_types.QIcon(h: fcQFileIconProvider_virtualbase_iconInfo(self.h, info.h), owned: true)
 
 proc QFileIconProvidertypeX*(self: gen_qfileiconprovider_types.QFileIconProvider, info: gen_qfileinfo_types.QFileInfo): string =
   let v_ms = fcQFileIconProvider_virtualbase_typeX(self.h, info.h)
@@ -123,19 +123,25 @@ proc fcQFileIconProvider_vtable_callback_iconType(self: pointer, typeVal: cint):
   let self = QFileIconProvider(h: self)
   let slotval1 = cint(typeVal)
   var virtualReturn = vtbl[].iconType(self, slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQFileIconProvider_vtable_callback_iconInfo(self: pointer, info: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QFileIconProviderVTable](fcQFileIconProvider_vdata(self)[])
   let self = QFileIconProvider(h: self)
-  let slotval1 = gen_qfileinfo_types.QFileInfo(h: info)
+  let slotval1 = gen_qfileinfo_types.QFileInfo(h: info, owned: false)
   var virtualReturn = vtbl[].iconInfo(self, slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQFileIconProvider_vtable_callback_typeX(self: pointer, info: pointer): struct_seaqt_string {.cdecl.} =
   let vtbl = cast[ptr QFileIconProviderVTable](fcQFileIconProvider_vdata(self)[])
   let self = QFileIconProvider(h: self)
-  let slotval1 = gen_qfileinfo_types.QFileInfo(h: info)
+  let slotval1 = gen_qfileinfo_types.QFileInfo(h: info, owned: false)
   var virtualReturn = vtbl[].typeX(self, slotval1)
   var virtualReturn_copy = if len(virtualReturn) > 0: c_malloc(csize_t(len(virtualReturn))) else: nil
   if len(virtualReturn) > 0: copyMem(virtualReturn_copy, addr virtualReturn[0], csize_t(len(virtualReturn)))
@@ -155,17 +161,23 @@ proc fcQFileIconProvider_method_callback_iconType(self: pointer, typeVal: cint):
   let inst = cast[VirtualQFileIconProvider](fcQFileIconProvider_vdata(self)[])
   let slotval1 = cint(typeVal)
   var virtualReturn = inst.icon(slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQFileIconProvider_method_callback_iconInfo(self: pointer, info: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQFileIconProvider](fcQFileIconProvider_vdata(self)[])
-  let slotval1 = gen_qfileinfo_types.QFileInfo(h: info)
+  let slotval1 = gen_qfileinfo_types.QFileInfo(h: info, owned: false)
   var virtualReturn = inst.icon(slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQFileIconProvider_method_callback_typeX(self: pointer, info: pointer): struct_seaqt_string {.cdecl.} =
   let inst = cast[VirtualQFileIconProvider](fcQFileIconProvider_vdata(self)[])
-  let slotval1 = gen_qfileinfo_types.QFileInfo(h: info)
+  let slotval1 = gen_qfileinfo_types.QFileInfo(h: info, owned: false)
   var virtualReturn = inst.typeX(slotval1)
   var virtualReturn_copy = if len(virtualReturn) > 0: c_malloc(csize_t(len(virtualReturn))) else: nil
   if len(virtualReturn) > 0: copyMem(virtualReturn_copy, addr virtualReturn[0], csize_t(len(virtualReturn)))
@@ -185,13 +197,14 @@ proc create*(T: type gen_qfileiconprovider_types.QFileIconProvider,
     vtbl[].vtbl.iconInfo = fcQFileIconProvider_vtable_callback_iconInfo
   if not isNil(vtbl[].typeX):
     vtbl[].vtbl.typeX = fcQFileIconProvider_vtable_callback_typeX
-  let tmp = gen_qfileiconprovider_types.QFileIconProvider(h: fcQFileIconProvider_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qfileiconprovider_types.QFileIconProvider(h: fcQFileIconProvider_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQFileIconProvider_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQFileIconProvider_mvtbl = cQFileIconProviderVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQFileIconProvider()[])](self.fcQFileIconProvider_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   iconType: fcQFileIconProvider_method_callback_iconType,
   iconInfo: fcQFileIconProvider_method_callback_iconInfo,
@@ -204,5 +217,3 @@ proc create*(T: type gen_qfileiconprovider_types.QFileIconProvider,
   fcQFileIconProvider_vdata(inst[].h)[] = addr inst[]
   inst[].owned = true
 
-proc delete*(self: gen_qfileiconprovider_types.QFileIconProvider) =
-  fcQFileIconProvider_delete(self.h)

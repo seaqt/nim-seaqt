@@ -122,7 +122,6 @@ proc fcQSurfaceFormat_new(): ptr cQSurfaceFormat {.importc: "QSurfaceFormat_new"
 proc fcQSurfaceFormat_new2(options: cint): ptr cQSurfaceFormat {.importc: "QSurfaceFormat_new_options".}
 proc fcQSurfaceFormat_new3(fromVal: pointer): ptr cQSurfaceFormat {.importc: "QSurfaceFormat_new_from".}
 proc fcQSurfaceFormat_staticMetaObject(): pointer {.importc: "QSurfaceFormat_staticMetaObject".}
-proc fcQSurfaceFormat_delete(self: pointer) {.importc: "QSurfaceFormat_delete".}
 
 proc operatorAssign*(self: gen_qsurfaceformat_types.QSurfaceFormat, fromVal: gen_qsurfaceformat_types.QSurfaceFormat): void =
   fcQSurfaceFormat_operatorAssign(self.h, fromVal.h)
@@ -257,23 +256,21 @@ proc setDefaultFormat*(_: type gen_qsurfaceformat_types.QSurfaceFormat, format: 
   fcQSurfaceFormat_setDefaultFormat(format.h)
 
 proc defaultFormat*(_: type gen_qsurfaceformat_types.QSurfaceFormat): gen_qsurfaceformat_types.QSurfaceFormat =
-  gen_qsurfaceformat_types.QSurfaceFormat(h: fcQSurfaceFormat_defaultFormat())
+  gen_qsurfaceformat_types.QSurfaceFormat(h: fcQSurfaceFormat_defaultFormat(), owned: true)
 
 proc setOption*(self: gen_qsurfaceformat_types.QSurfaceFormat, option: cint, on: bool): void =
   fcQSurfaceFormat_setOptionOptionOn(self.h, cint(option), on)
 
 proc create*(T: type gen_qsurfaceformat_types.QSurfaceFormat): gen_qsurfaceformat_types.QSurfaceFormat =
-  let tmp = gen_qsurfaceformat_types.QSurfaceFormat(h: fcQSurfaceFormat_new())
+  let tmp = gen_qsurfaceformat_types.QSurfaceFormat(h: fcQSurfaceFormat_new(), owned: true)
   tmp
 proc create*(T: type gen_qsurfaceformat_types.QSurfaceFormat,
     options: cint): gen_qsurfaceformat_types.QSurfaceFormat =
-  let tmp = gen_qsurfaceformat_types.QSurfaceFormat(h: fcQSurfaceFormat_new2(cint(options)))
+  let tmp = gen_qsurfaceformat_types.QSurfaceFormat(h: fcQSurfaceFormat_new2(cint(options)), owned: true)
   tmp
 proc create*(T: type gen_qsurfaceformat_types.QSurfaceFormat,
     fromVal: gen_qsurfaceformat_types.QSurfaceFormat): gen_qsurfaceformat_types.QSurfaceFormat =
-  let tmp = gen_qsurfaceformat_types.QSurfaceFormat(h: fcQSurfaceFormat_new3(fromVal.h))
+  let tmp = gen_qsurfaceformat_types.QSurfaceFormat(h: fcQSurfaceFormat_new3(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qsurfaceformat_types.QSurfaceFormat): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQSurfaceFormat_staticMetaObject())
-proc delete*(self: gen_qsurfaceformat_types.QSurfaceFormat) =
-  fcQSurfaceFormat_delete(self.h)

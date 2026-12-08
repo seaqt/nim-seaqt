@@ -60,7 +60,6 @@ proc fcQCameraViewfinderSettings_setPixelAspectRatioRatio(self: pointer, ratio: 
 proc fcQCameraViewfinderSettings_setPixelAspectRatioHorizontalVertical(self: pointer, horizontal: cint, vertical: cint): void {.importc: "QCameraViewfinderSettings_setPixelAspectRatio_horizontal_vertical".}
 proc fcQCameraViewfinderSettings_new(): ptr cQCameraViewfinderSettings {.importc: "QCameraViewfinderSettings_new".}
 proc fcQCameraViewfinderSettings_new2(fromVal: pointer): ptr cQCameraViewfinderSettings {.importc: "QCameraViewfinderSettings_new_from".}
-proc fcQCameraViewfinderSettings_delete(self: pointer) {.importc: "QCameraViewfinderSettings_delete".}
 
 proc operatorAssign*(self: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings, fromVal: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings): void =
   fcQCameraViewfinderSettings_operatorAssign(self.h, fromVal.h)
@@ -72,7 +71,7 @@ proc isNull*(self: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings
   fcQCameraViewfinderSettings_isNull(self.h)
 
 proc resolution*(self: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQCameraViewfinderSettings_resolution(self.h))
+  gen_qsize_types.QSize(h: fcQCameraViewfinderSettings_resolution(self.h), owned: true)
 
 proc setResolution*(self: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings, resolution: gen_qsize_types.QSize): void =
   fcQCameraViewfinderSettings_setResolutionResolution(self.h, resolution.h)
@@ -99,7 +98,7 @@ proc setPixelFormat*(self: gen_qcameraviewfindersettings_types.QCameraViewfinder
   fcQCameraViewfinderSettings_setPixelFormat(self.h, cint(format))
 
 proc pixelAspectRatio*(self: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQCameraViewfinderSettings_pixelAspectRatio(self.h))
+  gen_qsize_types.QSize(h: fcQCameraViewfinderSettings_pixelAspectRatio(self.h), owned: true)
 
 proc setPixelAspectRatio*(self: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings, ratio: gen_qsize_types.QSize): void =
   fcQCameraViewfinderSettings_setPixelAspectRatioRatio(self.h, ratio.h)
@@ -108,11 +107,9 @@ proc setPixelAspectRatio*(self: gen_qcameraviewfindersettings_types.QCameraViewf
   fcQCameraViewfinderSettings_setPixelAspectRatioHorizontalVertical(self.h, horizontal, vertical)
 
 proc create*(T: type gen_qcameraviewfindersettings_types.QCameraViewfinderSettings): gen_qcameraviewfindersettings_types.QCameraViewfinderSettings =
-  let tmp = gen_qcameraviewfindersettings_types.QCameraViewfinderSettings(h: fcQCameraViewfinderSettings_new())
+  let tmp = gen_qcameraviewfindersettings_types.QCameraViewfinderSettings(h: fcQCameraViewfinderSettings_new(), owned: true)
   tmp
 proc create*(T: type gen_qcameraviewfindersettings_types.QCameraViewfinderSettings,
     fromVal: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings): gen_qcameraviewfindersettings_types.QCameraViewfinderSettings =
-  let tmp = gen_qcameraviewfindersettings_types.QCameraViewfinderSettings(h: fcQCameraViewfinderSettings_new2(fromVal.h))
+  let tmp = gen_qcameraviewfindersettings_types.QCameraViewfinderSettings(h: fcQCameraViewfinderSettings_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qcameraviewfindersettings_types.QCameraViewfinderSettings) =
-  fcQCameraViewfinderSettings_delete(self.h)

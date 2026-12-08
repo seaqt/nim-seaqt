@@ -110,7 +110,6 @@ proc fcQJSValue_new5(value: float64): ptr cQJSValue {.importc: "QJSValue_new_dou
 proc fcQJSValue_new6(value: struct_seaqt_string): ptr cQJSValue {.importc: "QJSValue_new_QString".}
 proc fcQJSValue_new7(str: cstring): ptr cQJSValue {.importc: "QJSValue_new_char".}
 proc fcQJSValue_new8(value: cint): ptr cQJSValue {.importc: "QJSValue_new_QJSValue_SpecialValue".}
-proc fcQJSValue_delete(self: pointer) {.importc: "QJSValue_delete".}
 
 proc isBool*(self: gen_qjsvalue_types.QJSValue): bool =
   fcQJSValue_isBool(self.h)
@@ -170,22 +169,22 @@ proc toBool*(self: gen_qjsvalue_types.QJSValue): bool =
   fcQJSValue_toBool(self.h)
 
 proc toVariant*(self: gen_qjsvalue_types.QJSValue): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQJSValue_toVariant(self.h))
+  gen_qvariant_types.QVariant(h: fcQJSValue_toVariant(self.h), owned: true)
 
 proc toQObject*(self: gen_qjsvalue_types.QJSValue): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQJSValue_toQObject(self.h))
+  gen_qobject_types.QObject(h: fcQJSValue_toQObject(self.h), owned: false)
 
 proc toQMetaObject*(self: gen_qjsvalue_types.QJSValue): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQJSValue_toQMetaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQJSValue_toQMetaObject(self.h), owned: false)
 
 proc toDateTime*(self: gen_qjsvalue_types.QJSValue): gen_qdatetime_types.QDateTime =
-  gen_qdatetime_types.QDateTime(h: fcQJSValue_toDateTime(self.h))
+  gen_qdatetime_types.QDateTime(h: fcQJSValue_toDateTime(self.h), owned: true)
 
 proc prototype*(self: gen_qjsvalue_types.QJSValue): gen_qjsvalue_types.QJSValue =
-  gen_qjsvalue_types.QJSValue(h: fcQJSValue_prototype(self.h))
+  gen_qjsvalue_types.QJSValue(h: fcQJSValue_prototype(self.h), owned: true)
 
 proc property*(self: gen_qjsvalue_types.QJSValue, name: openArray[char]): gen_qjsvalue_types.QJSValue =
-  gen_qjsvalue_types.QJSValue(h: fcQJSValue_propertyName(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  gen_qjsvalue_types.QJSValue(h: fcQJSValue_propertyName(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
 
 proc hasProperty*(self: gen_qjsvalue_types.QJSValue, name: openArray[char]): bool =
   fcQJSValue_hasProperty(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
@@ -194,7 +193,7 @@ proc hasOwnProperty*(self: gen_qjsvalue_types.QJSValue, name: openArray[char]): 
   fcQJSValue_hasOwnProperty(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
 
 proc property*(self: gen_qjsvalue_types.QJSValue, arrayIndex: cuint): gen_qjsvalue_types.QJSValue =
-  gen_qjsvalue_types.QJSValue(h: fcQJSValue_propertyArrayIndex(self.h, arrayIndex))
+  gen_qjsvalue_types.QJSValue(h: fcQJSValue_propertyArrayIndex(self.h, arrayIndex), owned: true)
 
 proc deleteProperty*(self: gen_qjsvalue_types.QJSValue, name: openArray[char]): bool =
   fcQJSValue_deleteProperty(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
@@ -203,61 +202,59 @@ proc isCallable*(self: gen_qjsvalue_types.QJSValue): bool =
   fcQJSValue_isCallable(self.h)
 
 proc call*(self: gen_qjsvalue_types.QJSValue): gen_qjsvalue_types.QJSValue =
-  gen_qjsvalue_types.QJSValue(h: fcQJSValue_call(self.h))
+  gen_qjsvalue_types.QJSValue(h: fcQJSValue_call(self.h), owned: true)
 
 proc callAsConstructor*(self: gen_qjsvalue_types.QJSValue): gen_qjsvalue_types.QJSValue =
-  gen_qjsvalue_types.QJSValue(h: fcQJSValue_callAsConstructor(self.h))
+  gen_qjsvalue_types.QJSValue(h: fcQJSValue_callAsConstructor(self.h), owned: true)
 
 proc errorType*(self: gen_qjsvalue_types.QJSValue): cint =
   cint(fcQJSValue_errorType(self.h))
 
 proc engine*(self: gen_qjsvalue_types.QJSValue): gen_qjsengine_types.QJSEngine =
-  gen_qjsengine_types.QJSEngine(h: fcQJSValue_engine(self.h))
+  gen_qjsengine_types.QJSEngine(h: fcQJSValue_engine(self.h), owned: false)
 
 proc call*(self: gen_qjsvalue_types.QJSValue, args: openArray[gen_qjsvalue_types.QJSValue]): gen_qjsvalue_types.QJSValue =
   var args_CArray = newSeq[pointer](len(args))
   for i in 0..<len(args):
     args_CArray[i] = args[i].h
 
-  gen_qjsvalue_types.QJSValue(h: fcQJSValue_callArgs(self.h, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))))
+  gen_qjsvalue_types.QJSValue(h: fcQJSValue_callArgs(self.h, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))), owned: true)
 
 proc callAsConstructor*(self: gen_qjsvalue_types.QJSValue, args: openArray[gen_qjsvalue_types.QJSValue]): gen_qjsvalue_types.QJSValue =
   var args_CArray = newSeq[pointer](len(args))
   for i in 0..<len(args):
     args_CArray[i] = args[i].h
 
-  gen_qjsvalue_types.QJSValue(h: fcQJSValue_callAsConstructorArgs(self.h, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))))
+  gen_qjsvalue_types.QJSValue(h: fcQJSValue_callAsConstructorArgs(self.h, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))), owned: true)
 
 proc create*(T: type gen_qjsvalue_types.QJSValue): gen_qjsvalue_types.QJSValue =
-  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new())
+  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new(), owned: true)
   tmp
 proc create*(T: type gen_qjsvalue_types.QJSValue,
     value: bool): gen_qjsvalue_types.QJSValue =
-  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new2(value))
+  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new2(value), owned: true)
   tmp
 proc create*(T: type gen_qjsvalue_types.QJSValue,
     value: cint): gen_qjsvalue_types.QJSValue =
-  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new3(value))
+  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new3(value), owned: true)
   tmp
 proc create*(T: type gen_qjsvalue_types.QJSValue,
     value: cuint): gen_qjsvalue_types.QJSValue =
-  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new4(value))
+  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new4(value), owned: true)
   tmp
 proc create*(T: type gen_qjsvalue_types.QJSValue,
     value: float64): gen_qjsvalue_types.QJSValue =
-  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new5(value))
+  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new5(value), owned: true)
   tmp
 proc create*(T: type gen_qjsvalue_types.QJSValue,
     value: openArray[char]): gen_qjsvalue_types.QJSValue =
-  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new6(struct_seaqt_string(data: if len(value) > 0: addr value[0] else: nil, len: csize_t(len(value)))))
+  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new6(struct_seaqt_string(data: if len(value) > 0: addr value[0] else: nil, len: csize_t(len(value)))), owned: true)
   tmp
 proc create*(T: type gen_qjsvalue_types.QJSValue,
     str: cstring): gen_qjsvalue_types.QJSValue =
-  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new7(str))
+  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new7(str), owned: true)
   tmp
 proc create2*(T: type gen_qjsvalue_types.QJSValue,
     value: cint): gen_qjsvalue_types.QJSValue =
-  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new8(cint(value)))
+  let tmp = gen_qjsvalue_types.QJSValue(h: fcQJSValue_new8(cint(value)), owned: true)
   tmp
-proc delete*(self: gen_qjsvalue_types.QJSValue) =
-  fcQJSValue_delete(self.h)

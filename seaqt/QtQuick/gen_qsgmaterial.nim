@@ -57,10 +57,9 @@ proc fcQSGMaterial_createShader(self: pointer): pointer {.importc: "QSGMaterial_
 proc fcQSGMaterial_flags(self: pointer): cint {.importc: "QSGMaterial_flags".}
 proc fcQSGMaterial_setFlagFlags(self: pointer, flags: cint): void {.importc: "QSGMaterial_setFlag_flags".}
 proc fcQSGMaterial_setFlagFlagsOn(self: pointer, flags: cint, on: bool): void {.importc: "QSGMaterial_setFlag_flags_on".}
-proc fcQSGMaterial_delete(self: pointer) {.importc: "QSGMaterial_delete".}
 
 proc createShader*(self: gen_qsgmaterial_types.QSGMaterial): gen_qsgmaterialshader_types.QSGMaterialShader =
-  gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGMaterial_createShader(self.h))
+  gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGMaterial_createShader(self.h), owned: false)
 
 proc flags*(self: gen_qsgmaterial_types.QSGMaterial): cint =
   cint(fcQSGMaterial_flags(self.h))
@@ -71,5 +70,3 @@ proc setFlag*(self: gen_qsgmaterial_types.QSGMaterial, flags: cint): void =
 proc setFlag*(self: gen_qsgmaterial_types.QSGMaterial, flags: cint, on: bool): void =
   fcQSGMaterial_setFlagFlagsOn(self.h, cint(flags), on)
 
-proc delete*(self: gen_qsgmaterial_types.QSGMaterial) =
-  fcQSGMaterial_delete(self.h)

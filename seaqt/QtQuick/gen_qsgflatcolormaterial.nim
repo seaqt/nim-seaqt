@@ -54,19 +54,16 @@ proc fcQSGFlatColorMaterial_createShader(self: pointer): pointer {.importc: "QSG
 proc fcQSGFlatColorMaterial_setColor(self: pointer, color: pointer): void {.importc: "QSGFlatColorMaterial_setColor".}
 proc fcQSGFlatColorMaterial_color(self: pointer): pointer {.importc: "QSGFlatColorMaterial_color".}
 proc fcQSGFlatColorMaterial_new(): ptr cQSGFlatColorMaterial {.importc: "QSGFlatColorMaterial_new".}
-proc fcQSGFlatColorMaterial_delete(self: pointer) {.importc: "QSGFlatColorMaterial_delete".}
 
 proc createShader*(self: gen_qsgflatcolormaterial_types.QSGFlatColorMaterial): gen_qsgmaterialshader_types.QSGMaterialShader =
-  gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGFlatColorMaterial_createShader(self.h))
+  gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGFlatColorMaterial_createShader(self.h), owned: false)
 
 proc setColor*(self: gen_qsgflatcolormaterial_types.QSGFlatColorMaterial, color: gen_qcolor_types.QColor): void =
   fcQSGFlatColorMaterial_setColor(self.h, color.h)
 
 proc color*(self: gen_qsgflatcolormaterial_types.QSGFlatColorMaterial): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQSGFlatColorMaterial_color(self.h))
+  gen_qcolor_types.QColor(h: fcQSGFlatColorMaterial_color(self.h), owned: false)
 
 proc create*(T: type gen_qsgflatcolormaterial_types.QSGFlatColorMaterial): gen_qsgflatcolormaterial_types.QSGFlatColorMaterial =
-  let tmp = gen_qsgflatcolormaterial_types.QSGFlatColorMaterial(h: fcQSGFlatColorMaterial_new())
+  let tmp = gen_qsgflatcolormaterial_types.QSGFlatColorMaterial(h: fcQSGFlatColorMaterial_new(), owned: true)
   tmp
-proc delete*(self: gen_qsgflatcolormaterial_types.QSGFlatColorMaterial) =
-  fcQSGFlatColorMaterial_delete(self.h)
