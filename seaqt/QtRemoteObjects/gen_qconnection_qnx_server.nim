@@ -100,10 +100,9 @@ proc fcQQnxNativeServer_protectedbase_isSignalConnected(self: pointer, signal: p
 proc fcQQnxNativeServer_new(vtbl: pointer, vdata: csize_t): ptr cQQnxNativeServer {.importc: "QQnxNativeServer_new".}
 proc fcQQnxNativeServer_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQQnxNativeServer {.importc: "QQnxNativeServer_new_parent".}
 proc fcQQnxNativeServer_staticMetaObject(): pointer {.importc: "QQnxNativeServer_staticMetaObject".}
-proc fcQQnxNativeServer_delete(self: pointer) {.importc: "QQnxNativeServer_delete".}
 
 proc metaObject*(self: gen_qconnection_qnx_server_types.QQnxNativeServer): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQQnxNativeServer_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQQnxNativeServer_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qconnection_qnx_server_types.QQnxNativeServer, param1: cstring): pointer =
   fcQQnxNativeServer_metacast(self.h, param1)
@@ -184,7 +183,8 @@ type QQnxNativeServerchildEventProc* = proc(self: QQnxNativeServer, event: gen_q
 type QQnxNativeServercustomEventProc* = proc(self: QQnxNativeServer, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QQnxNativeServerconnectNotifyProc* = proc(self: QQnxNativeServer, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QQnxNativeServerdisconnectNotifyProc* = proc(self: QQnxNativeServer, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QQnxNativeServerVTable* = object
+
+type QQnxNativeServerVTable* {.inheritable, pure.} = object
   vtbl: cQQnxNativeServerVTable
   metaObject*: QQnxNativeServermetaObjectProc
   metacast*: QQnxNativeServermetacastProc
@@ -198,7 +198,7 @@ type QQnxNativeServerVTable* = object
   disconnectNotify*: QQnxNativeServerdisconnectNotifyProc
 
 proc QQnxNativeServermetaObject*(self: gen_qconnection_qnx_server_types.QQnxNativeServer): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQQnxNativeServer_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQQnxNativeServer_virtualbase_metaObject(self.h), owned: false)
 
 proc QQnxNativeServermetacast*(self: gen_qconnection_qnx_server_types.QQnxNativeServer, param1: cstring): pointer =
   fcQQnxNativeServer_virtualbase_metacast(self.h, param1)
@@ -232,7 +232,10 @@ proc fcQQnxNativeServer_vtable_callback_metaObject(self: pointer): pointer {.cde
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
   let self = QQnxNativeServer(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQnxNativeServer_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
@@ -253,46 +256,46 @@ proc fcQQnxNativeServer_vtable_callback_metacall(self: pointer, param1: cint, pa
 proc fcQQnxNativeServer_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
   let self = QQnxNativeServer(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQQnxNativeServer_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
   let self = QQnxNativeServer(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQQnxNativeServer_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
   let self = QQnxNativeServer(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQQnxNativeServer_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
   let self = QQnxNativeServer(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQQnxNativeServer_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
   let self = QQnxNativeServer(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQQnxNativeServer_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
   let self = QQnxNativeServer(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQQnxNativeServer_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQnxNativeServerVTable](fcQQnxNativeServer_vdata(self)[])
   let self = QQnxNativeServer(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQQnxNativeServer* {.inheritable.} = ref object of QQnxNativeServer
@@ -322,7 +325,10 @@ method disconnectNotify*(self: VirtualQQnxNativeServer, signal: gen_qmetaobject_
 proc fcQQnxNativeServer_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQnxNativeServer_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
@@ -340,45 +346,45 @@ proc fcQQnxNativeServer_method_callback_metacall(self: pointer, param1: cint, pa
 
 proc fcQQnxNativeServer_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQQnxNativeServer_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQQnxNativeServer_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQQnxNativeServer_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQQnxNativeServer_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQQnxNativeServer_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQQnxNativeServer_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQnxNativeServer](fcQQnxNativeServer_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qconnection_qnx_server_types.QQnxNativeServer): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQQnxNativeServer_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQQnxNativeServer_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qconnection_qnx_server_types.QQnxNativeServer): cint =
   fcQQnxNativeServer_protectedbase_senderSignalIndex(self.h)
@@ -416,7 +422,7 @@ proc create*(T: type gen_qconnection_qnx_server_types.QQnxNativeServer,
     vtbl[].vtbl.connectNotify = fcQQnxNativeServer_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQQnxNativeServer_vtable_callback_disconnectNotify
-  let tmp = gen_qconnection_qnx_server_types.QQnxNativeServer(h: fcQQnxNativeServer_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qconnection_qnx_server_types.QQnxNativeServer(h: fcQQnxNativeServer_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQQnxNativeServer_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qconnection_qnx_server_types.QQnxNativeServer,
@@ -447,13 +453,14 @@ proc create*(T: type gen_qconnection_qnx_server_types.QQnxNativeServer,
     vtbl[].vtbl.connectNotify = fcQQnxNativeServer_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQQnxNativeServer_vtable_callback_disconnectNotify
-  let tmp = gen_qconnection_qnx_server_types.QQnxNativeServer(h: fcQQnxNativeServer_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qconnection_qnx_server_types.QQnxNativeServer(h: fcQQnxNativeServer_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQQnxNativeServer_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQQnxNativeServer_mvtbl = cQQnxNativeServerVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQQnxNativeServer()[])](self.fcQQnxNativeServer_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQQnxNativeServer_method_callback_metaObject,
   metacast: fcQQnxNativeServer_method_callback_metacast,
@@ -483,5 +490,3 @@ proc create*(T: type gen_qconnection_qnx_server_types.QQnxNativeServer,
 
 proc staticMetaObject*(_: type gen_qconnection_qnx_server_types.QQnxNativeServer): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQQnxNativeServer_staticMetaObject())
-proc delete*(self: gen_qconnection_qnx_server_types.QQnxNativeServer) =
-  fcQQnxNativeServer_delete(self.h)

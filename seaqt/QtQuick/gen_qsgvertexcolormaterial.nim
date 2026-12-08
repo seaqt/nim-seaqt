@@ -47,10 +47,7 @@ export
 type cQSGVertexColorMaterial*{.exportc: "QSGVertexColorMaterial", incompleteStruct.} = object
 
 proc fcQSGVertexColorMaterial_new(): ptr cQSGVertexColorMaterial {.importc: "QSGVertexColorMaterial_new".}
-proc fcQSGVertexColorMaterial_delete(self: pointer) {.importc: "QSGVertexColorMaterial_delete".}
 
 proc create*(T: type gen_qsgvertexcolormaterial_types.QSGVertexColorMaterial): gen_qsgvertexcolormaterial_types.QSGVertexColorMaterial =
-  let tmp = gen_qsgvertexcolormaterial_types.QSGVertexColorMaterial(h: fcQSGVertexColorMaterial_new())
+  let tmp = gen_qsgvertexcolormaterial_types.QSGVertexColorMaterial(h: fcQSGVertexColorMaterial_new(), owned: true)
   tmp
-proc delete*(self: gen_qsgvertexcolormaterial_types.QSGVertexColorMaterial) =
-  fcQSGVertexColorMaterial_delete(self.h)

@@ -53,7 +53,6 @@ proc fcModelInfo_setRoles(self: pointer, roles: struct_seaqt_string): void {.imp
 proc fcModelInfo_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "ModelInfo_operatorAssign".}
 proc fcModelInfo_new(fromVal: pointer): ptr cModelInfo {.importc: "ModelInfo_new_from".}
 proc fcModelInfo_new2(): ptr cModelInfo {.importc: "ModelInfo_new".}
-proc fcModelInfo_delete(self: pointer) {.importc: "ModelInfo_delete".}
 proc fcSourceApiMap_name(self: pointer): struct_seaqt_string {.importc: "SourceApiMap_name".}
 proc fcSourceApiMap_typeName(self: pointer): struct_seaqt_string {.importc: "SourceApiMap_typeName".}
 proc fcSourceApiMap_className(self: pointer): struct_seaqt_string {.importc: "SourceApiMap_className".}
@@ -87,10 +86,9 @@ proc fcSourceApiMap_setMModels(self: pointer, m_models: struct_seaqt_array): voi
 proc fcSourceApiMap_mSubclasses(self: pointer): struct_seaqt_array {.importc: "SourceApiMap_m_subclasses".}
 proc fcSourceApiMap_setMSubclasses(self: pointer, m_subclasses: struct_seaqt_array): void {.importc: "SourceApiMap_setM_subclasses".}
 proc fcSourceApiMap_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "SourceApiMap_operatorAssign".}
-proc fcSourceApiMap_delete(self: pointer) {.importc: "SourceApiMap_delete".}
 
 proc ptrX*(self: gen_qremoteobjectsource_types.ModelInfo): gen_qabstractitemmodel_types.QAbstractItemModel =
-  gen_qabstractitemmodel_types.QAbstractItemModel(h: fcModelInfo_ptrX(self.h))
+  gen_qabstractitemmodel_types.QAbstractItemModel(h: fcModelInfo_ptrX(self.h), owned: false)
 
 proc setPtr*(self: gen_qremoteobjectsource_types.ModelInfo, ptrVal: gen_qabstractitemmodel_types.QAbstractItemModel): void =
   fcModelInfo_setPtr(self.h, ptrVal.h)
@@ -118,13 +116,11 @@ proc operatorAssign*(self: gen_qremoteobjectsource_types.ModelInfo, fromVal: gen
 
 proc create*(T: type gen_qremoteobjectsource_types.ModelInfo,
     fromVal: gen_qremoteobjectsource_types.ModelInfo): gen_qremoteobjectsource_types.ModelInfo =
-  let tmp = gen_qremoteobjectsource_types.ModelInfo(h: fcModelInfo_new(fromVal.h))
+  let tmp = gen_qremoteobjectsource_types.ModelInfo(h: fcModelInfo_new(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qremoteobjectsource_types.ModelInfo): gen_qremoteobjectsource_types.ModelInfo =
-  let tmp = gen_qremoteobjectsource_types.ModelInfo(h: fcModelInfo_new2())
+  let tmp = gen_qremoteobjectsource_types.ModelInfo(h: fcModelInfo_new2(), owned: true)
   tmp
-proc delete*(self: gen_qremoteobjectsource_types.ModelInfo) =
-  fcModelInfo_delete(self.h)
 proc name*(self: gen_qremoteobjectsource_types.SourceApiMap): string =
   let v_ms = fcSourceApiMap_name(self.h)
   let vx_ret = string.fromBytes(v_ms)
@@ -253,7 +249,7 @@ proc mModels*(self: gen_qremoteobjectsource_types.SourceApiMap): seq[gen_qremote
   var vm_modelsx_ret = newSeq[gen_qremoteobjectsource_types.ModelInfo](int(vm_models_ma.len))
   let vm_models_outCast = cast[ptr UncheckedArray[pointer]](vm_models_ma.data)
   for i in 0 ..< vm_models_ma.len:
-    vm_modelsx_ret[i] = gen_qremoteobjectsource_types.ModelInfo(h: vm_models_outCast[i])
+    vm_modelsx_ret[i] = gen_qremoteobjectsource_types.ModelInfo(h: vm_models_outCast[i], owned: true)
   c_free(vm_models_ma.data)
   vm_modelsx_ret
 
@@ -269,7 +265,7 @@ proc mSubclasses*(self: gen_qremoteobjectsource_types.SourceApiMap): seq[gen_qre
   var vm_subclassesx_ret = newSeq[gen_qremoteobjectsource_types.SourceApiMap](int(vm_subclasses_ma.len))
   let vm_subclasses_outCast = cast[ptr UncheckedArray[pointer]](vm_subclasses_ma.data)
   for i in 0 ..< vm_subclasses_ma.len:
-    vm_subclassesx_ret[i] = gen_qremoteobjectsource_types.SourceApiMap(h: vm_subclasses_outCast[i])
+    vm_subclassesx_ret[i] = gen_qremoteobjectsource_types.SourceApiMap(h: vm_subclasses_outCast[i], owned: false)
   c_free(vm_subclasses_ma.data)
   vm_subclassesx_ret
 
@@ -283,5 +279,3 @@ proc setMSubclasses*(self: gen_qremoteobjectsource_types.SourceApiMap, m_subclas
 proc operatorAssign*(self: gen_qremoteobjectsource_types.SourceApiMap, fromVal: gen_qremoteobjectsource_types.SourceApiMap): void =
   fcSourceApiMap_operatorAssign(self.h, fromVal.h)
 
-proc delete*(self: gen_qremoteobjectsource_types.SourceApiMap) =
-  fcSourceApiMap_delete(self.h)
