@@ -57,7 +57,6 @@ proc fcQPdfOutputIntent_outputProfile(self: pointer): pointer {.importc: "QPdfOu
 proc fcQPdfOutputIntent_setOutputProfile(self: pointer, profile: pointer): void {.importc: "QPdfOutputIntent_setOutputProfile".}
 proc fcQPdfOutputIntent_new(): ptr cQPdfOutputIntent {.importc: "QPdfOutputIntent_new".}
 proc fcQPdfOutputIntent_new2(fromVal: pointer): ptr cQPdfOutputIntent {.importc: "QPdfOutputIntent_new_from".}
-proc fcQPdfOutputIntent_delete(self: pointer) {.importc: "QPdfOutputIntent_delete".}
 
 proc operatorAssign*(self: gen_qpdfoutputintent_types.QPdfOutputIntent, fromVal: gen_qpdfoutputintent_types.QPdfOutputIntent): void =
   fcQPdfOutputIntent_operatorAssign(self.h, fromVal.h)
@@ -84,23 +83,21 @@ proc setOutputCondition*(self: gen_qpdfoutputintent_types.QPdfOutputIntent, cond
   fcQPdfOutputIntent_setOutputCondition(self.h, struct_seaqt_string(data: if len(condition) > 0: addr condition[0] else: nil, len: csize_t(len(condition))))
 
 proc registryName*(self: gen_qpdfoutputintent_types.QPdfOutputIntent): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQPdfOutputIntent_registryName(self.h))
+  gen_qurl_types.QUrl(h: fcQPdfOutputIntent_registryName(self.h), owned: true)
 
 proc setRegistryName*(self: gen_qpdfoutputintent_types.QPdfOutputIntent, name: gen_qurl_types.QUrl): void =
   fcQPdfOutputIntent_setRegistryName(self.h, name.h)
 
 proc outputProfile*(self: gen_qpdfoutputintent_types.QPdfOutputIntent): gen_qcolorspace_types.QColorSpace =
-  gen_qcolorspace_types.QColorSpace(h: fcQPdfOutputIntent_outputProfile(self.h))
+  gen_qcolorspace_types.QColorSpace(h: fcQPdfOutputIntent_outputProfile(self.h), owned: true)
 
 proc setOutputProfile*(self: gen_qpdfoutputintent_types.QPdfOutputIntent, profile: gen_qcolorspace_types.QColorSpace): void =
   fcQPdfOutputIntent_setOutputProfile(self.h, profile.h)
 
 proc create*(T: type gen_qpdfoutputintent_types.QPdfOutputIntent): gen_qpdfoutputintent_types.QPdfOutputIntent =
-  let tmp = gen_qpdfoutputintent_types.QPdfOutputIntent(h: fcQPdfOutputIntent_new())
+  let tmp = gen_qpdfoutputintent_types.QPdfOutputIntent(h: fcQPdfOutputIntent_new(), owned: true)
   tmp
 proc create*(T: type gen_qpdfoutputintent_types.QPdfOutputIntent,
     fromVal: gen_qpdfoutputintent_types.QPdfOutputIntent): gen_qpdfoutputintent_types.QPdfOutputIntent =
-  let tmp = gen_qpdfoutputintent_types.QPdfOutputIntent(h: fcQPdfOutputIntent_new2(fromVal.h))
+  let tmp = gen_qpdfoutputintent_types.QPdfOutputIntent(h: fcQPdfOutputIntent_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qpdfoutputintent_types.QPdfOutputIntent) =
-  fcQPdfOutputIntent_delete(self.h)

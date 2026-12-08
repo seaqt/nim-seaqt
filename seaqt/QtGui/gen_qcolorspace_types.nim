@@ -1,4 +1,4 @@
-type QColorSpace* {.inheritable, pure.} = object
+type QColorSpace* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink QColorSpace) =
   wasMoved(self)
   fcQColorSpace_delete(h)
 
-type QColorSpacePrimaryPoints* {.inheritable, pure.} = object
+type QColorSpacePrimaryPoints* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

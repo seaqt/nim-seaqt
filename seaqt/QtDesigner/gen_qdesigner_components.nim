@@ -41,7 +41,6 @@ type cQDesignerComponents*{.exportc: "QDesignerComponents", incompleteStruct.} =
 
 proc fcQDesignerComponents_initializeResources(): void {.importc: "QDesignerComponents_initializeResources".}
 proc fcQDesignerComponents_defaultPluginPaths(): struct_seaqt_array {.importc: "QDesignerComponents_defaultPluginPaths".}
-proc fcQDesignerComponents_delete(self: pointer) {.importc: "QDesignerComponents_delete".}
 
 proc initializeResources*(_: type gen_qdesigner_components_types.QDesignerComponents): void =
   fcQDesignerComponents_initializeResources()
@@ -58,5 +57,3 @@ proc defaultPluginPaths*(_: type gen_qdesigner_components_types.QDesignerCompone
   c_free(v_ma.data)
   vx_ret
 
-proc delete*(self: gen_qdesigner_components_types.QDesignerComponents) =
-  fcQDesignerComponents_delete(self.h)

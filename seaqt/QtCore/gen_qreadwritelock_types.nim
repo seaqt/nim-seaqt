@@ -1,4 +1,4 @@
-type QBasicReadWriteLock* {.inheritable, pure.} = object
+type QBasicReadWriteLock* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -30,7 +30,7 @@ proc `=sink`(dest: var QReadWriteLock, source: QReadWriteLock) =
   dest.h = source.h
   dest.owned = source.owned
 
-type QReadLocker* {.inheritable, pure.} = object
+type QReadLocker* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -50,7 +50,7 @@ proc delete*(self: sink QReadLocker) =
   wasMoved(self)
   fcQReadLocker_delete(h)
 
-type QWriteLocker* {.inheritable, pure.} = object
+type QWriteLocker* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

@@ -45,13 +45,10 @@ type cQAbstractVideoBuffer*{.exportc: "QAbstractVideoBuffer", incompleteStruct.}
 
 proc fcQAbstractVideoBuffer_unmap(self: pointer): void {.importc: "QAbstractVideoBuffer_unmap".}
 proc fcQAbstractVideoBuffer_format(self: pointer): pointer {.importc: "QAbstractVideoBuffer_format".}
-proc fcQAbstractVideoBuffer_delete(self: pointer) {.importc: "QAbstractVideoBuffer_delete".}
 
 proc unmap*(self: gen_qabstractvideobuffer_types.QAbstractVideoBuffer): void =
   fcQAbstractVideoBuffer_unmap(self.h)
 
 proc format*(self: gen_qabstractvideobuffer_types.QAbstractVideoBuffer): gen_qvideoframeformat_types.QVideoFrameFormat =
-  gen_qvideoframeformat_types.QVideoFrameFormat(h: fcQAbstractVideoBuffer_format(self.h))
+  gen_qvideoframeformat_types.QVideoFrameFormat(h: fcQAbstractVideoBuffer_format(self.h), owned: true)
 
-proc delete*(self: gen_qabstractvideobuffer_types.QAbstractVideoBuffer) =
-  fcQAbstractVideoBuffer_delete(self.h)

@@ -55,7 +55,6 @@ proc fcQSslPreSharedKeyAuthenticator_maximumPreSharedKeyLength(self: pointer): c
 proc fcQSslPreSharedKeyAuthenticator_new(): ptr cQSslPreSharedKeyAuthenticator {.importc: "QSslPreSharedKeyAuthenticator_new".}
 proc fcQSslPreSharedKeyAuthenticator_new2(fromVal: pointer): ptr cQSslPreSharedKeyAuthenticator {.importc: "QSslPreSharedKeyAuthenticator_new_from".}
 proc fcQSslPreSharedKeyAuthenticator_staticMetaObject(): pointer {.importc: "QSslPreSharedKeyAuthenticator_staticMetaObject".}
-proc fcQSslPreSharedKeyAuthenticator_delete(self: pointer) {.importc: "QSslPreSharedKeyAuthenticator_delete".}
 
 proc operatorAssign*(self: gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator, fromVal: gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator): void =
   fcQSslPreSharedKeyAuthenticator_operatorAssign(self.h, fromVal.h)
@@ -94,13 +93,11 @@ proc maximumPreSharedKeyLength*(self: gen_qsslpresharedkeyauthenticator_types.QS
   fcQSslPreSharedKeyAuthenticator_maximumPreSharedKeyLength(self.h)
 
 proc create*(T: type gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator): gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator =
-  let tmp = gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator(h: fcQSslPreSharedKeyAuthenticator_new())
+  let tmp = gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator(h: fcQSslPreSharedKeyAuthenticator_new(), owned: true)
   tmp
 proc create*(T: type gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator,
     fromVal: gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator): gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator =
-  let tmp = gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator(h: fcQSslPreSharedKeyAuthenticator_new2(fromVal.h))
+  let tmp = gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator(h: fcQSslPreSharedKeyAuthenticator_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQSslPreSharedKeyAuthenticator_staticMetaObject())
-proc delete*(self: gen_qsslpresharedkeyauthenticator_types.QSslPreSharedKeyAuthenticator) =
-  fcQSslPreSharedKeyAuthenticator_delete(self.h)

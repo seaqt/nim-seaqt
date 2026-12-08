@@ -106,7 +106,6 @@ proc fcQJsonValue_new8(a: pointer): ptr cQJsonValue {.importc: "QJsonValue_new_Q
 proc fcQJsonValue_new9(o: pointer): ptr cQJsonValue {.importc: "QJsonValue_new_QJsonObject".}
 proc fcQJsonValue_new10(fromVal: pointer): ptr cQJsonValue {.importc: "QJsonValue_new_QJsonValue".}
 proc fcQJsonValue_new11(param1: cint): ptr cQJsonValue {.importc: "QJsonValue_new_QJsonValue_Type".}
-proc fcQJsonValue_delete(self: pointer) {.importc: "QJsonValue_delete".}
 proc fcQJsonValueConstRef_ToQJsonValue(self: pointer): pointer {.importc: "QJsonValueConstRef_ToQJsonValue".}
 proc fcQJsonValueConstRef_toVariant(self: pointer): pointer {.importc: "QJsonValueConstRef_toVariant".}
 proc fcQJsonValueConstRef_typeX(self: pointer): cint {.importc: "QJsonValueConstRef_type".}
@@ -136,7 +135,6 @@ proc fcQJsonValueConstRef_protectedbase_objectKey(self: pointer): struct_seaqt_s
 proc fcQJsonValueConstRef_protectedbase_objectKeyView(self: pointer): struct_seaqt_string {.importc: "QJsonValueConstRef_protectedbase_objectKeyView".}
 proc fcQJsonValueConstRef_protectedbase_rebind(self: pointer, other: pointer): void {.importc: "QJsonValueConstRef_protectedbase_rebind".}
 proc fcQJsonValueConstRef_new(fromVal: pointer): ptr cQJsonValueConstRef {.importc: "QJsonValueConstRef_new".}
-proc fcQJsonValueConstRef_delete(self: pointer) {.importc: "QJsonValueConstRef_delete".}
 proc fcQJsonValueRef_operatorAssignVal(self: pointer, val: pointer): void {.importc: "QJsonValueRef_operatorAssign_val".}
 proc fcQJsonValueRef_operatorAssignFrom(self: pointer, fromVal: pointer): void {.importc: "QJsonValueRef_operatorAssign_from".}
 proc fcQJsonValueRef_ToQJsonValue(self: pointer): pointer {.importc: "QJsonValueRef_ToQJsonValue".}
@@ -170,7 +168,6 @@ proc fcQJsonValueRef_protectedbase_rebind(self: pointer, other: pointer): void {
 proc fcQJsonValueRef_new(fromVal: pointer): ptr cQJsonValueRef {.importc: "QJsonValueRef_new_from".}
 proc fcQJsonValueRef_new2(array: pointer, idx: int64): ptr cQJsonValueRef {.importc: "QJsonValueRef_new_array_idx".}
 proc fcQJsonValueRef_new3(objectVal: pointer, idx: int64): ptr cQJsonValueRef {.importc: "QJsonValueRef_new_object_idx".}
-proc fcQJsonValueRef_delete(self: pointer) {.importc: "QJsonValueRef_delete".}
 
 proc operatorAssign*(self: gen_qjsonvalue_types.QJsonValue, fromVal: gen_qjsonvalue_types.QJsonValue): void =
   fcQJsonValue_operatorAssign(self.h, fromVal.h)
@@ -179,13 +176,13 @@ proc swap*(self: gen_qjsonvalue_types.QJsonValue, other: gen_qjsonvalue_types.QJ
   fcQJsonValue_swap(self.h, other.h)
 
 proc fromVariant*(_: type gen_qjsonvalue_types.QJsonValue, variant: gen_qvariant_types.QVariant): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_fromVariant(variant.h))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_fromVariant(variant.h), owned: true)
 
 proc toVariant*(self: gen_qjsonvalue_types.QJsonValue): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQJsonValue_toVariant(self.h))
+  gen_qvariant_types.QVariant(h: fcQJsonValue_toVariant(self.h), owned: true)
 
 proc fromJson*(_: type gen_qjsonvalue_types.QJsonValue, json: openArray[byte]): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_fromJsonJson(struct_seaqt_string(data: if len(json) > 0: addr json[0] else: nil, len: csize_t(len(json)))))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_fromJsonJson(struct_seaqt_string(data: if len(json) > 0: addr json[0] else: nil, len: csize_t(len(json)))), owned: true)
 
 proc toJson*(self: gen_qjsonvalue_types.QJsonValue): seq[byte] =
   var v_bytearray = fcQJsonValue_toJson(self.h)
@@ -248,25 +245,25 @@ proc toStringView*(self: gen_qjsonvalue_types.QJsonValue): string =
   vx_ret
 
 proc toArray*(self: gen_qjsonvalue_types.QJsonValue): gen_qjsonarray_types.QJsonArray =
-  gen_qjsonarray_types.QJsonArray(h: fcQJsonValue_toArray(self.h))
+  gen_qjsonarray_types.QJsonArray(h: fcQJsonValue_toArray(self.h), owned: true)
 
 proc toArray*(self: gen_qjsonvalue_types.QJsonValue, defaultValue: gen_qjsonarray_types.QJsonArray): gen_qjsonarray_types.QJsonArray =
-  gen_qjsonarray_types.QJsonArray(h: fcQJsonValue_toArrayDefaultValue(self.h, defaultValue.h))
+  gen_qjsonarray_types.QJsonArray(h: fcQJsonValue_toArrayDefaultValue(self.h, defaultValue.h), owned: true)
 
 proc toObject*(self: gen_qjsonvalue_types.QJsonValue): gen_qjsonobject_types.QJsonObject =
-  gen_qjsonobject_types.QJsonObject(h: fcQJsonValue_toObject(self.h))
+  gen_qjsonobject_types.QJsonObject(h: fcQJsonValue_toObject(self.h), owned: true)
 
 proc toObject*(self: gen_qjsonvalue_types.QJsonValue, defaultValue: gen_qjsonobject_types.QJsonObject): gen_qjsonobject_types.QJsonObject =
-  gen_qjsonobject_types.QJsonObject(h: fcQJsonValue_toObjectDefaultValue(self.h, defaultValue.h))
+  gen_qjsonobject_types.QJsonObject(h: fcQJsonValue_toObjectDefaultValue(self.h, defaultValue.h), owned: true)
 
 proc operatorSubscript*(self: gen_qjsonvalue_types.QJsonValue, key: openArray[char]): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_operatorSubscript_QString(self.h, struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key)))))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_operatorSubscript_QString(self.h, struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key)))), owned: true)
 
 proc operatorSubscript*(self: gen_qjsonvalue_types.QJsonValue, i: int64): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_operatorSubscriptQsizetype(self.h, i))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_operatorSubscriptQsizetype(self.h, i), owned: true)
 
 proc fromJson*(_: type gen_qjsonvalue_types.QJsonValue, json: openArray[byte], error: gen_qjsonparseerror_types.QJsonParseError): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_fromJsonJsonError(struct_seaqt_string(data: if len(json) > 0: addr json[0] else: nil, len: csize_t(len(json))), error.h))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_fromJsonJsonError(struct_seaqt_string(data: if len(json) > 0: addr json[0] else: nil, len: csize_t(len(json))), error.h), owned: true)
 
 proc toJson*(self: gen_qjsonvalue_types.QJsonValue, format: cint): seq[byte] =
   var v_bytearray = fcQJsonValue_toJsonFormat(self.h, cint(format))
@@ -293,55 +290,53 @@ proc toStringView*(self: gen_qjsonvalue_types.QJsonValue, defaultValue: openArra
   vx_ret
 
 proc create*(T: type gen_qjsonvalue_types.QJsonValue): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new())
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new(), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     b: bool): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new2(b))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new2(b), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     n: float64): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new3(n))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new3(n), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     n: cint): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new4(n))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new4(n), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     v: clonglong): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new5(v))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new5(v), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     s: openArray[char]): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new6(struct_seaqt_string(data: if len(s) > 0: addr s[0] else: nil, len: csize_t(len(s)))))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new6(struct_seaqt_string(data: if len(s) > 0: addr s[0] else: nil, len: csize_t(len(s)))), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     s: cstring): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new7(s))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new7(s), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     a: gen_qjsonarray_types.QJsonArray): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new8(a.h))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new8(a.h), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     o: gen_qjsonobject_types.QJsonObject): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new9(o.h))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new9(o.h), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValue,
     fromVal: gen_qjsonvalue_types.QJsonValue): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new10(fromVal.h))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new10(fromVal.h), owned: true)
   tmp
 proc create2*(T: type gen_qjsonvalue_types.QJsonValue,
     param1: cint): gen_qjsonvalue_types.QJsonValue =
-  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new11(cint(param1)))
+  let tmp = gen_qjsonvalue_types.QJsonValue(h: fcQJsonValue_new11(cint(param1)), owned: true)
   tmp
-proc delete*(self: gen_qjsonvalue_types.QJsonValue) =
-  fcQJsonValue_delete(self.h)
 proc ToQJsonValue*(self: gen_qjsonvalue_types.QJsonValueConstRef): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValueConstRef_ToQJsonValue(self.h))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValueConstRef_ToQJsonValue(self.h), owned: true)
 
 proc toVariant*(self: gen_qjsonvalue_types.QJsonValueConstRef): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQJsonValueConstRef_toVariant(self.h))
+  gen_qvariant_types.QVariant(h: fcQJsonValueConstRef_toVariant(self.h), owned: true)
 
 proc typeX*(self: gen_qjsonvalue_types.QJsonValueConstRef): cint =
   cint(fcQJsonValueConstRef_typeX(self.h))
@@ -392,13 +387,13 @@ proc toStringView*(self: gen_qjsonvalue_types.QJsonValueConstRef): string =
   vx_ret
 
 proc toArray*(self: gen_qjsonvalue_types.QJsonValueConstRef): gen_qjsonarray_types.QJsonArray =
-  gen_qjsonarray_types.QJsonArray(h: fcQJsonValueConstRef_toArray(self.h))
+  gen_qjsonarray_types.QJsonArray(h: fcQJsonValueConstRef_toArray(self.h), owned: true)
 
 proc toObject*(self: gen_qjsonvalue_types.QJsonValueConstRef): gen_qjsonobject_types.QJsonObject =
-  gen_qjsonobject_types.QJsonObject(h: fcQJsonValueConstRef_toObject(self.h))
+  gen_qjsonobject_types.QJsonObject(h: fcQJsonValueConstRef_toObject(self.h), owned: true)
 
 proc operatorSubscript*(self: gen_qjsonvalue_types.QJsonValueConstRef, i: int64): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValueConstRef_operatorSubscriptQsizetype(self.h, i))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValueConstRef_operatorSubscriptQsizetype(self.h, i), owned: true)
 
 proc toBool*(self: gen_qjsonvalue_types.QJsonValueConstRef, defaultValue: bool): bool =
   fcQJsonValueConstRef_toBoolDefaultValue(self.h, defaultValue)
@@ -441,10 +436,8 @@ proc rebind*(self: gen_qjsonvalue_types.QJsonValueConstRef, other: gen_qjsonvalu
 
 proc create*(T: type gen_qjsonvalue_types.QJsonValueConstRef,
     fromVal: gen_qjsonvalue_types.QJsonValueConstRef): gen_qjsonvalue_types.QJsonValueConstRef =
-  let tmp = gen_qjsonvalue_types.QJsonValueConstRef(h: fcQJsonValueConstRef_new(fromVal.h))
+  let tmp = gen_qjsonvalue_types.QJsonValueConstRef(h: fcQJsonValueConstRef_new(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qjsonvalue_types.QJsonValueConstRef) =
-  fcQJsonValueConstRef_delete(self.h)
 proc operatorAssign*(self: gen_qjsonvalue_types.QJsonValueRef, val: gen_qjsonvalue_types.QJsonValue): void =
   fcQJsonValueRef_operatorAssignVal(self.h, val.h)
 
@@ -452,10 +445,10 @@ proc operatorAssign*(self: gen_qjsonvalue_types.QJsonValueRef, fromVal: gen_qjso
   fcQJsonValueRef_operatorAssignFrom(self.h, fromVal.h)
 
 proc ToQJsonValue*(self: gen_qjsonvalue_types.QJsonValueRef): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValueRef_ToQJsonValue(self.h))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValueRef_ToQJsonValue(self.h), owned: true)
 
 proc toVariant*(self: gen_qjsonvalue_types.QJsonValueRef): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQJsonValueRef_toVariant(self.h))
+  gen_qvariant_types.QVariant(h: fcQJsonValueRef_toVariant(self.h), owned: true)
 
 proc typeX*(self: gen_qjsonvalue_types.QJsonValueRef): cint =
   cint(fcQJsonValueRef_typeX(self.h))
@@ -506,13 +499,13 @@ proc toStringView*(self: gen_qjsonvalue_types.QJsonValueRef): string =
   vx_ret
 
 proc toArray*(self: gen_qjsonvalue_types.QJsonValueRef): gen_qjsonarray_types.QJsonArray =
-  gen_qjsonarray_types.QJsonArray(h: fcQJsonValueRef_toArray(self.h))
+  gen_qjsonarray_types.QJsonArray(h: fcQJsonValueRef_toArray(self.h), owned: true)
 
 proc toObject*(self: gen_qjsonvalue_types.QJsonValueRef): gen_qjsonobject_types.QJsonObject =
-  gen_qjsonobject_types.QJsonObject(h: fcQJsonValueRef_toObject(self.h))
+  gen_qjsonobject_types.QJsonObject(h: fcQJsonValueRef_toObject(self.h), owned: true)
 
 proc operatorSubscript*(self: gen_qjsonvalue_types.QJsonValueRef, i: int64): gen_qjsonvalue_types.QJsonValue =
-  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValueRef_operatorSubscriptQsizetype(self.h, i))
+  gen_qjsonvalue_types.QJsonValue(h: fcQJsonValueRef_operatorSubscriptQsizetype(self.h, i), owned: true)
 
 proc toBool*(self: gen_qjsonvalue_types.QJsonValueRef, defaultValue: bool): bool =
   fcQJsonValueRef_toBoolDefaultValue(self.h, defaultValue)
@@ -555,15 +548,13 @@ proc rebind*(self: gen_qjsonvalue_types.QJsonValueRef, other: gen_qjsonvalue_typ
 
 proc create*(T: type gen_qjsonvalue_types.QJsonValueRef,
     fromVal: gen_qjsonvalue_types.QJsonValueRef): gen_qjsonvalue_types.QJsonValueRef =
-  let tmp = gen_qjsonvalue_types.QJsonValueRef(h: fcQJsonValueRef_new(fromVal.h))
+  let tmp = gen_qjsonvalue_types.QJsonValueRef(h: fcQJsonValueRef_new(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValueRef,
     array: gen_qjsonarray_types.QJsonArray, idx: int64): gen_qjsonvalue_types.QJsonValueRef =
-  let tmp = gen_qjsonvalue_types.QJsonValueRef(h: fcQJsonValueRef_new2(array.h, idx))
+  let tmp = gen_qjsonvalue_types.QJsonValueRef(h: fcQJsonValueRef_new2(array.h, idx), owned: true)
   tmp
 proc create*(T: type gen_qjsonvalue_types.QJsonValueRef,
     objectVal: gen_qjsonobject_types.QJsonObject, idx: int64): gen_qjsonvalue_types.QJsonValueRef =
-  let tmp = gen_qjsonvalue_types.QJsonValueRef(h: fcQJsonValueRef_new3(objectVal.h, idx))
+  let tmp = gen_qjsonvalue_types.QJsonValueRef(h: fcQJsonValueRef_new3(objectVal.h, idx), owned: true)
   tmp
-proc delete*(self: gen_qjsonvalue_types.QJsonValueRef) =
-  fcQJsonValueRef_delete(self.h)

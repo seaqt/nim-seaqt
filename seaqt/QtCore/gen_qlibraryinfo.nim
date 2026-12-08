@@ -69,7 +69,6 @@ proc fcQLibraryInfo_path(p: cint): struct_seaqt_string {.importc: "QLibraryInfo_
 proc fcQLibraryInfo_paths(p: cint): struct_seaqt_array {.importc: "QLibraryInfo_paths".}
 proc fcQLibraryInfo_location(location: cint): struct_seaqt_string {.importc: "QLibraryInfo_location".}
 proc fcQLibraryInfo_platformPluginArguments(platformName: struct_seaqt_string): struct_seaqt_array {.importc: "QLibraryInfo_platformPluginArguments".}
-proc fcQLibraryInfo_delete(self: pointer) {.importc: "QLibraryInfo_delete".}
 
 proc build*(_: type gen_qlibraryinfo_types.QLibraryInfo): cstring =
   (fcQLibraryInfo_build())
@@ -81,7 +80,7 @@ proc isSharedBuild*(_: type gen_qlibraryinfo_types.QLibraryInfo): bool =
   fcQLibraryInfo_isSharedBuild()
 
 proc version*(_: type gen_qlibraryinfo_types.QLibraryInfo): gen_qversionnumber_types.QVersionNumber =
-  gen_qversionnumber_types.QVersionNumber(h: fcQLibraryInfo_version())
+  gen_qversionnumber_types.QVersionNumber(h: fcQLibraryInfo_version(), owned: true)
 
 proc path*(_: type gen_qlibraryinfo_types.QLibraryInfo, p: cint): string =
   let v_ms = fcQLibraryInfo_path(cint(p))
@@ -119,5 +118,3 @@ proc platformPluginArguments*(_: type gen_qlibraryinfo_types.QLibraryInfo, platf
   c_free(v_ma.data)
   vx_ret
 
-proc delete*(self: gen_qlibraryinfo_types.QLibraryInfo) =
-  fcQLibraryInfo_delete(self.h)

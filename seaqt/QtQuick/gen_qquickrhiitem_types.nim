@@ -1,4 +1,4 @@
-type QQuickRhiItemRenderer* {.inheritable, pure.} = object
+type QQuickRhiItemRenderer* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

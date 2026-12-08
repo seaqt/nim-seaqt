@@ -1,4 +1,4 @@
-type QDirListing* {.inheritable, pure.} = object
+type QDirListing* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink QDirListing) =
   wasMoved(self)
   fcQDirListing_delete(h)
 
-type QDirListingDirEntry* {.inheritable, pure.} = object
+type QDirListingDirEntry* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -42,7 +42,7 @@ proc delete*(self: sink QDirListingDirEntry) =
   wasMoved(self)
   fcQDirListingDirEntry_delete(h)
 
-type QDirListingsentinel* {.inheritable, pure.} = object
+type QDirListingsentinel* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -62,7 +62,7 @@ proc delete*(self: sink QDirListingsentinel) =
   wasMoved(self)
   fcQDirListingsentinel_delete(h)
 
-type QDirListingconst_iterator* {.inheritable, pure.} = object
+type QDirListingconst_iterator* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

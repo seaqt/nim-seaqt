@@ -1,4 +1,4 @@
-type QRemoteObjectSourceLocationInfo* {.inheritable, pure.} = object
+type QRemoteObjectSourceLocationInfo* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

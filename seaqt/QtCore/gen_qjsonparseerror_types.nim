@@ -1,4 +1,4 @@
-type QJsonParseError* {.inheritable, pure.} = object
+type QJsonParseError* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

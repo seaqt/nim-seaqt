@@ -46,5 +46,5 @@ proc fcQStringTokenizerBaseBase_new(fromVal: pointer): ptr cQStringTokenizerBase
 
 proc create*(T: type gen_qstringtokenizer_types.QStringTokenizerBaseBase,
     fromVal: gen_qstringtokenizer_types.QStringTokenizerBaseBase): gen_qstringtokenizer_types.QStringTokenizerBaseBase =
-  let tmp = gen_qstringtokenizer_types.QStringTokenizerBaseBase(h: fcQStringTokenizerBaseBase_new(fromVal.h))
+  let tmp = gen_qstringtokenizer_types.QStringTokenizerBaseBase(h: fcQStringTokenizerBaseBase_new(fromVal.h), owned: true)
   tmp

@@ -17,7 +17,7 @@ proc `=sink`(dest: var QAbstractEventDispatcherV2, source: QAbstractEventDispatc
   dest.h = source.h
   dest.owned = source.owned
 
-type QAbstractEventDispatcherTimerInfo* {.inheritable, pure.} = object
+type QAbstractEventDispatcherTimerInfo* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -41,7 +41,7 @@ proc delete*(self: sink QAbstractEventDispatcherTimerInfo) =
   wasMoved(self)
   fcQAbstractEventDispatcherTimerInfo_delete(h)
 
-type QAbstractEventDispatcherTimerInfoV2* {.inheritable, pure.} = object
+type QAbstractEventDispatcherTimerInfoV2* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

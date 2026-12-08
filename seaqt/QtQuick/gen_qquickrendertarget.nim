@@ -65,7 +65,6 @@ proc fcQQuickRenderTarget_fromOpenGLTextureTextureIdFormatPixelSizeSampleCount(t
 proc fcQQuickRenderTarget_fromOpenGLRenderBufferRenderbufferIdPixelSizeSampleCount(renderbufferId: cuint, pixelSize: pointer, sampleCount: cint): pointer {.importc: "QQuickRenderTarget_fromOpenGLRenderBuffer_renderbufferId_pixelSize_sampleCount".}
 proc fcQQuickRenderTarget_new(): ptr cQQuickRenderTarget {.importc: "QQuickRenderTarget_new".}
 proc fcQQuickRenderTarget_new2(fromVal: pointer): ptr cQQuickRenderTarget {.importc: "QQuickRenderTarget_new_from".}
-proc fcQQuickRenderTarget_delete(self: pointer) {.importc: "QQuickRenderTarget_delete".}
 
 proc operatorAssign*(self: gen_qquickrendertarget_types.QQuickRenderTarget, fromVal: gen_qquickrendertarget_types.QQuickRenderTarget): void =
   fcQQuickRenderTarget_operatorAssign(self.h, fromVal.h)
@@ -86,35 +85,33 @@ proc setMirrorVertically*(self: gen_qquickrendertarget_types.QQuickRenderTarget,
   fcQQuickRenderTarget_setMirrorVertically(self.h, enable)
 
 proc fromOpenGLTexture*(_: type gen_qquickrendertarget_types.QQuickRenderTarget, textureId: cuint, pixelSize: gen_qsize_types.QSize): gen_qquickrendertarget_types.QQuickRenderTarget =
-  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdPixelSize(textureId, pixelSize.h))
+  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdPixelSize(textureId, pixelSize.h), owned: true)
 
 proc fromOpenGLTexture*(_: type gen_qquickrendertarget_types.QQuickRenderTarget, textureId: cuint, format: cuint, pixelSize: gen_qsize_types.QSize): gen_qquickrendertarget_types.QQuickRenderTarget =
-  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdFormatPixelSize(textureId, format, pixelSize.h))
+  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdFormatPixelSize(textureId, format, pixelSize.h), owned: true)
 
 proc fromOpenGLTexture*(_: type gen_qquickrendertarget_types.QQuickRenderTarget, textureId: cuint, format: cuint, pixelSize: gen_qsize_types.QSize, sampleCount: cint, arraySize: cint, flags: cint): gen_qquickrendertarget_types.QQuickRenderTarget =
-  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdFormatPixelSizeSampleCountArraySizeFlags(textureId, format, pixelSize.h, sampleCount, arraySize, cint(flags)))
+  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdFormatPixelSizeSampleCountArraySizeFlags(textureId, format, pixelSize.h, sampleCount, arraySize, cint(flags)), owned: true)
 
 proc fromOpenGLRenderBuffer*(_: type gen_qquickrendertarget_types.QQuickRenderTarget, renderbufferId: cuint, pixelSize: gen_qsize_types.QSize): gen_qquickrendertarget_types.QQuickRenderTarget =
-  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLRenderBufferRenderbufferIdPixelSize(renderbufferId, pixelSize.h))
+  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLRenderBufferRenderbufferIdPixelSize(renderbufferId, pixelSize.h), owned: true)
 
 proc fromPaintDevice*(_: type gen_qquickrendertarget_types.QQuickRenderTarget, device: gen_qpaintdevice_types.QPaintDevice): gen_qquickrendertarget_types.QQuickRenderTarget =
-  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromPaintDevice(device.h))
+  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromPaintDevice(device.h), owned: true)
 
 proc fromOpenGLTexture*(_: type gen_qquickrendertarget_types.QQuickRenderTarget, textureId: cuint, pixelSize: gen_qsize_types.QSize, sampleCount: cint): gen_qquickrendertarget_types.QQuickRenderTarget =
-  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdPixelSizeSampleCount(textureId, pixelSize.h, sampleCount))
+  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdPixelSizeSampleCount(textureId, pixelSize.h, sampleCount), owned: true)
 
 proc fromOpenGLTexture*(_: type gen_qquickrendertarget_types.QQuickRenderTarget, textureId: cuint, format: cuint, pixelSize: gen_qsize_types.QSize, sampleCount: cint): gen_qquickrendertarget_types.QQuickRenderTarget =
-  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdFormatPixelSizeSampleCount(textureId, format, pixelSize.h, sampleCount))
+  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLTextureTextureIdFormatPixelSizeSampleCount(textureId, format, pixelSize.h, sampleCount), owned: true)
 
 proc fromOpenGLRenderBuffer*(_: type gen_qquickrendertarget_types.QQuickRenderTarget, renderbufferId: cuint, pixelSize: gen_qsize_types.QSize, sampleCount: cint): gen_qquickrendertarget_types.QQuickRenderTarget =
-  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLRenderBufferRenderbufferIdPixelSizeSampleCount(renderbufferId, pixelSize.h, sampleCount))
+  gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_fromOpenGLRenderBufferRenderbufferIdPixelSizeSampleCount(renderbufferId, pixelSize.h, sampleCount), owned: true)
 
 proc create*(T: type gen_qquickrendertarget_types.QQuickRenderTarget): gen_qquickrendertarget_types.QQuickRenderTarget =
-  let tmp = gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_new())
+  let tmp = gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_new(), owned: true)
   tmp
 proc create*(T: type gen_qquickrendertarget_types.QQuickRenderTarget,
     fromVal: gen_qquickrendertarget_types.QQuickRenderTarget): gen_qquickrendertarget_types.QQuickRenderTarget =
-  let tmp = gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_new2(fromVal.h))
+  let tmp = gen_qquickrendertarget_types.QQuickRenderTarget(h: fcQQuickRenderTarget_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qquickrendertarget_types.QQuickRenderTarget) =
-  fcQQuickRenderTarget_delete(self.h)

@@ -59,9 +59,7 @@ type cQSqlDatabase*{.exportc: "QSqlDatabase", incompleteStruct.} = object
 
 proc fcQSqlDriverCreatorBase_createObject(self: pointer): pointer {.importc: "QSqlDriverCreatorBase_createObject".}
 proc fcQSqlDriverCreatorBase_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QSqlDriverCreatorBase_operatorAssign".}
-proc fcQSqlDriverCreatorBase_delete(self: pointer) {.importc: "QSqlDriverCreatorBase_delete".}
 proc fcQSqlDatabaseDefaultConnectionName_defaultConnectionName(): struct_seaqt_string {.importc: "QSqlDatabaseDefaultConnectionName_defaultConnectionName".}
-proc fcQSqlDatabaseDefaultConnectionName_delete(self: pointer) {.importc: "QSqlDatabaseDefaultConnectionName_delete".}
 proc fcQSqlDatabase_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QSqlDatabase_operatorAssign".}
 proc fcQSqlDatabase_open(self: pointer): bool {.importc: "QSqlDatabase_open".}
 proc fcQSqlDatabase_openUserPassword(self: pointer, user: struct_seaqt_string, password: struct_seaqt_string): bool {.importc: "QSqlDatabase_open_user_password".}
@@ -118,24 +116,19 @@ proc fcQSqlDatabase_containsConnectionName(connectionName: struct_seaqt_string):
 proc fcQSqlDatabase_new(): ptr cQSqlDatabase {.importc: "QSqlDatabase_new".}
 proc fcQSqlDatabase_new2(fromVal: pointer): ptr cQSqlDatabase {.importc: "QSqlDatabase_new_from".}
 proc fcQSqlDatabase_staticMetaObject(): pointer {.importc: "QSqlDatabase_staticMetaObject".}
-proc fcQSqlDatabase_delete(self: pointer) {.importc: "QSqlDatabase_delete".}
 
 proc createObject*(self: gen_qsqldatabase_types.QSqlDriverCreatorBase): gen_qsqldriver_types.QSqlDriver =
-  gen_qsqldriver_types.QSqlDriver(h: fcQSqlDriverCreatorBase_createObject(self.h))
+  gen_qsqldriver_types.QSqlDriver(h: fcQSqlDriverCreatorBase_createObject(self.h), owned: false)
 
 proc operatorAssign*(self: gen_qsqldatabase_types.QSqlDriverCreatorBase, fromVal: gen_qsqldatabase_types.QSqlDriverCreatorBase): void =
   fcQSqlDriverCreatorBase_operatorAssign(self.h, fromVal.h)
 
-proc delete*(self: gen_qsqldatabase_types.QSqlDriverCreatorBase) =
-  fcQSqlDriverCreatorBase_delete(self.h)
 proc defaultConnectionName*(_: type gen_qsqldatabase_types.QSqlDatabaseDefaultConnectionName): string =
   let v_ms = fcQSqlDatabaseDefaultConnectionName_defaultConnectionName()
   let vx_ret = string.fromBytes(v_ms)
   c_free(v_ms.data)
   vx_ret
 
-proc delete*(self: gen_qsqldatabase_types.QSqlDatabaseDefaultConnectionName) =
-  fcQSqlDatabaseDefaultConnectionName_delete(self.h)
 proc operatorAssign*(self: gen_qsqldatabase_types.QSqlDatabase, fromVal: gen_qsqldatabase_types.QSqlDatabase): void =
   fcQSqlDatabase_operatorAssign(self.h, fromVal.h)
 
@@ -167,16 +160,16 @@ proc tables*(self: gen_qsqldatabase_types.QSqlDatabase): seq[string] =
   vx_ret
 
 proc primaryIndex*(self: gen_qsqldatabase_types.QSqlDatabase, tablename: openArray[char]): gen_qsqlindex_types.QSqlIndex =
-  gen_qsqlindex_types.QSqlIndex(h: fcQSqlDatabase_primaryIndex(self.h, struct_seaqt_string(data: if len(tablename) > 0: addr tablename[0] else: nil, len: csize_t(len(tablename)))))
+  gen_qsqlindex_types.QSqlIndex(h: fcQSqlDatabase_primaryIndex(self.h, struct_seaqt_string(data: if len(tablename) > 0: addr tablename[0] else: nil, len: csize_t(len(tablename)))), owned: true)
 
 proc record*(self: gen_qsqldatabase_types.QSqlDatabase, tablename: openArray[char]): gen_qsqlrecord_types.QSqlRecord =
-  gen_qsqlrecord_types.QSqlRecord(h: fcQSqlDatabase_record(self.h, struct_seaqt_string(data: if len(tablename) > 0: addr tablename[0] else: nil, len: csize_t(len(tablename)))))
+  gen_qsqlrecord_types.QSqlRecord(h: fcQSqlDatabase_record(self.h, struct_seaqt_string(data: if len(tablename) > 0: addr tablename[0] else: nil, len: csize_t(len(tablename)))), owned: true)
 
 proc exec*(self: gen_qsqldatabase_types.QSqlDatabase): gen_qsqlquery_types.QSqlQuery =
-  gen_qsqlquery_types.QSqlQuery(h: fcQSqlDatabase_exec(self.h))
+  gen_qsqlquery_types.QSqlQuery(h: fcQSqlDatabase_exec(self.h), owned: true)
 
 proc lastError*(self: gen_qsqldatabase_types.QSqlDatabase): gen_qsqlerror_types.QSqlError =
-  gen_qsqlerror_types.QSqlError(h: fcQSqlDatabase_lastError(self.h))
+  gen_qsqlerror_types.QSqlError(h: fcQSqlDatabase_lastError(self.h), owned: true)
 
 proc isValid*(self: gen_qsqldatabase_types.QSqlDatabase): bool =
   fcQSqlDatabase_isValid(self.h)
@@ -263,25 +256,25 @@ proc moveToThread*(self: gen_qsqldatabase_types.QSqlDatabase, targetThread: gen_
   fcQSqlDatabase_moveToThread(self.h, targetThread.h)
 
 proc thread*(self: gen_qsqldatabase_types.QSqlDatabase): gen_qthread_types.QThread =
-  gen_qthread_types.QThread(h: fcQSqlDatabase_thread(self.h))
+  gen_qthread_types.QThread(h: fcQSqlDatabase_thread(self.h), owned: false)
 
 proc driver*(self: gen_qsqldatabase_types.QSqlDatabase): gen_qsqldriver_types.QSqlDriver =
-  gen_qsqldriver_types.QSqlDriver(h: fcQSqlDatabase_driver(self.h))
+  gen_qsqldriver_types.QSqlDriver(h: fcQSqlDatabase_driver(self.h), owned: false)
 
 proc addDatabase*(_: type gen_qsqldatabase_types.QSqlDatabase, typeVal: openArray[char]): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_addDatabaseType(struct_seaqt_string(data: if len(typeVal) > 0: addr typeVal[0] else: nil, len: csize_t(len(typeVal)))))
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_addDatabaseType(struct_seaqt_string(data: if len(typeVal) > 0: addr typeVal[0] else: nil, len: csize_t(len(typeVal)))), owned: true)
 
 proc addDatabase*(_: type gen_qsqldatabase_types.QSqlDatabase, driver: gen_qsqldriver_types.QSqlDriver): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_addDatabaseDriver(driver.h))
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_addDatabaseDriver(driver.h), owned: true)
 
 proc cloneDatabase*(_: type gen_qsqldatabase_types.QSqlDatabase, other: gen_qsqldatabase_types.QSqlDatabase, connectionName: openArray[char]): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_cloneDatabase_QSqlDatabase_QString(other.h, struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))))
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_cloneDatabase_QSqlDatabase_QString(other.h, struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))), owned: true)
 
 proc cloneDatabase*(_: type gen_qsqldatabase_types.QSqlDatabase, other: openArray[char], connectionName: openArray[char]): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_cloneDatabase_QString_QString(struct_seaqt_string(data: if len(other) > 0: addr other[0] else: nil, len: csize_t(len(other))), struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))))
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_cloneDatabase_QString_QString(struct_seaqt_string(data: if len(other) > 0: addr other[0] else: nil, len: csize_t(len(other))), struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))), owned: true)
 
 proc database*(_: type gen_qsqldatabase_types.QSqlDatabase): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_database())
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_database(), owned: true)
 
 proc removeDatabase*(_: type gen_qsqldatabase_types.QSqlDatabase, connectionName: openArray[char]): void =
   fcQSqlDatabase_removeDatabase(struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName))))
@@ -332,34 +325,32 @@ proc tables*(self: gen_qsqldatabase_types.QSqlDatabase, typeVal: cint): seq[stri
   vx_ret
 
 proc exec*(self: gen_qsqldatabase_types.QSqlDatabase, query: openArray[char]): gen_qsqlquery_types.QSqlQuery =
-  gen_qsqlquery_types.QSqlQuery(h: fcQSqlDatabase_execQuery(self.h, struct_seaqt_string(data: if len(query) > 0: addr query[0] else: nil, len: csize_t(len(query)))))
+  gen_qsqlquery_types.QSqlQuery(h: fcQSqlDatabase_execQuery(self.h, struct_seaqt_string(data: if len(query) > 0: addr query[0] else: nil, len: csize_t(len(query)))), owned: true)
 
 proc setConnectOptions*(self: gen_qsqldatabase_types.QSqlDatabase, options: openArray[char]): void =
   fcQSqlDatabase_setConnectOptionsOptions(self.h, struct_seaqt_string(data: if len(options) > 0: addr options[0] else: nil, len: csize_t(len(options))))
 
 proc addDatabase*(_: type gen_qsqldatabase_types.QSqlDatabase, typeVal: openArray[char], connectionName: openArray[char]): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_addDatabaseTypeConnectionName(struct_seaqt_string(data: if len(typeVal) > 0: addr typeVal[0] else: nil, len: csize_t(len(typeVal))), struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))))
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_addDatabaseTypeConnectionName(struct_seaqt_string(data: if len(typeVal) > 0: addr typeVal[0] else: nil, len: csize_t(len(typeVal))), struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))), owned: true)
 
 proc addDatabase*(_: type gen_qsqldatabase_types.QSqlDatabase, driver: gen_qsqldriver_types.QSqlDriver, connectionName: openArray[char]): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_addDatabaseDriverConnectionName(driver.h, struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))))
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_addDatabaseDriverConnectionName(driver.h, struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))), owned: true)
 
 proc database*(_: type gen_qsqldatabase_types.QSqlDatabase, connectionName: openArray[char]): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_databaseConnectionName(struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))))
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_databaseConnectionName(struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName)))), owned: true)
 
 proc database*(_: type gen_qsqldatabase_types.QSqlDatabase, connectionName: openArray[char], open: bool): gen_qsqldatabase_types.QSqlDatabase =
-  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_databaseConnectionNameOpen(struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName))), open))
+  gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_databaseConnectionNameOpen(struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName))), open), owned: true)
 
 proc contains*(_: type gen_qsqldatabase_types.QSqlDatabase, connectionName: openArray[char]): bool =
   fcQSqlDatabase_containsConnectionName(struct_seaqt_string(data: if len(connectionName) > 0: addr connectionName[0] else: nil, len: csize_t(len(connectionName))))
 
 proc create*(T: type gen_qsqldatabase_types.QSqlDatabase): gen_qsqldatabase_types.QSqlDatabase =
-  let tmp = gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_new())
+  let tmp = gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_new(), owned: true)
   tmp
 proc create*(T: type gen_qsqldatabase_types.QSqlDatabase,
     fromVal: gen_qsqldatabase_types.QSqlDatabase): gen_qsqldatabase_types.QSqlDatabase =
-  let tmp = gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_new2(fromVal.h))
+  let tmp = gen_qsqldatabase_types.QSqlDatabase(h: fcQSqlDatabase_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qsqldatabase_types.QSqlDatabase): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQSqlDatabase_staticMetaObject())
-proc delete*(self: gen_qsqldatabase_types.QSqlDatabase) =
-  fcQSqlDatabase_delete(self.h)

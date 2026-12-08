@@ -1,4 +1,4 @@
-type QWebEngineProfileBuilder* {.inheritable, pure.} = object
+type QWebEngineProfileBuilder* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

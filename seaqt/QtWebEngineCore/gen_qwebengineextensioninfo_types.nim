@@ -1,4 +1,4 @@
-type QWebEngineExtensionInfo* {.inheritable, pure.} = object
+type QWebEngineExtensionInfo* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

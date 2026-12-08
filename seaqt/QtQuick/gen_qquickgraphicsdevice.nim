@@ -43,7 +43,6 @@ proc fcQQuickGraphicsDevice_operatorAssign(self: pointer, fromVal: pointer): voi
 proc fcQQuickGraphicsDevice_isNull(self: pointer): bool {.importc: "QQuickGraphicsDevice_isNull".}
 proc fcQQuickGraphicsDevice_new(): ptr cQQuickGraphicsDevice {.importc: "QQuickGraphicsDevice_new".}
 proc fcQQuickGraphicsDevice_new2(fromVal: pointer): ptr cQQuickGraphicsDevice {.importc: "QQuickGraphicsDevice_new_from".}
-proc fcQQuickGraphicsDevice_delete(self: pointer) {.importc: "QQuickGraphicsDevice_delete".}
 
 proc operatorAssign*(self: gen_qquickgraphicsdevice_types.QQuickGraphicsDevice, fromVal: gen_qquickgraphicsdevice_types.QQuickGraphicsDevice): void =
   fcQQuickGraphicsDevice_operatorAssign(self.h, fromVal.h)
@@ -52,11 +51,9 @@ proc isNull*(self: gen_qquickgraphicsdevice_types.QQuickGraphicsDevice): bool =
   fcQQuickGraphicsDevice_isNull(self.h)
 
 proc create*(T: type gen_qquickgraphicsdevice_types.QQuickGraphicsDevice): gen_qquickgraphicsdevice_types.QQuickGraphicsDevice =
-  let tmp = gen_qquickgraphicsdevice_types.QQuickGraphicsDevice(h: fcQQuickGraphicsDevice_new())
+  let tmp = gen_qquickgraphicsdevice_types.QQuickGraphicsDevice(h: fcQQuickGraphicsDevice_new(), owned: true)
   tmp
 proc create*(T: type gen_qquickgraphicsdevice_types.QQuickGraphicsDevice,
     fromVal: gen_qquickgraphicsdevice_types.QQuickGraphicsDevice): gen_qquickgraphicsdevice_types.QQuickGraphicsDevice =
-  let tmp = gen_qquickgraphicsdevice_types.QQuickGraphicsDevice(h: fcQQuickGraphicsDevice_new2(fromVal.h))
+  let tmp = gen_qquickgraphicsdevice_types.QQuickGraphicsDevice(h: fcQQuickGraphicsDevice_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qquickgraphicsdevice_types.QQuickGraphicsDevice) =
-  fcQQuickGraphicsDevice_delete(self.h)

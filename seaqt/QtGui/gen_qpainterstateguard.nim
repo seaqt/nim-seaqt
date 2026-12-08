@@ -53,7 +53,6 @@ proc fcQPainterStateGuard_save(self: pointer): void {.importc: "QPainterStateGua
 proc fcQPainterStateGuard_restore(self: pointer): void {.importc: "QPainterStateGuard_restore".}
 proc fcQPainterStateGuard_new(painter: pointer): ptr cQPainterStateGuard {.importc: "QPainterStateGuard_new_painter".}
 proc fcQPainterStateGuard_new2(painter: pointer, state: cint): ptr cQPainterStateGuard {.importc: "QPainterStateGuard_new_painter_state".}
-proc fcQPainterStateGuard_delete(self: pointer) {.importc: "QPainterStateGuard_delete".}
 
 proc swap*(self: gen_qpainterstateguard_types.QPainterStateGuard, other: gen_qpainterstateguard_types.QPainterStateGuard): void =
   fcQPainterStateGuard_swap(self.h, other.h)
@@ -66,11 +65,9 @@ proc restore*(self: gen_qpainterstateguard_types.QPainterStateGuard): void =
 
 proc create*(T: type gen_qpainterstateguard_types.QPainterStateGuard,
     painter: gen_qpainter_types.QPainter): gen_qpainterstateguard_types.QPainterStateGuard =
-  let tmp = gen_qpainterstateguard_types.QPainterStateGuard(h: fcQPainterStateGuard_new(painter.h))
+  let tmp = gen_qpainterstateguard_types.QPainterStateGuard(h: fcQPainterStateGuard_new(painter.h), owned: true)
   tmp
 proc create*(T: type gen_qpainterstateguard_types.QPainterStateGuard,
     painter: gen_qpainter_types.QPainter, state: cint): gen_qpainterstateguard_types.QPainterStateGuard =
-  let tmp = gen_qpainterstateguard_types.QPainterStateGuard(h: fcQPainterStateGuard_new2(painter.h, cint(state)))
+  let tmp = gen_qpainterstateguard_types.QPainterStateGuard(h: fcQPainterStateGuard_new2(painter.h, cint(state)), owned: true)
   tmp
-proc delete*(self: gen_qpainterstateguard_types.QPainterStateGuard) =
-  fcQPainterStateGuard_delete(self.h)

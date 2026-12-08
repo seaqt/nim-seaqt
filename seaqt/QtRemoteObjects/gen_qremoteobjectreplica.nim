@@ -101,10 +101,9 @@ proc fcQRemoteObjectReplica_protectedbase_senderSignalIndex(self: pointer): cint
 proc fcQRemoteObjectReplica_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QRemoteObjectReplica_protectedbase_receivers".}
 proc fcQRemoteObjectReplica_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QRemoteObjectReplica_protectedbase_isSignalConnected".}
 proc fcQRemoteObjectReplica_staticMetaObject(): pointer {.importc: "QRemoteObjectReplica_staticMetaObject".}
-proc fcQRemoteObjectReplica_delete(self: pointer) {.importc: "QRemoteObjectReplica_delete".}
 
 proc metaObject*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectReplica_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectReplica_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica, param1: cstring): pointer =
   fcQRemoteObjectReplica_metacast(self.h, param1)
@@ -131,7 +130,7 @@ proc state*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica): cint =
   cint(fcQRemoteObjectReplica_state(self.h))
 
 proc node*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica): gen_qremoteobjectnode_types.QRemoteObjectNode =
-  gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectReplica_node(self.h))
+  gen_qremoteobjectnode_types.QRemoteObjectNode(h: fcQRemoteObjectReplica_node(self.h), owned: false)
 
 proc setNode*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica, node: gen_qremoteobjectnode_types.QRemoteObjectNode): void =
   fcQRemoteObjectReplica_setNode(self.h, node.h)
@@ -221,13 +220,13 @@ proc sendWithReply*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica, c
   for i in 0..<len(args):
     args_CArray[i] = args[i].h
 
-  gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectReplica_protectedbase_sendWithReply(self.h, cint(call), index, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))))
+  gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectReplica_protectedbase_sendWithReply(self.h, cint(call), index, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))), owned: true)
 
 proc setChild*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica, i: cint, param2: gen_qvariant_types.QVariant): void =
   fcQRemoteObjectReplica_protectedbase_setChild(self.h, i, param2.h)
 
 proc propAsVariant*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica, i: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQRemoteObjectReplica_protectedbase_propAsVariant(self.h, i))
+  gen_qvariant_types.QVariant(h: fcQRemoteObjectReplica_protectedbase_propAsVariant(self.h, i), owned: true)
 
 proc persistProperties*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica, repName: openArray[char], repSig: openArray[byte], props: openArray[gen_qvariant_types.QVariant]): void =
   var props_CArray = newSeq[pointer](len(props))
@@ -241,7 +240,7 @@ proc retrieveProperties*(self: gen_qremoteobjectreplica_types.QRemoteObjectRepli
   var vx_ret = newSeq[gen_qvariant_types.QVariant](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i])
+    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -252,7 +251,7 @@ proc initializeNode*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica, 
   fcQRemoteObjectReplica_protectedbase_initializeNode_node_name(self.h, node.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name))))
 
 proc sender*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectReplica_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectReplica_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica): cint =
   fcQRemoteObjectReplica_protectedbase_senderSignalIndex(self.h)
@@ -265,5 +264,3 @@ proc isSignalConnected*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplic
 
 proc staticMetaObject*(_: type gen_qremoteobjectreplica_types.QRemoteObjectReplica): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectReplica_staticMetaObject())
-proc delete*(self: gen_qremoteobjectreplica_types.QRemoteObjectReplica) =
-  fcQRemoteObjectReplica_delete(self.h)

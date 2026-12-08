@@ -1,4 +1,4 @@
-type QHttpHeaders* {.inheritable, pure.} = object
+type QHttpHeaders* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

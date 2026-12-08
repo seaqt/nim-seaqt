@@ -90,7 +90,6 @@ proc fcQNetworkRequestFactory_clearAttributes(self: pointer): void {.importc: "Q
 proc fcQNetworkRequestFactory_new(): ptr cQNetworkRequestFactory {.importc: "QNetworkRequestFactory_new".}
 proc fcQNetworkRequestFactory_new2(baseUrl: pointer): ptr cQNetworkRequestFactory {.importc: "QNetworkRequestFactory_new_baseUrl".}
 proc fcQNetworkRequestFactory_new3(fromVal: pointer): ptr cQNetworkRequestFactory {.importc: "QNetworkRequestFactory_new_from".}
-proc fcQNetworkRequestFactory_delete(self: pointer) {.importc: "QNetworkRequestFactory_delete".}
 
 proc operatorAssign*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, fromVal: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): void =
   fcQNetworkRequestFactory_operatorAssign(self.h, fromVal.h)
@@ -99,34 +98,34 @@ proc swap*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, other:
   fcQNetworkRequestFactory_swap(self.h, other.h)
 
 proc baseUrl*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQNetworkRequestFactory_baseUrl(self.h))
+  gen_qurl_types.QUrl(h: fcQNetworkRequestFactory_baseUrl(self.h), owned: true)
 
 proc setBaseUrl*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, url: gen_qurl_types.QUrl): void =
   fcQNetworkRequestFactory_setBaseUrl(self.h, url.h)
 
 proc sslConfiguration*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): gen_qsslconfiguration_types.QSslConfiguration =
-  gen_qsslconfiguration_types.QSslConfiguration(h: fcQNetworkRequestFactory_sslConfiguration(self.h))
+  gen_qsslconfiguration_types.QSslConfiguration(h: fcQNetworkRequestFactory_sslConfiguration(self.h), owned: true)
 
 proc setSslConfiguration*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, configuration: gen_qsslconfiguration_types.QSslConfiguration): void =
   fcQNetworkRequestFactory_setSslConfiguration(self.h, configuration.h)
 
 proc createRequest*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): gen_qnetworkrequest_types.QNetworkRequest =
-  gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequestFactory_createRequest(self.h))
+  gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequestFactory_createRequest(self.h), owned: true)
 
 proc createRequest*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, query: gen_qurlquery_types.QUrlQuery): gen_qnetworkrequest_types.QNetworkRequest =
-  gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequestFactory_createRequestQuery(self.h, query.h))
+  gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequestFactory_createRequestQuery(self.h, query.h), owned: true)
 
 proc createRequest*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, path: openArray[char]): gen_qnetworkrequest_types.QNetworkRequest =
-  gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequestFactory_createRequestPath(self.h, struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))))
+  gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequestFactory_createRequestPath(self.h, struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))), owned: true)
 
 proc createRequest*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, path: openArray[char], query: gen_qurlquery_types.QUrlQuery): gen_qnetworkrequest_types.QNetworkRequest =
-  gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequestFactory_createRequestPathQuery(self.h, struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), query.h))
+  gen_qnetworkrequest_types.QNetworkRequest(h: fcQNetworkRequestFactory_createRequestPathQuery(self.h, struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), query.h), owned: true)
 
 proc setCommonHeaders*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, headers: gen_qhttpheaders_types.QHttpHeaders): void =
   fcQNetworkRequestFactory_setCommonHeaders(self.h, headers.h)
 
 proc commonHeaders*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): gen_qhttpheaders_types.QHttpHeaders =
-  gen_qhttpheaders_types.QHttpHeaders(h: fcQNetworkRequestFactory_commonHeaders(self.h))
+  gen_qhttpheaders_types.QHttpHeaders(h: fcQNetworkRequestFactory_commonHeaders(self.h), owned: true)
 
 proc clearCommonHeaders*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): void =
   fcQNetworkRequestFactory_clearCommonHeaders(self.h)
@@ -174,7 +173,7 @@ proc transferTimeout*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFact
   fcQNetworkRequestFactory_transferTimeout(self.h)
 
 proc queryParameters*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): gen_qurlquery_types.QUrlQuery =
-  gen_qurlquery_types.QUrlQuery(h: fcQNetworkRequestFactory_queryParameters(self.h))
+  gen_qurlquery_types.QUrlQuery(h: fcQNetworkRequestFactory_queryParameters(self.h), owned: true)
 
 proc setQueryParameters*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, query: gen_qurlquery_types.QUrlQuery): void =
   fcQNetworkRequestFactory_setQueryParameters(self.h, query.h)
@@ -189,10 +188,10 @@ proc priority*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): c
   cint(fcQNetworkRequestFactory_priority(self.h))
 
 proc attribute*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, attribute: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQNetworkRequestFactory_attributeAttribute(self.h, cint(attribute)))
+  gen_qvariant_types.QVariant(h: fcQNetworkRequestFactory_attributeAttribute(self.h, cint(attribute)), owned: true)
 
 proc attribute*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, attribute: cint, defaultValue: gen_qvariant_types.QVariant): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQNetworkRequestFactory_attributeAttributeDefaultValue(self.h, cint(attribute), defaultValue.h))
+  gen_qvariant_types.QVariant(h: fcQNetworkRequestFactory_attributeAttributeDefaultValue(self.h, cint(attribute), defaultValue.h), owned: true)
 
 proc setAttribute*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory, attribute: cint, value: gen_qvariant_types.QVariant): void =
   fcQNetworkRequestFactory_setAttribute(self.h, cint(attribute), value.h)
@@ -204,15 +203,13 @@ proc clearAttributes*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFact
   fcQNetworkRequestFactory_clearAttributes(self.h)
 
 proc create*(T: type gen_qnetworkrequestfactory_types.QNetworkRequestFactory): gen_qnetworkrequestfactory_types.QNetworkRequestFactory =
-  let tmp = gen_qnetworkrequestfactory_types.QNetworkRequestFactory(h: fcQNetworkRequestFactory_new())
+  let tmp = gen_qnetworkrequestfactory_types.QNetworkRequestFactory(h: fcQNetworkRequestFactory_new(), owned: true)
   tmp
 proc create*(T: type gen_qnetworkrequestfactory_types.QNetworkRequestFactory,
     baseUrl: gen_qurl_types.QUrl): gen_qnetworkrequestfactory_types.QNetworkRequestFactory =
-  let tmp = gen_qnetworkrequestfactory_types.QNetworkRequestFactory(h: fcQNetworkRequestFactory_new2(baseUrl.h))
+  let tmp = gen_qnetworkrequestfactory_types.QNetworkRequestFactory(h: fcQNetworkRequestFactory_new2(baseUrl.h), owned: true)
   tmp
 proc create*(T: type gen_qnetworkrequestfactory_types.QNetworkRequestFactory,
     fromVal: gen_qnetworkrequestfactory_types.QNetworkRequestFactory): gen_qnetworkrequestfactory_types.QNetworkRequestFactory =
-  let tmp = gen_qnetworkrequestfactory_types.QNetworkRequestFactory(h: fcQNetworkRequestFactory_new3(fromVal.h))
+  let tmp = gen_qnetworkrequestfactory_types.QNetworkRequestFactory(h: fcQNetworkRequestFactory_new3(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qnetworkrequestfactory_types.QNetworkRequestFactory) =
-  fcQNetworkRequestFactory_delete(self.h)

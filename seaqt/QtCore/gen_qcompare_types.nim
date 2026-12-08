@@ -1,4 +1,4 @@
-type partial_ordering* {.inheritable, pure.} = object
+type partial_ordering* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink partial_ordering) =
   wasMoved(self)
   fcpartial_ordering_delete(h)
 
-type weak_ordering* {.inheritable, pure.} = object
+type weak_ordering* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -42,7 +42,7 @@ proc delete*(self: sink weak_ordering) =
   wasMoved(self)
   fcweak_ordering_delete(h)
 
-type strong_ordering* {.inheritable, pure.} = object
+type strong_ordering* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -62,7 +62,7 @@ proc delete*(self: sink strong_ordering) =
   wasMoved(self)
   fcstrong_ordering_delete(h)
 
-type QPartialOrdering* {.inheritable, pure.} = object
+type QPartialOrdering* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

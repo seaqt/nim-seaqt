@@ -259,7 +259,6 @@ proc fcQHttpHeaders_value_QHttpHeaders_WellKnownHeader_QByteArrayView(self: poin
 proc fcQHttpHeaders_new(): ptr cQHttpHeaders {.importc: "QHttpHeaders_new".}
 proc fcQHttpHeaders_new2(fromVal: pointer): ptr cQHttpHeaders {.importc: "QHttpHeaders_new_from".}
 proc fcQHttpHeaders_staticMetaObject(): pointer {.importc: "QHttpHeaders_staticMetaObject".}
-proc fcQHttpHeaders_delete(self: pointer) {.importc: "QHttpHeaders_delete".}
 
 proc operatorAssign*(self: gen_qhttpheaders_types.QHttpHeaders, fromVal: gen_qhttpheaders_types.QHttpHeaders): void =
   fcQHttpHeaders_operatorAssign(self.h, fromVal.h)
@@ -397,13 +396,11 @@ proc value*(self: gen_qhttpheaders_types.QHttpHeaders, name: cint, defaultValue:
   vx_ret
 
 proc create*(T: type gen_qhttpheaders_types.QHttpHeaders): gen_qhttpheaders_types.QHttpHeaders =
-  let tmp = gen_qhttpheaders_types.QHttpHeaders(h: fcQHttpHeaders_new())
+  let tmp = gen_qhttpheaders_types.QHttpHeaders(h: fcQHttpHeaders_new(), owned: true)
   tmp
 proc create*(T: type gen_qhttpheaders_types.QHttpHeaders,
     fromVal: gen_qhttpheaders_types.QHttpHeaders): gen_qhttpheaders_types.QHttpHeaders =
-  let tmp = gen_qhttpheaders_types.QHttpHeaders(h: fcQHttpHeaders_new2(fromVal.h))
+  let tmp = gen_qhttpheaders_types.QHttpHeaders(h: fcQHttpHeaders_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qhttpheaders_types.QHttpHeaders): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQHttpHeaders_staticMetaObject())
-proc delete*(self: gen_qhttpheaders_types.QHttpHeaders) =
-  fcQHttpHeaders_delete(self.h)

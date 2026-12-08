@@ -65,7 +65,6 @@ proc fcQMediaTimeRange_new(): ptr cQMediaTimeRange {.importc: "QMediaTimeRange_n
 proc fcQMediaTimeRange_new2(start: clonglong, endVal: clonglong): ptr cQMediaTimeRange {.importc: "QMediaTimeRange_new_qint64_qint64".}
 proc fcQMediaTimeRange_new3(param1: pointer): ptr cQMediaTimeRange {.importc: "QMediaTimeRange_new_QMediaTimeRange_Interval".}
 proc fcQMediaTimeRange_new4(fromVal: pointer): ptr cQMediaTimeRange {.importc: "QMediaTimeRange_new_QMediaTimeRange".}
-proc fcQMediaTimeRange_delete(self: pointer) {.importc: "QMediaTimeRange_delete".}
 proc fcQMediaTimeRangeInterval_start(self: pointer): clonglong {.importc: "QMediaTimeRange__Interval_start".}
 proc fcQMediaTimeRangeInterval_endX(self: pointer): clonglong {.importc: "QMediaTimeRange__Interval_end".}
 proc fcQMediaTimeRangeInterval_contains(self: pointer, time: clonglong): bool {.importc: "QMediaTimeRange__Interval_contains".}
@@ -76,7 +75,6 @@ proc fcQMediaTimeRangeInterval_operatorAssign(self: pointer, fromVal: pointer): 
 proc fcQMediaTimeRangeInterval_new(): ptr cQMediaTimeRangeInterval {.importc: "QMediaTimeRange__Interval_new".}
 proc fcQMediaTimeRangeInterval_new2(start: clonglong, endVal: clonglong): ptr cQMediaTimeRangeInterval {.importc: "QMediaTimeRange__Interval_new_start_end".}
 proc fcQMediaTimeRangeInterval_new3(fromVal: pointer): ptr cQMediaTimeRangeInterval {.importc: "QMediaTimeRange__Interval_new_from".}
-proc fcQMediaTimeRangeInterval_delete(self: pointer) {.importc: "QMediaTimeRange__Interval_delete".}
 
 proc operatorAssign*(self: gen_qmediatimerange_types.QMediaTimeRange, fromVal: gen_qmediatimerange_types.QMediaTimeRange): void =
   fcQMediaTimeRange_operatorAssign_QMediaTimeRange(self.h, fromVal.h)
@@ -101,7 +99,7 @@ proc intervals*(self: gen_qmediatimerange_types.QMediaTimeRange): seq[gen_qmedia
   var vx_ret = newSeq[gen_qmediatimerange_types.QMediaTimeRangeInterval](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qmediatimerange_types.QMediaTimeRangeInterval(h: v_outCast[i])
+    vx_ret[i] = gen_qmediatimerange_types.QMediaTimeRangeInterval(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -133,37 +131,35 @@ proc removeTimeRange*(self: gen_qmediatimerange_types.QMediaTimeRange, param1: g
   fcQMediaTimeRange_removeTimeRange(self.h, param1.h)
 
 proc operatorPlusAssign*(self: gen_qmediatimerange_types.QMediaTimeRange, param1: gen_qmediatimerange_types.QMediaTimeRange): gen_qmediatimerange_types.QMediaTimeRange =
-  gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_operatorPlusAssign_QMediaTimeRange(self.h, param1.h))
+  gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_operatorPlusAssign_QMediaTimeRange(self.h, param1.h), owned: false)
 
 proc operatorPlusAssign*(self: gen_qmediatimerange_types.QMediaTimeRange, param1: gen_qmediatimerange_types.QMediaTimeRangeInterval): gen_qmediatimerange_types.QMediaTimeRange =
-  gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_operatorPlusAssign_QMediaTimeRange_Interval(self.h, param1.h))
+  gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_operatorPlusAssign_QMediaTimeRange_Interval(self.h, param1.h), owned: false)
 
 proc operatorMinusAssign*(self: gen_qmediatimerange_types.QMediaTimeRange, param1: gen_qmediatimerange_types.QMediaTimeRange): gen_qmediatimerange_types.QMediaTimeRange =
-  gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_operatorMinusAssign_QMediaTimeRange(self.h, param1.h))
+  gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_operatorMinusAssign_QMediaTimeRange(self.h, param1.h), owned: false)
 
 proc operatorMinusAssign*(self: gen_qmediatimerange_types.QMediaTimeRange, param1: gen_qmediatimerange_types.QMediaTimeRangeInterval): gen_qmediatimerange_types.QMediaTimeRange =
-  gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_operatorMinusAssign_QMediaTimeRange_Interval(self.h, param1.h))
+  gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_operatorMinusAssign_QMediaTimeRange_Interval(self.h, param1.h), owned: false)
 
 proc clear*(self: gen_qmediatimerange_types.QMediaTimeRange): void =
   fcQMediaTimeRange_clear(self.h)
 
 proc create*(T: type gen_qmediatimerange_types.QMediaTimeRange): gen_qmediatimerange_types.QMediaTimeRange =
-  let tmp = gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_new())
+  let tmp = gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_new(), owned: true)
   tmp
 proc create*(T: type gen_qmediatimerange_types.QMediaTimeRange,
     start: clonglong, endVal: clonglong): gen_qmediatimerange_types.QMediaTimeRange =
-  let tmp = gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_new2(start, endVal))
+  let tmp = gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_new2(start, endVal), owned: true)
   tmp
 proc create*(T: type gen_qmediatimerange_types.QMediaTimeRange,
     param1: gen_qmediatimerange_types.QMediaTimeRangeInterval): gen_qmediatimerange_types.QMediaTimeRange =
-  let tmp = gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_new3(param1.h))
+  let tmp = gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_new3(param1.h), owned: true)
   tmp
 proc create*(T: type gen_qmediatimerange_types.QMediaTimeRange,
     fromVal: gen_qmediatimerange_types.QMediaTimeRange): gen_qmediatimerange_types.QMediaTimeRange =
-  let tmp = gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_new4(fromVal.h))
+  let tmp = gen_qmediatimerange_types.QMediaTimeRange(h: fcQMediaTimeRange_new4(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qmediatimerange_types.QMediaTimeRange) =
-  fcQMediaTimeRange_delete(self.h)
 proc start*(self: gen_qmediatimerange_types.QMediaTimeRangeInterval): clonglong =
   fcQMediaTimeRangeInterval_start(self.h)
 
@@ -177,24 +173,22 @@ proc isNormal*(self: gen_qmediatimerange_types.QMediaTimeRangeInterval): bool =
   fcQMediaTimeRangeInterval_isNormal(self.h)
 
 proc normalized*(self: gen_qmediatimerange_types.QMediaTimeRangeInterval): gen_qmediatimerange_types.QMediaTimeRangeInterval =
-  gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_normalized(self.h))
+  gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_normalized(self.h), owned: true)
 
 proc translated*(self: gen_qmediatimerange_types.QMediaTimeRangeInterval, offset: clonglong): gen_qmediatimerange_types.QMediaTimeRangeInterval =
-  gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_translated(self.h, offset))
+  gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_translated(self.h, offset), owned: true)
 
 proc operatorAssign*(self: gen_qmediatimerange_types.QMediaTimeRangeInterval, fromVal: gen_qmediatimerange_types.QMediaTimeRangeInterval): void =
   fcQMediaTimeRangeInterval_operatorAssign(self.h, fromVal.h)
 
 proc create*(T: type gen_qmediatimerange_types.QMediaTimeRangeInterval): gen_qmediatimerange_types.QMediaTimeRangeInterval =
-  let tmp = gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_new())
+  let tmp = gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_new(), owned: true)
   tmp
 proc create*(T: type gen_qmediatimerange_types.QMediaTimeRangeInterval,
     start: clonglong, endVal: clonglong): gen_qmediatimerange_types.QMediaTimeRangeInterval =
-  let tmp = gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_new2(start, endVal))
+  let tmp = gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_new2(start, endVal), owned: true)
   tmp
 proc create*(T: type gen_qmediatimerange_types.QMediaTimeRangeInterval,
     fromVal: gen_qmediatimerange_types.QMediaTimeRangeInterval): gen_qmediatimerange_types.QMediaTimeRangeInterval =
-  let tmp = gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_new3(fromVal.h))
+  let tmp = gen_qmediatimerange_types.QMediaTimeRangeInterval(h: fcQMediaTimeRangeInterval_new3(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qmediatimerange_types.QMediaTimeRangeInterval) =
-  fcQMediaTimeRangeInterval_delete(self.h)

@@ -140,7 +140,6 @@ proc fcQColorSpace_new14(primaries: cint, transferFunction: cint, gamma: float32
 proc fcQColorSpace_new15(whitePoint: pointer, redPoint: pointer, greenPoint: pointer, bluePoint: pointer, transferFunction: cint, gamma: float32): ptr cQColorSpace {.importc: "QColorSpace_new_whitePoint_redPoint_greenPoint_bluePoint_transferFunction_gamma".}
 proc fcQColorSpace_new16(primaryPoints: pointer, transferFunction: cint, gamma: float32): ptr cQColorSpace {.importc: "QColorSpace_new_primaryPoints_transferFunction_gamma".}
 proc fcQColorSpace_staticMetaObject(): pointer {.importc: "QColorSpace_staticMetaObject".}
-proc fcQColorSpace_delete(self: pointer) {.importc: "QColorSpace_delete".}
 proc fcQColorSpacePrimaryPoints_fromPrimaries(primaries: cint): pointer {.importc: "QColorSpace__PrimaryPoints_fromPrimaries".}
 proc fcQColorSpacePrimaryPoints_isValid(self: pointer): bool {.importc: "QColorSpace__PrimaryPoints_isValid".}
 proc fcQColorSpacePrimaryPoints_whitePoint(self: pointer): pointer {.importc: "QColorSpace__PrimaryPoints_whitePoint".}
@@ -152,7 +151,6 @@ proc fcQColorSpacePrimaryPoints_setGreenPoint(self: pointer, greenPoint: pointer
 proc fcQColorSpacePrimaryPoints_bluePoint(self: pointer): pointer {.importc: "QColorSpace__PrimaryPoints_bluePoint".}
 proc fcQColorSpacePrimaryPoints_setBluePoint(self: pointer, bluePoint: pointer): void {.importc: "QColorSpace__PrimaryPoints_setBluePoint".}
 proc fcQColorSpacePrimaryPoints_new(): ptr cQColorSpacePrimaryPoints {.importc: "QColorSpace__PrimaryPoints_new".}
-proc fcQColorSpacePrimaryPoints_delete(self: pointer) {.importc: "QColorSpace__PrimaryPoints_delete".}
 
 proc operatorAssign*(self: gen_qcolorspace_types.QColorSpace, fromVal: gen_qcolorspace_types.QColorSpace): void =
   fcQColorSpace_operatorAssign(self.h, fromVal.h)
@@ -204,14 +202,14 @@ proc setTransferFunctions*(self: gen_qcolorspace_types.QColorSpace, redTransferF
   fcQColorSpace_setTransferFunctions(self.h, struct_seaqt_array(len: csize_t(len(redTransferFunctionTable)), data: if len(redTransferFunctionTable) == 0: nil else: addr(redTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(greenTransferFunctionTable)), data: if len(greenTransferFunctionTable) == 0: nil else: addr(greenTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(blueTransferFunctionTable)), data: if len(blueTransferFunctionTable) == 0: nil else: addr(blueTransferFunctionTable_CArray[0])))
 
 proc withTransferFunction*(self: gen_qcolorspace_types.QColorSpace, transferFunction: cint): gen_qcolorspace_types.QColorSpace =
-  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_withTransferFunctionTransferFunction(self.h, cint(transferFunction)))
+  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_withTransferFunctionTransferFunction(self.h, cint(transferFunction)), owned: true)
 
 proc withTransferFunction*(self: gen_qcolorspace_types.QColorSpace, transferFunctionTable: openArray[uint16]): gen_qcolorspace_types.QColorSpace =
   var transferFunctionTable_CArray = newSeq[uint16](len(transferFunctionTable))
   for i in 0..<len(transferFunctionTable):
     transferFunctionTable_CArray[i] = transferFunctionTable[i]
 
-  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_withTransferFunctionTransferFunctionTable(self.h, struct_seaqt_array(len: csize_t(len(transferFunctionTable)), data: if len(transferFunctionTable) == 0: nil else: addr(transferFunctionTable_CArray[0]))))
+  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_withTransferFunctionTransferFunctionTable(self.h, struct_seaqt_array(len: csize_t(len(transferFunctionTable)), data: if len(transferFunctionTable) == 0: nil else: addr(transferFunctionTable_CArray[0]))), owned: true)
 
 proc withTransferFunctions*(self: gen_qcolorspace_types.QColorSpace, redTransferFunctionTable: openArray[uint16], greenTransferFunctionTable: openArray[uint16], blueTransferFunctionTable: openArray[uint16]): gen_qcolorspace_types.QColorSpace =
   var redTransferFunctionTable_CArray = newSeq[uint16](len(redTransferFunctionTable))
@@ -226,7 +224,7 @@ proc withTransferFunctions*(self: gen_qcolorspace_types.QColorSpace, redTransfer
   for i in 0..<len(blueTransferFunctionTable):
     blueTransferFunctionTable_CArray[i] = blueTransferFunctionTable[i]
 
-  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_withTransferFunctions(self.h, struct_seaqt_array(len: csize_t(len(redTransferFunctionTable)), data: if len(redTransferFunctionTable) == 0: nil else: addr(redTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(greenTransferFunctionTable)), data: if len(greenTransferFunctionTable) == 0: nil else: addr(greenTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(blueTransferFunctionTable)), data: if len(blueTransferFunctionTable) == 0: nil else: addr(blueTransferFunctionTable_CArray[0]))))
+  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_withTransferFunctions(self.h, struct_seaqt_array(len: csize_t(len(redTransferFunctionTable)), data: if len(redTransferFunctionTable) == 0: nil else: addr(redTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(greenTransferFunctionTable)), data: if len(greenTransferFunctionTable) == 0: nil else: addr(greenTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(blueTransferFunctionTable)), data: if len(blueTransferFunctionTable) == 0: nil else: addr(blueTransferFunctionTable_CArray[0]))), owned: true)
 
 proc setPrimaries*(self: gen_qcolorspace_types.QColorSpace, primariesId: cint): void =
   fcQColorSpace_setPrimariesPrimariesId(self.h, cint(primariesId))
@@ -238,13 +236,13 @@ proc setWhitePoint*(self: gen_qcolorspace_types.QColorSpace, whitePoint: gen_qpo
   fcQColorSpace_setWhitePoint(self.h, whitePoint.h)
 
 proc whitePoint*(self: gen_qcolorspace_types.QColorSpace): gen_qpoint_types.QPointF =
-  gen_qpoint_types.QPointF(h: fcQColorSpace_whitePoint(self.h))
+  gen_qpoint_types.QPointF(h: fcQColorSpace_whitePoint(self.h), owned: true)
 
 proc setPrimaryPoints*(self: gen_qcolorspace_types.QColorSpace, primaryPoints: gen_qcolorspace_types.QColorSpacePrimaryPoints): void =
   fcQColorSpace_setPrimaryPoints(self.h, primaryPoints.h)
 
 proc primaryPoints*(self: gen_qcolorspace_types.QColorSpace): gen_qcolorspace_types.QColorSpacePrimaryPoints =
-  gen_qcolorspace_types.QColorSpacePrimaryPoints(h: fcQColorSpace_primaryPoints(self.h))
+  gen_qcolorspace_types.QColorSpacePrimaryPoints(h: fcQColorSpace_primaryPoints(self.h), owned: true)
 
 proc transformModel*(self: gen_qcolorspace_types.QColorSpace): cint =
   cint(fcQColorSpace_transformModel(self.h))
@@ -262,7 +260,7 @@ proc isValidTarget*(self: gen_qcolorspace_types.QColorSpace): bool =
   fcQColorSpace_isValidTarget(self.h)
 
 proc fromIccProfile*(_: type gen_qcolorspace_types.QColorSpace, iccProfile: openArray[byte]): gen_qcolorspace_types.QColorSpace =
-  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_fromIccProfile(struct_seaqt_string(data: if len(iccProfile) > 0: addr iccProfile[0] else: nil, len: csize_t(len(iccProfile)))))
+  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_fromIccProfile(struct_seaqt_string(data: if len(iccProfile) > 0: addr iccProfile[0] else: nil, len: csize_t(len(iccProfile)))), owned: true)
 
 proc iccProfile*(self: gen_qcolorspace_types.QColorSpace): seq[byte] =
   var v_bytearray = fcQColorSpace_iccProfile(self.h)
@@ -271,27 +269,27 @@ proc iccProfile*(self: gen_qcolorspace_types.QColorSpace): seq[byte] =
   vx_ret
 
 proc transformationToColorSpace*(self: gen_qcolorspace_types.QColorSpace, colorspace: gen_qcolorspace_types.QColorSpace): gen_qcolortransform_types.QColorTransform =
-  gen_qcolortransform_types.QColorTransform(h: fcQColorSpace_transformationToColorSpace(self.h, colorspace.h))
+  gen_qcolortransform_types.QColorTransform(h: fcQColorSpace_transformationToColorSpace(self.h, colorspace.h), owned: true)
 
 proc ToQVariant*(self: gen_qcolorspace_types.QColorSpace): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQColorSpace_ToQVariant(self.h))
+  gen_qvariant_types.QVariant(h: fcQColorSpace_ToQVariant(self.h), owned: true)
 
 proc setTransferFunction*(self: gen_qcolorspace_types.QColorSpace, transferFunction: cint, gamma: float32): void =
   fcQColorSpace_setTransferFunctionTransferFunctionGamma(self.h, cint(transferFunction), gamma)
 
 proc withTransferFunction*(self: gen_qcolorspace_types.QColorSpace, transferFunction: cint, gamma: float32): gen_qcolorspace_types.QColorSpace =
-  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_withTransferFunctionTransferFunctionGamma(self.h, cint(transferFunction), gamma))
+  gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_withTransferFunctionTransferFunctionGamma(self.h, cint(transferFunction), gamma), owned: true)
 
 proc create*(T: type gen_qcolorspace_types.QColorSpace): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new())
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new(), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     namedColorSpace: cint): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new2(cint(namedColorSpace)))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new2(cint(namedColorSpace)), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     whitePoint: gen_qpoint_types.QPointF, transferFunction: cint): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new3(whitePoint.h, cint(transferFunction)))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new3(whitePoint.h, cint(transferFunction)), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     whitePoint: gen_qpoint_types.QPointF, transferFunctionTable: openArray[uint16]): gen_qcolorspace_types.QColorSpace =
@@ -299,15 +297,15 @@ proc create*(T: type gen_qcolorspace_types.QColorSpace,
   for i in 0..<len(transferFunctionTable):
     transferFunctionTable_CArray[i] = transferFunctionTable[i]
 
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new4(whitePoint.h, struct_seaqt_array(len: csize_t(len(transferFunctionTable)), data: if len(transferFunctionTable) == 0: nil else: addr(transferFunctionTable_CArray[0]))))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new4(whitePoint.h, struct_seaqt_array(len: csize_t(len(transferFunctionTable)), data: if len(transferFunctionTable) == 0: nil else: addr(transferFunctionTable_CArray[0]))), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     primaries: cint, transferFunction: cint): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new5(cint(primaries), cint(transferFunction)))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new5(cint(primaries), cint(transferFunction)), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     primaries: cint, gamma: float32): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new6(cint(primaries), gamma))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new6(cint(primaries), gamma), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     primaries: cint, transferFunctionTable: openArray[uint16]): gen_qcolorspace_types.QColorSpace =
@@ -315,15 +313,15 @@ proc create*(T: type gen_qcolorspace_types.QColorSpace,
   for i in 0..<len(transferFunctionTable):
     transferFunctionTable_CArray[i] = transferFunctionTable[i]
 
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new7(cint(primaries), struct_seaqt_array(len: csize_t(len(transferFunctionTable)), data: if len(transferFunctionTable) == 0: nil else: addr(transferFunctionTable_CArray[0]))))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new7(cint(primaries), struct_seaqt_array(len: csize_t(len(transferFunctionTable)), data: if len(transferFunctionTable) == 0: nil else: addr(transferFunctionTable_CArray[0]))), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     whitePoint: gen_qpoint_types.QPointF, redPoint: gen_qpoint_types.QPointF, greenPoint: gen_qpoint_types.QPointF, bluePoint: gen_qpoint_types.QPointF, transferFunction: cint): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new8(whitePoint.h, redPoint.h, greenPoint.h, bluePoint.h, cint(transferFunction)))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new8(whitePoint.h, redPoint.h, greenPoint.h, bluePoint.h, cint(transferFunction)), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     primaryPoints: gen_qcolorspace_types.QColorSpacePrimaryPoints, transferFunction: cint): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new9(primaryPoints.h, cint(transferFunction)))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new9(primaryPoints.h, cint(transferFunction)), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     whitePoint: gen_qpoint_types.QPointF, redPoint: gen_qpoint_types.QPointF, greenPoint: gen_qpoint_types.QPointF, bluePoint: gen_qpoint_types.QPointF, transferFunctionTable: openArray[uint16]): gen_qcolorspace_types.QColorSpace =
@@ -331,7 +329,7 @@ proc create*(T: type gen_qcolorspace_types.QColorSpace,
   for i in 0..<len(transferFunctionTable):
     transferFunctionTable_CArray[i] = transferFunctionTable[i]
 
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new10(whitePoint.h, redPoint.h, greenPoint.h, bluePoint.h, struct_seaqt_array(len: csize_t(len(transferFunctionTable)), data: if len(transferFunctionTable) == 0: nil else: addr(transferFunctionTable_CArray[0]))))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new10(whitePoint.h, redPoint.h, greenPoint.h, bluePoint.h, struct_seaqt_array(len: csize_t(len(transferFunctionTable)), data: if len(transferFunctionTable) == 0: nil else: addr(transferFunctionTable_CArray[0]))), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     whitePoint: gen_qpoint_types.QPointF, redPoint: gen_qpoint_types.QPointF, greenPoint: gen_qpoint_types.QPointF, bluePoint: gen_qpoint_types.QPointF, redTransferFunctionTable: openArray[uint16], greenTransferFunctionTable: openArray[uint16], blueTransferFunctionTable: openArray[uint16]): gen_qcolorspace_types.QColorSpace =
@@ -347,64 +345,60 @@ proc create*(T: type gen_qcolorspace_types.QColorSpace,
   for i in 0..<len(blueTransferFunctionTable):
     blueTransferFunctionTable_CArray[i] = blueTransferFunctionTable[i]
 
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new11(whitePoint.h, redPoint.h, greenPoint.h, bluePoint.h, struct_seaqt_array(len: csize_t(len(redTransferFunctionTable)), data: if len(redTransferFunctionTable) == 0: nil else: addr(redTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(greenTransferFunctionTable)), data: if len(greenTransferFunctionTable) == 0: nil else: addr(greenTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(blueTransferFunctionTable)), data: if len(blueTransferFunctionTable) == 0: nil else: addr(blueTransferFunctionTable_CArray[0]))))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new11(whitePoint.h, redPoint.h, greenPoint.h, bluePoint.h, struct_seaqt_array(len: csize_t(len(redTransferFunctionTable)), data: if len(redTransferFunctionTable) == 0: nil else: addr(redTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(greenTransferFunctionTable)), data: if len(greenTransferFunctionTable) == 0: nil else: addr(greenTransferFunctionTable_CArray[0])), struct_seaqt_array(len: csize_t(len(blueTransferFunctionTable)), data: if len(blueTransferFunctionTable) == 0: nil else: addr(blueTransferFunctionTable_CArray[0]))), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     fromVal: gen_qcolorspace_types.QColorSpace): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new12(fromVal.h))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new12(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     whitePoint: gen_qpoint_types.QPointF, transferFunction: cint, gamma: float32): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new13(whitePoint.h, cint(transferFunction), gamma))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new13(whitePoint.h, cint(transferFunction), gamma), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     primaries: cint, transferFunction: cint, gamma: float32): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new14(cint(primaries), cint(transferFunction), gamma))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new14(cint(primaries), cint(transferFunction), gamma), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     whitePoint: gen_qpoint_types.QPointF, redPoint: gen_qpoint_types.QPointF, greenPoint: gen_qpoint_types.QPointF, bluePoint: gen_qpoint_types.QPointF, transferFunction: cint, gamma: float32): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new15(whitePoint.h, redPoint.h, greenPoint.h, bluePoint.h, cint(transferFunction), gamma))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new15(whitePoint.h, redPoint.h, greenPoint.h, bluePoint.h, cint(transferFunction), gamma), owned: true)
   tmp
 proc create*(T: type gen_qcolorspace_types.QColorSpace,
     primaryPoints: gen_qcolorspace_types.QColorSpacePrimaryPoints, transferFunction: cint, gamma: float32): gen_qcolorspace_types.QColorSpace =
-  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new16(primaryPoints.h, cint(transferFunction), gamma))
+  let tmp = gen_qcolorspace_types.QColorSpace(h: fcQColorSpace_new16(primaryPoints.h, cint(transferFunction), gamma), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qcolorspace_types.QColorSpace): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQColorSpace_staticMetaObject())
-proc delete*(self: gen_qcolorspace_types.QColorSpace) =
-  fcQColorSpace_delete(self.h)
 proc fromPrimaries*(_: type gen_qcolorspace_types.QColorSpacePrimaryPoints, primaries: cint): gen_qcolorspace_types.QColorSpacePrimaryPoints =
-  gen_qcolorspace_types.QColorSpacePrimaryPoints(h: fcQColorSpacePrimaryPoints_fromPrimaries(cint(primaries)))
+  gen_qcolorspace_types.QColorSpacePrimaryPoints(h: fcQColorSpacePrimaryPoints_fromPrimaries(cint(primaries)), owned: true)
 
 proc isValid*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints): bool =
   fcQColorSpacePrimaryPoints_isValid(self.h)
 
 proc whitePoint*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints): gen_qpoint_types.QPointF =
-  gen_qpoint_types.QPointF(h: fcQColorSpacePrimaryPoints_whitePoint(self.h))
+  gen_qpoint_types.QPointF(h: fcQColorSpacePrimaryPoints_whitePoint(self.h), owned: true)
 
 proc setWhitePoint*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints, whitePoint: gen_qpoint_types.QPointF): void =
   fcQColorSpacePrimaryPoints_setWhitePoint(self.h, whitePoint.h)
 
 proc redPoint*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints): gen_qpoint_types.QPointF =
-  gen_qpoint_types.QPointF(h: fcQColorSpacePrimaryPoints_redPoint(self.h))
+  gen_qpoint_types.QPointF(h: fcQColorSpacePrimaryPoints_redPoint(self.h), owned: true)
 
 proc setRedPoint*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints, redPoint: gen_qpoint_types.QPointF): void =
   fcQColorSpacePrimaryPoints_setRedPoint(self.h, redPoint.h)
 
 proc greenPoint*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints): gen_qpoint_types.QPointF =
-  gen_qpoint_types.QPointF(h: fcQColorSpacePrimaryPoints_greenPoint(self.h))
+  gen_qpoint_types.QPointF(h: fcQColorSpacePrimaryPoints_greenPoint(self.h), owned: true)
 
 proc setGreenPoint*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints, greenPoint: gen_qpoint_types.QPointF): void =
   fcQColorSpacePrimaryPoints_setGreenPoint(self.h, greenPoint.h)
 
 proc bluePoint*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints): gen_qpoint_types.QPointF =
-  gen_qpoint_types.QPointF(h: fcQColorSpacePrimaryPoints_bluePoint(self.h))
+  gen_qpoint_types.QPointF(h: fcQColorSpacePrimaryPoints_bluePoint(self.h), owned: true)
 
 proc setBluePoint*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints, bluePoint: gen_qpoint_types.QPointF): void =
   fcQColorSpacePrimaryPoints_setBluePoint(self.h, bluePoint.h)
 
 proc create*(T: type gen_qcolorspace_types.QColorSpacePrimaryPoints): gen_qcolorspace_types.QColorSpacePrimaryPoints =
-  let tmp = gen_qcolorspace_types.QColorSpacePrimaryPoints(h: fcQColorSpacePrimaryPoints_new())
+  let tmp = gen_qcolorspace_types.QColorSpacePrimaryPoints(h: fcQColorSpacePrimaryPoints_new(), owned: true)
   tmp
-proc delete*(self: gen_qcolorspace_types.QColorSpacePrimaryPoints) =
-  fcQColorSpacePrimaryPoints_delete(self.h)

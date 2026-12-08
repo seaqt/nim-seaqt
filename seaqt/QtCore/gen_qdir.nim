@@ -161,7 +161,6 @@ proc fcQDir_new3(path: struct_seaqt_string, nameFilter: struct_seaqt_string): pt
 proc fcQDir_new4(path: struct_seaqt_string): ptr cQDir {.importc: "QDir_new_path".}
 proc fcQDir_new5(path: struct_seaqt_string, nameFilter: struct_seaqt_string, sort: cint): ptr cQDir {.importc: "QDir_new_path_nameFilter_sort".}
 proc fcQDir_new6(path: struct_seaqt_string, nameFilter: struct_seaqt_string, sort: cint, filter: cint): ptr cQDir {.importc: "QDir_new_path_nameFilter_sort_filter".}
-proc fcQDir_delete(self: pointer) {.importc: "QDir_delete".}
 
 proc operatorAssign*(self: gen_qdir_types.QDir, fromVal: gen_qdir_types.QDir): void =
   fcQDir_operatorAssign(self.h, fromVal.h)
@@ -342,7 +341,7 @@ proc entryInfoList*(self: gen_qdir_types.QDir): seq[gen_qfileinfo_types.QFileInf
   var vx_ret = newSeq[gen_qfileinfo_types.QFileInfo](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i])
+    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -355,7 +354,7 @@ proc entryInfoList*(self: gen_qdir_types.QDir, nameFilters: openArray[string]): 
   var vx_ret = newSeq[gen_qfileinfo_types.QFileInfo](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i])
+    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -412,21 +411,21 @@ proc drives*(_: type gen_qdir_types.QDir): seq[gen_qfileinfo_types.QFileInfo] =
   var vx_ret = newSeq[gen_qfileinfo_types.QFileInfo](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i])
+    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
 proc listSeparator*(_: type gen_qdir_types.QDir): gen_qchar_types.QChar =
-  gen_qchar_types.QChar(h: fcQDir_listSeparator())
+  gen_qchar_types.QChar(h: fcQDir_listSeparator(), owned: true)
 
 proc separator*(_: type gen_qdir_types.QDir): gen_qchar_types.QChar =
-  gen_qchar_types.QChar(h: fcQDir_separator())
+  gen_qchar_types.QChar(h: fcQDir_separator(), owned: true)
 
 proc setCurrent*(_: type gen_qdir_types.QDir, path: openArray[char]): bool =
   fcQDir_setCurrent(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))))
 
 proc current*(_: type gen_qdir_types.QDir): gen_qdir_types.QDir =
-  gen_qdir_types.QDir(h: fcQDir_current())
+  gen_qdir_types.QDir(h: fcQDir_current(), owned: true)
 
 proc currentPath*(_: type gen_qdir_types.QDir): string =
   let v_ms = fcQDir_currentPath()
@@ -435,7 +434,7 @@ proc currentPath*(_: type gen_qdir_types.QDir): string =
   vx_ret
 
 proc home*(_: type gen_qdir_types.QDir): gen_qdir_types.QDir =
-  gen_qdir_types.QDir(h: fcQDir_home())
+  gen_qdir_types.QDir(h: fcQDir_home(), owned: true)
 
 proc homePath*(_: type gen_qdir_types.QDir): string =
   let v_ms = fcQDir_homePath()
@@ -444,7 +443,7 @@ proc homePath*(_: type gen_qdir_types.QDir): string =
   vx_ret
 
 proc root*(_: type gen_qdir_types.QDir): gen_qdir_types.QDir =
-  gen_qdir_types.QDir(h: fcQDir_root())
+  gen_qdir_types.QDir(h: fcQDir_root(), owned: true)
 
 proc rootPath*(_: type gen_qdir_types.QDir): string =
   let v_ms = fcQDir_rootPath()
@@ -453,7 +452,7 @@ proc rootPath*(_: type gen_qdir_types.QDir): string =
   vx_ret
 
 proc temp*(_: type gen_qdir_types.QDir): gen_qdir_types.QDir =
-  gen_qdir_types.QDir(h: fcQDir_temp())
+  gen_qdir_types.QDir(h: fcQDir_temp(), owned: true)
 
 proc tempPath*(_: type gen_qdir_types.QDir): string =
   let v_ms = fcQDir_tempPath()
@@ -544,7 +543,7 @@ proc entryInfoList*(self: gen_qdir_types.QDir, filters: cint): seq[gen_qfileinfo
   var vx_ret = newSeq[gen_qfileinfo_types.QFileInfo](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i])
+    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -553,7 +552,7 @@ proc entryInfoList*(self: gen_qdir_types.QDir, filters: cint, sort: cint): seq[g
   var vx_ret = newSeq[gen_qfileinfo_types.QFileInfo](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i])
+    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -566,7 +565,7 @@ proc entryInfoList*(self: gen_qdir_types.QDir, nameFilters: openArray[string], f
   var vx_ret = newSeq[gen_qfileinfo_types.QFileInfo](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i])
+    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -579,32 +578,30 @@ proc entryInfoList*(self: gen_qdir_types.QDir, nameFilters: openArray[string], f
   var vx_ret = newSeq[gen_qfileinfo_types.QFileInfo](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i])
+    vx_ret[i] = gen_qfileinfo_types.QFileInfo(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
 proc create*(T: type gen_qdir_types.QDir,
     fromVal: gen_qdir_types.QDir): gen_qdir_types.QDir =
-  let tmp = gen_qdir_types.QDir(h: fcQDir_new(fromVal.h))
+  let tmp = gen_qdir_types.QDir(h: fcQDir_new(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qdir_types.QDir): gen_qdir_types.QDir =
-  let tmp = gen_qdir_types.QDir(h: fcQDir_new2())
+  let tmp = gen_qdir_types.QDir(h: fcQDir_new2(), owned: true)
   tmp
 proc create*(T: type gen_qdir_types.QDir,
     path: openArray[char], nameFilter: openArray[char]): gen_qdir_types.QDir =
-  let tmp = gen_qdir_types.QDir(h: fcQDir_new3(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_string(data: if len(nameFilter) > 0: addr nameFilter[0] else: nil, len: csize_t(len(nameFilter)))))
+  let tmp = gen_qdir_types.QDir(h: fcQDir_new3(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_string(data: if len(nameFilter) > 0: addr nameFilter[0] else: nil, len: csize_t(len(nameFilter)))), owned: true)
   tmp
 proc create*(T: type gen_qdir_types.QDir,
     path: openArray[char]): gen_qdir_types.QDir =
-  let tmp = gen_qdir_types.QDir(h: fcQDir_new4(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))))
+  let tmp = gen_qdir_types.QDir(h: fcQDir_new4(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path)))), owned: true)
   tmp
 proc create*(T: type gen_qdir_types.QDir,
     path: openArray[char], nameFilter: openArray[char], sort: cint): gen_qdir_types.QDir =
-  let tmp = gen_qdir_types.QDir(h: fcQDir_new5(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_string(data: if len(nameFilter) > 0: addr nameFilter[0] else: nil, len: csize_t(len(nameFilter))), cint(sort)))
+  let tmp = gen_qdir_types.QDir(h: fcQDir_new5(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_string(data: if len(nameFilter) > 0: addr nameFilter[0] else: nil, len: csize_t(len(nameFilter))), cint(sort)), owned: true)
   tmp
 proc create*(T: type gen_qdir_types.QDir,
     path: openArray[char], nameFilter: openArray[char], sort: cint, filter: cint): gen_qdir_types.QDir =
-  let tmp = gen_qdir_types.QDir(h: fcQDir_new6(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_string(data: if len(nameFilter) > 0: addr nameFilter[0] else: nil, len: csize_t(len(nameFilter))), cint(sort), cint(filter)))
+  let tmp = gen_qdir_types.QDir(h: fcQDir_new6(struct_seaqt_string(data: if len(path) > 0: addr path[0] else: nil, len: csize_t(len(path))), struct_seaqt_string(data: if len(nameFilter) > 0: addr nameFilter[0] else: nil, len: csize_t(len(nameFilter))), cint(sort), cint(filter)), owned: true)
   tmp
-proc delete*(self: gen_qdir_types.QDir) =
-  fcQDir_delete(self.h)

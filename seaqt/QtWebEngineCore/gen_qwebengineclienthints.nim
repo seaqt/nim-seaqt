@@ -87,10 +87,9 @@ proc fcQWebEngineClientHints_protectedbase_senderSignalIndex(self: pointer): cin
 proc fcQWebEngineClientHints_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QWebEngineClientHints_protectedbase_receivers".}
 proc fcQWebEngineClientHints_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QWebEngineClientHints_protectedbase_isSignalConnected".}
 proc fcQWebEngineClientHints_staticMetaObject(): pointer {.importc: "QWebEngineClientHints_staticMetaObject".}
-proc fcQWebEngineClientHints_delete(self: pointer) {.importc: "QWebEngineClientHints_delete".}
 
 proc metaObject*(self: gen_qwebengineclienthints_types.QWebEngineClientHints): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineClientHints_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineClientHints_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qwebengineclienthints_types.QWebEngineClientHints, param1: cstring): pointer =
   fcQWebEngineClientHints_metacast(self.h, param1)
@@ -154,7 +153,7 @@ proc fullVersionList*(self: gen_qwebengineclienthints_types.QWebEngineClientHint
     c_free(vx_mapkey_ms.data)
     var v_entry_Key = vx_mapkeyx_ret
 
-    var v_entry_Value = gen_qvariant_types.QVariant(h: v_Values[i])
+    var v_entry_Value = gen_qvariant_types.QVariant(h: v_Values[i], owned: true)
 
     vx_ret[v_entry_Key] = v_entry_Value
   c_free(v_mm.keys)
@@ -201,8 +200,11 @@ proc setFullVersionList*(self: gen_qwebengineclienthints_types.QWebEngineClientH
   var fullVersionList_Keys_CArray = newSeq[struct_seaqt_string](len(fullVersionList))
   var fullVersionList_Values_CArray = newSeq[pointer](len(fullVersionList))
   var fullVersionList_ctr = 0
-  for fullVersionList_k, fullVersionList_v in fullVersionList:
+  for fullVersionList_k in fullVersionList.keys():
     fullVersionList_Keys_CArray[fullVersionList_ctr] = struct_seaqt_string(data: if len(fullVersionList_k) > 0: addr fullVersionList_k[0] else: nil, len: csize_t(len(fullVersionList_k)))
+    fullVersionList_ctr += 1
+  fullVersionList_ctr = 0
+  for fullVersionList_v in fullVersionList.values():
     fullVersionList_Values_CArray[fullVersionList_ctr] = fullVersionList_v.h
     fullVersionList_ctr += 1
 
@@ -240,7 +242,7 @@ proc tr*(_: type gen_qwebengineclienthints_types.QWebEngineClientHints, s: cstri
   vx_ret
 
 proc sender*(self: gen_qwebengineclienthints_types.QWebEngineClientHints): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQWebEngineClientHints_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQWebEngineClientHints_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qwebengineclienthints_types.QWebEngineClientHints): cint =
   fcQWebEngineClientHints_protectedbase_senderSignalIndex(self.h)
@@ -253,5 +255,3 @@ proc isSignalConnected*(self: gen_qwebengineclienthints_types.QWebEngineClientHi
 
 proc staticMetaObject*(_: type gen_qwebengineclienthints_types.QWebEngineClientHints): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQWebEngineClientHints_staticMetaObject())
-proc delete*(self: gen_qwebengineclienthints_types.QWebEngineClientHints) =
-  fcQWebEngineClientHints_delete(self.h)

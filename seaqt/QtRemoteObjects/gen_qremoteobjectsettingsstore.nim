@@ -100,10 +100,9 @@ proc fcQRemoteObjectSettingsStore_protectedbase_isSignalConnected(self: pointer,
 proc fcQRemoteObjectSettingsStore_new(vtbl: pointer, vdata: csize_t): ptr cQRemoteObjectSettingsStore {.importc: "QRemoteObjectSettingsStore_new".}
 proc fcQRemoteObjectSettingsStore_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQRemoteObjectSettingsStore {.importc: "QRemoteObjectSettingsStore_new_parent".}
 proc fcQRemoteObjectSettingsStore_staticMetaObject(): pointer {.importc: "QRemoteObjectSettingsStore_staticMetaObject".}
-proc fcQRemoteObjectSettingsStore_delete(self: pointer) {.importc: "QRemoteObjectSettingsStore_delete".}
 
 proc metaObject*(self: gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectSettingsStore_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectSettingsStore_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore, param1: cstring): pointer =
   fcQRemoteObjectSettingsStore_metacast(self.h, param1)
@@ -129,7 +128,7 @@ proc restoreProperties*(self: gen_qremoteobjectsettingsstore_types.QRemoteObject
   var vx_ret = newSeq[gen_qvariant_types.QVariant](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i])
+    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -157,7 +156,8 @@ type QRemoteObjectSettingsStorechildEventProc* = proc(self: QRemoteObjectSetting
 type QRemoteObjectSettingsStorecustomEventProc* = proc(self: QRemoteObjectSettingsStore, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QRemoteObjectSettingsStoreconnectNotifyProc* = proc(self: QRemoteObjectSettingsStore, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QRemoteObjectSettingsStoredisconnectNotifyProc* = proc(self: QRemoteObjectSettingsStore, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QRemoteObjectSettingsStoreVTable* = object
+
+type QRemoteObjectSettingsStoreVTable* {.inheritable, pure.} = object
   vtbl: cQRemoteObjectSettingsStoreVTable
   metaObject*: QRemoteObjectSettingsStoremetaObjectProc
   metacast*: QRemoteObjectSettingsStoremetacastProc
@@ -173,7 +173,7 @@ type QRemoteObjectSettingsStoreVTable* = object
   disconnectNotify*: QRemoteObjectSettingsStoredisconnectNotifyProc
 
 proc QRemoteObjectSettingsStoremetaObject*(self: gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectSettingsStore_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectSettingsStore_virtualbase_metaObject(self.h), owned: false)
 
 proc QRemoteObjectSettingsStoremetacast*(self: gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore, param1: cstring): pointer =
   fcQRemoteObjectSettingsStore_virtualbase_metacast(self.h, param1)
@@ -193,7 +193,7 @@ proc QRemoteObjectSettingsStorerestoreProperties*(self: gen_qremoteobjectsetting
   var vx_ret = newSeq[gen_qvariant_types.QVariant](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i])
+    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -223,7 +223,10 @@ proc fcQRemoteObjectSettingsStore_vtable_callback_metaObject(self: pointer): poi
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
   let self = QRemoteObjectSettingsStore(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectSettingsStore_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
@@ -256,7 +259,7 @@ proc fcQRemoteObjectSettingsStore_vtable_callback_saveProperties(self: pointer, 
   var vvaluesx_ret = newSeq[gen_qvariant_types.QVariant](int(vvalues_ma.len))
   let vvalues_outCast = cast[ptr UncheckedArray[pointer]](vvalues_ma.data)
   for i in 0 ..< vvalues_ma.len:
-    vvaluesx_ret[i] = gen_qvariant_types.QVariant(h: vvalues_outCast[i])
+    vvaluesx_ret[i] = gen_qvariant_types.QVariant(h: vvalues_outCast[i], owned: true)
   c_free(vvalues_ma.data)
   let slotval3 = vvaluesx_ret
   vtbl[].saveProperties(self, slotval1, slotval2, slotval3)
@@ -275,53 +278,56 @@ proc fcQRemoteObjectSettingsStore_vtable_callback_restoreProperties(self: pointe
   var virtualReturn = vtbl[].restoreProperties(self, slotval1, slotval2)
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
 proc fcQRemoteObjectSettingsStore_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
   let self = QRemoteObjectSettingsStore(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQRemoteObjectSettingsStore_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
   let self = QRemoteObjectSettingsStore(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectSettingsStore_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
   let self = QRemoteObjectSettingsStore(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQRemoteObjectSettingsStore_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
   let self = QRemoteObjectSettingsStore(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQRemoteObjectSettingsStore_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
   let self = QRemoteObjectSettingsStore(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQRemoteObjectSettingsStore_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
   let self = QRemoteObjectSettingsStore(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQRemoteObjectSettingsStore_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRemoteObjectSettingsStoreVTable](fcQRemoteObjectSettingsStore_vdata(self)[])
   let self = QRemoteObjectSettingsStore(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQRemoteObjectSettingsStore* {.inheritable.} = ref object of QRemoteObjectSettingsStore
@@ -355,7 +361,10 @@ method disconnectNotify*(self: VirtualQRemoteObjectSettingsStore, signal: gen_qm
 proc fcQRemoteObjectSettingsStore_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRemoteObjectSettingsStore_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
@@ -385,7 +394,7 @@ proc fcQRemoteObjectSettingsStore_method_callback_saveProperties(self: pointer, 
   var vvaluesx_ret = newSeq[gen_qvariant_types.QVariant](int(vvalues_ma.len))
   let vvalues_outCast = cast[ptr UncheckedArray[pointer]](vvalues_ma.data)
   for i in 0 ..< vvalues_ma.len:
-    vvaluesx_ret[i] = gen_qvariant_types.QVariant(h: vvalues_outCast[i])
+    vvaluesx_ret[i] = gen_qvariant_types.QVariant(h: vvalues_outCast[i], owned: true)
   c_free(vvalues_ma.data)
   let slotval3 = vvaluesx_ret
   inst.saveProperties(slotval1, slotval2, slotval3)
@@ -403,51 +412,54 @@ proc fcQRemoteObjectSettingsStore_method_callback_restoreProperties(self: pointe
   var virtualReturn = inst.restoreProperties(slotval1, slotval2)
   var virtualReturn_CArray = cast[ptr UncheckedArray[pointer]](if len(virtualReturn) > 0: c_malloc(c_sizet(sizeof(pointer) * len(virtualReturn))) else: nil)
   for i in 0..<len(virtualReturn):
-    virtualReturn_CArray[i] = virtualReturn[i].h
+    virtualReturn[i].owned = false # TODO move?
+    let virtualReturn_i_h = virtualReturn[i].h
+    virtualReturn[i].h = nil
+    virtualReturn_CArray[i] = virtualReturn_i_h
 
   struct_seaqt_array(len: csize_t(len(virtualReturn)), data: if len(virtualReturn) == 0: nil else: addr(virtualReturn_CArray[0]))
 
 proc fcQRemoteObjectSettingsStore_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQRemoteObjectSettingsStore_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQRemoteObjectSettingsStore_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQRemoteObjectSettingsStore_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQRemoteObjectSettingsStore_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQRemoteObjectSettingsStore_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQRemoteObjectSettingsStore_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRemoteObjectSettingsStore](fcQRemoteObjectSettingsStore_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectSettingsStore_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectSettingsStore_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore): cint =
   fcQRemoteObjectSettingsStore_protectedbase_senderSignalIndex(self.h)
@@ -489,7 +501,7 @@ proc create*(T: type gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsS
     vtbl[].vtbl.connectNotify = fcQRemoteObjectSettingsStore_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectSettingsStore_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore(h: fcQRemoteObjectSettingsStore_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore(h: fcQRemoteObjectSettingsStore_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQRemoteObjectSettingsStore_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore,
@@ -524,13 +536,14 @@ proc create*(T: type gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsS
     vtbl[].vtbl.connectNotify = fcQRemoteObjectSettingsStore_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRemoteObjectSettingsStore_vtable_callback_disconnectNotify
-  let tmp = gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore(h: fcQRemoteObjectSettingsStore_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore(h: fcQRemoteObjectSettingsStore_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQRemoteObjectSettingsStore_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQRemoteObjectSettingsStore_mvtbl = cQRemoteObjectSettingsStoreVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQRemoteObjectSettingsStore()[])](self.fcQRemoteObjectSettingsStore_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQRemoteObjectSettingsStore_method_callback_metaObject,
   metacast: fcQRemoteObjectSettingsStore_method_callback_metacast,
@@ -562,5 +575,3 @@ proc create*(T: type gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsS
 
 proc staticMetaObject*(_: type gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectSettingsStore_staticMetaObject())
-proc delete*(self: gen_qremoteobjectsettingsstore_types.QRemoteObjectSettingsStore) =
-  fcQRemoteObjectSettingsStore_delete(self.h)

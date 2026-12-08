@@ -93,10 +93,9 @@ proc fcQAccessibilityHints_protectedbase_isSignalConnected(self: pointer, signal
 proc fcQAccessibilityHints_new(vtbl: pointer, vdata: csize_t): ptr cQAccessibilityHints {.importc: "QAccessibilityHints_new".}
 proc fcQAccessibilityHints_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQAccessibilityHints {.importc: "QAccessibilityHints_new_parent".}
 proc fcQAccessibilityHints_staticMetaObject(): pointer {.importc: "QAccessibilityHints_staticMetaObject".}
-proc fcQAccessibilityHints_delete(self: pointer) {.importc: "QAccessibilityHints_delete".}
 
 proc metaObject*(self: gen_qaccessibilityhints_types.QAccessibilityHints): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQAccessibilityHints_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQAccessibilityHints_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qaccessibilityhints_types.QAccessibilityHints, param1: cstring): pointer =
   fcQAccessibilityHints_metacast(self.h, param1)
@@ -155,7 +154,8 @@ type QAccessibilityHintschildEventProc* = proc(self: QAccessibilityHints, event:
 type QAccessibilityHintscustomEventProc* = proc(self: QAccessibilityHints, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QAccessibilityHintsconnectNotifyProc* = proc(self: QAccessibilityHints, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QAccessibilityHintsdisconnectNotifyProc* = proc(self: QAccessibilityHints, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QAccessibilityHintsVTable* = object
+
+type QAccessibilityHintsVTable* {.inheritable, pure.} = object
   vtbl: cQAccessibilityHintsVTable
   metaObject*: QAccessibilityHintsmetaObjectProc
   metacast*: QAccessibilityHintsmetacastProc
@@ -169,7 +169,7 @@ type QAccessibilityHintsVTable* = object
   disconnectNotify*: QAccessibilityHintsdisconnectNotifyProc
 
 proc QAccessibilityHintsmetaObject*(self: gen_qaccessibilityhints_types.QAccessibilityHints): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQAccessibilityHints_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQAccessibilityHints_virtualbase_metaObject(self.h), owned: false)
 
 proc QAccessibilityHintsmetacast*(self: gen_qaccessibilityhints_types.QAccessibilityHints, param1: cstring): pointer =
   fcQAccessibilityHints_virtualbase_metacast(self.h, param1)
@@ -203,7 +203,10 @@ proc fcQAccessibilityHints_vtable_callback_metaObject(self: pointer): pointer {.
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
   let self = QAccessibilityHints(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibilityHints_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
@@ -224,46 +227,46 @@ proc fcQAccessibilityHints_vtable_callback_metacall(self: pointer, param1: cint,
 proc fcQAccessibilityHints_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
   let self = QAccessibilityHints(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQAccessibilityHints_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
   let self = QAccessibilityHints(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQAccessibilityHints_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
   let self = QAccessibilityHints(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQAccessibilityHints_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
   let self = QAccessibilityHints(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQAccessibilityHints_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
   let self = QAccessibilityHints(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQAccessibilityHints_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
   let self = QAccessibilityHints(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQAccessibilityHints_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QAccessibilityHintsVTable](fcQAccessibilityHints_vdata(self)[])
   let self = QAccessibilityHints(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQAccessibilityHints* {.inheritable.} = ref object of QAccessibilityHints
@@ -293,7 +296,10 @@ method disconnectNotify*(self: VirtualQAccessibilityHints, signal: gen_qmetaobje
 proc fcQAccessibilityHints_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQAccessibilityHints_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
@@ -311,45 +317,45 @@ proc fcQAccessibilityHints_method_callback_metacall(self: pointer, param1: cint,
 
 proc fcQAccessibilityHints_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQAccessibilityHints_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQAccessibilityHints_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQAccessibilityHints_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQAccessibilityHints_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQAccessibilityHints_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQAccessibilityHints_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQAccessibilityHints](fcQAccessibilityHints_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qaccessibilityhints_types.QAccessibilityHints): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQAccessibilityHints_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQAccessibilityHints_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qaccessibilityhints_types.QAccessibilityHints): cint =
   fcQAccessibilityHints_protectedbase_senderSignalIndex(self.h)
@@ -387,7 +393,7 @@ proc create*(T: type gen_qaccessibilityhints_types.QAccessibilityHints,
     vtbl[].vtbl.connectNotify = fcQAccessibilityHints_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQAccessibilityHints_vtable_callback_disconnectNotify
-  let tmp = gen_qaccessibilityhints_types.QAccessibilityHints(h: fcQAccessibilityHints_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qaccessibilityhints_types.QAccessibilityHints(h: fcQAccessibilityHints_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQAccessibilityHints_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qaccessibilityhints_types.QAccessibilityHints,
@@ -418,13 +424,14 @@ proc create*(T: type gen_qaccessibilityhints_types.QAccessibilityHints,
     vtbl[].vtbl.connectNotify = fcQAccessibilityHints_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQAccessibilityHints_vtable_callback_disconnectNotify
-  let tmp = gen_qaccessibilityhints_types.QAccessibilityHints(h: fcQAccessibilityHints_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qaccessibilityhints_types.QAccessibilityHints(h: fcQAccessibilityHints_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQAccessibilityHints_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQAccessibilityHints_mvtbl = cQAccessibilityHintsVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQAccessibilityHints()[])](self.fcQAccessibilityHints_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQAccessibilityHints_method_callback_metaObject,
   metacast: fcQAccessibilityHints_method_callback_metacast,
@@ -454,5 +461,3 @@ proc create*(T: type gen_qaccessibilityhints_types.QAccessibilityHints,
 
 proc staticMetaObject*(_: type gen_qaccessibilityhints_types.QAccessibilityHints): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQAccessibilityHints_staticMetaObject())
-proc delete*(self: gen_qaccessibilityhints_types.QAccessibilityHints) =
-  fcQAccessibilityHints_delete(self.h)

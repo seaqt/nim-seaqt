@@ -169,10 +169,9 @@ proc fcQDataStream_new(): ptr cQDataStream {.importc: "QDataStream_new".}
 proc fcQDataStream_new2(param1: pointer): ptr cQDataStream {.importc: "QDataStream_new_QIODevice".}
 proc fcQDataStream_new3(param1: struct_seaqt_string): ptr cQDataStream {.importc: "QDataStream_new_QByteArray".}
 proc fcQDataStream_staticMetaObject(): pointer {.importc: "QDataStream_staticMetaObject".}
-proc fcQDataStream_delete(self: pointer) {.importc: "QDataStream_delete".}
 
 proc device*(self: gen_qdatastream_types.QDataStream): gen_qiodevice_types.QIODevice =
-  gen_qiodevice_types.QIODevice(h: fcQDataStream_device(self.h))
+  gen_qiodevice_types.QIODevice(h: fcQDataStream_device(self.h), owned: false)
 
 proc setDevice*(self: gen_qdatastream_types.QDataStream, device: gen_qiodevice_types.QIODevice): void =
   fcQDataStream_setDevice(self.h, device.h)
@@ -286,10 +285,10 @@ proc ToBool*(self: gen_qdatastream_types.QDataStream): bool =
   fcQDataStream_ToBool(self.h)
 
 proc readBytes*(self: gen_qdatastream_types.QDataStream, param1: cstring, len: ptr cuint): gen_qdatastream_types.QDataStream =
-  gen_qdatastream_types.QDataStream(h: fcQDataStream_readBytesCharUint(self.h, param1, len))
+  gen_qdatastream_types.QDataStream(h: fcQDataStream_readBytesCharUint(self.h, param1, len), owned: false)
 
 proc readBytes*(self: gen_qdatastream_types.QDataStream, param1: cstring, len: ptr clonglong): gen_qdatastream_types.QDataStream =
-  gen_qdatastream_types.QDataStream(h: fcQDataStream_readBytesCharQint64(self.h, param1, len))
+  gen_qdatastream_types.QDataStream(h: fcQDataStream_readBytesCharQint64(self.h, param1, len), owned: false)
 
 proc readRawData*(self: gen_qdatastream_types.QDataStream, param1: cstring, len: clonglong): clonglong =
   fcQDataStream_readRawData(self.h, param1, len)
@@ -319,17 +318,15 @@ proc isDeviceTransactionStarted*(self: gen_qdatastream_types.QDataStream): bool 
   fcQDataStream_isDeviceTransactionStarted(self.h)
 
 proc create*(T: type gen_qdatastream_types.QDataStream): gen_qdatastream_types.QDataStream =
-  let tmp = gen_qdatastream_types.QDataStream(h: fcQDataStream_new())
+  let tmp = gen_qdatastream_types.QDataStream(h: fcQDataStream_new(), owned: true)
   tmp
 proc create*(T: type gen_qdatastream_types.QDataStream,
     param1: gen_qiodevice_types.QIODevice): gen_qdatastream_types.QDataStream =
-  let tmp = gen_qdatastream_types.QDataStream(h: fcQDataStream_new2(param1.h))
+  let tmp = gen_qdatastream_types.QDataStream(h: fcQDataStream_new2(param1.h), owned: true)
   tmp
 proc create*(T: type gen_qdatastream_types.QDataStream,
     param1: openArray[byte]): gen_qdatastream_types.QDataStream =
-  let tmp = gen_qdatastream_types.QDataStream(h: fcQDataStream_new3(struct_seaqt_string(data: if len(param1) > 0: addr param1[0] else: nil, len: csize_t(len(param1)))))
+  let tmp = gen_qdatastream_types.QDataStream(h: fcQDataStream_new3(struct_seaqt_string(data: if len(param1) > 0: addr param1[0] else: nil, len: csize_t(len(param1)))), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qdatastream_types.QDataStream): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQDataStream_staticMetaObject())
-proc delete*(self: gen_qdatastream_types.QDataStream) =
-  fcQDataStream_delete(self.h)

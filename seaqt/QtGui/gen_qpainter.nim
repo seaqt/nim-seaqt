@@ -364,7 +364,6 @@ proc fcQPainter_setRenderHintsHintsOn(self: pointer, hints: cint, on: bool): voi
 proc fcQPainter_new(): ptr cQPainter {.importc: "QPainter_new".}
 proc fcQPainter_new2(param1: pointer): ptr cQPainter {.importc: "QPainter_new_QPaintDevice".}
 proc fcQPainter_staticMetaObject(): pointer {.importc: "QPainter_staticMetaObject".}
-proc fcQPainter_delete(self: pointer) {.importc: "QPainter_delete".}
 proc fcQPainterPixmapFragment_x(self: pointer): float64 {.importc: "QPainter__PixmapFragment_x".}
 proc fcQPainterPixmapFragment_setX(self: pointer, x: float64): void {.importc: "QPainter__PixmapFragment_setX".}
 proc fcQPainterPixmapFragment_y(self: pointer): float64 {.importc: "QPainter__PixmapFragment_y".}
@@ -392,10 +391,9 @@ proc fcQPainterPixmapFragment_createPosSourceRectScaleXScaleYRotation(pos: point
 proc fcQPainterPixmapFragment_createPosSourceRectScaleXScaleYRotationOpacity(pos: pointer, sourceRect: pointer, scaleX: float64, scaleY: float64, rotation: float64, opacity: float64): pointer {.importc: "QPainter__PixmapFragment_create_pos_sourceRect_scaleX_scaleY_rotation_opacity".}
 proc fcQPainterPixmapFragment_new(): ptr cQPainterPixmapFragment {.importc: "QPainter__PixmapFragment_new".}
 proc fcQPainterPixmapFragment_new2(fromVal: pointer): ptr cQPainterPixmapFragment {.importc: "QPainter__PixmapFragment_new_from".}
-proc fcQPainterPixmapFragment_delete(self: pointer) {.importc: "QPainter__PixmapFragment_delete".}
 
 proc device*(self: gen_qpainter_types.QPainter): gen_qpaintdevice_types.QPaintDevice =
-  gen_qpaintdevice_types.QPaintDevice(h: fcQPainter_device(self.h))
+  gen_qpaintdevice_types.QPaintDevice(h: fcQPainter_device(self.h), owned: false)
 
 proc begin*(self: gen_qpainter_types.QPainter, param1: gen_qpaintdevice_types.QPaintDevice): bool =
   fcQPainter_begin(self.h, param1.h)
@@ -413,16 +411,16 @@ proc compositionMode*(self: gen_qpainter_types.QPainter): cint =
   cint(fcQPainter_compositionMode(self.h))
 
 proc font*(self: gen_qpainter_types.QPainter): gen_qfont_types.QFont =
-  gen_qfont_types.QFont(h: fcQPainter_font(self.h))
+  gen_qfont_types.QFont(h: fcQPainter_font(self.h), owned: false)
 
 proc setFont*(self: gen_qpainter_types.QPainter, f: gen_qfont_types.QFont): void =
   fcQPainter_setFont(self.h, f.h)
 
 proc fontMetrics*(self: gen_qpainter_types.QPainter): gen_qfontmetrics_types.QFontMetrics =
-  gen_qfontmetrics_types.QFontMetrics(h: fcQPainter_fontMetrics(self.h))
+  gen_qfontmetrics_types.QFontMetrics(h: fcQPainter_fontMetrics(self.h), owned: true)
 
 proc fontInfo*(self: gen_qpainter_types.QPainter): gen_qfontinfo_types.QFontInfo =
-  gen_qfontinfo_types.QFontInfo(h: fcQPainter_fontInfo(self.h))
+  gen_qfontinfo_types.QFontInfo(h: fcQPainter_fontInfo(self.h), owned: true)
 
 proc setPen*(self: gen_qpainter_types.QPainter, color: gen_qcolor_types.QColor): void =
   fcQPainter_setPenColor(self.h, color.h)
@@ -434,7 +432,7 @@ proc setPen*(self: gen_qpainter_types.QPainter, style: cint): void =
   fcQPainter_setPenStyle(self.h, cint(style))
 
 proc pen*(self: gen_qpainter_types.QPainter): gen_qpen_types.QPen =
-  gen_qpen_types.QPen(h: fcQPainter_pen(self.h))
+  gen_qpen_types.QPen(h: fcQPainter_pen(self.h), owned: false)
 
 proc setBrush*(self: gen_qpainter_types.QPainter, brush: gen_qbrush_types.QBrush): void =
   fcQPainter_setBrush_QBrush(self.h, brush.h)
@@ -449,7 +447,7 @@ proc setBrush2*(self: gen_qpainter_types.QPainter, color: cint): void =
   fcQPainter_setBrush_Qt_GlobalColor(self.h, cint(color))
 
 proc brush*(self: gen_qpainter_types.QPainter): gen_qbrush_types.QBrush =
-  gen_qbrush_types.QBrush(h: fcQPainter_brush(self.h))
+  gen_qbrush_types.QBrush(h: fcQPainter_brush(self.h), owned: false)
 
 proc setBackgroundMode*(self: gen_qpainter_types.QPainter, mode: cint): void =
   fcQPainter_setBackgroundMode(self.h, cint(mode))
@@ -458,10 +456,10 @@ proc backgroundMode*(self: gen_qpainter_types.QPainter): cint =
   cint(fcQPainter_backgroundMode(self.h))
 
 proc brushOrigin*(self: gen_qpainter_types.QPainter): gen_qpoint_types.QPoint =
-  gen_qpoint_types.QPoint(h: fcQPainter_brushOrigin(self.h))
+  gen_qpoint_types.QPoint(h: fcQPainter_brushOrigin(self.h), owned: true)
 
 proc brushOriginF*(self: gen_qpainter_types.QPainter): gen_qpoint_types.QPointF =
-  gen_qpoint_types.QPointF(h: fcQPainter_brushOriginF(self.h))
+  gen_qpoint_types.QPointF(h: fcQPainter_brushOriginF(self.h), owned: true)
 
 proc setBrushOrigin*(self: gen_qpainter_types.QPainter, x: cint, y: cint): void =
   fcQPainter_setBrushOriginIntInt(self.h, x, y)
@@ -476,7 +474,7 @@ proc setBackground*(self: gen_qpainter_types.QPainter, bg: gen_qbrush_types.QBru
   fcQPainter_setBackground(self.h, bg.h)
 
 proc background*(self: gen_qpainter_types.QPainter): gen_qbrush_types.QBrush =
-  gen_qbrush_types.QBrush(h: fcQPainter_background(self.h))
+  gen_qbrush_types.QBrush(h: fcQPainter_background(self.h), owned: false)
 
 proc opacity*(self: gen_qpainter_types.QPainter): float64 =
   fcQPainter_opacity(self.h)
@@ -485,10 +483,10 @@ proc setOpacity*(self: gen_qpainter_types.QPainter, opacity: float64): void =
   fcQPainter_setOpacity(self.h, opacity)
 
 proc clipRegion*(self: gen_qpainter_types.QPainter): gen_qregion_types.QRegion =
-  gen_qregion_types.QRegion(h: fcQPainter_clipRegion(self.h))
+  gen_qregion_types.QRegion(h: fcQPainter_clipRegion(self.h), owned: true)
 
 proc clipPath*(self: gen_qpainter_types.QPainter): gen_qpainterpath_types.QPainterPath =
-  gen_qpainterpath_types.QPainterPath(h: fcQPainter_clipPath(self.h))
+  gen_qpainterpath_types.QPainterPath(h: fcQPainter_clipPath(self.h), owned: true)
 
 proc setClipRect*(self: gen_qpainter_types.QPainter, param1: gen_qrect_types.QRectF): void =
   fcQPainter_setClipRect_QRectF(self.h, param1.h)
@@ -512,7 +510,7 @@ proc hasClipping*(self: gen_qpainter_types.QPainter): bool =
   fcQPainter_hasClipping(self.h)
 
 proc clipBoundingRect*(self: gen_qpainter_types.QPainter): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQPainter_clipBoundingRect(self.h))
+  gen_qrect_types.QRectF(h: fcQPainter_clipBoundingRect(self.h), owned: true)
 
 proc save*(self: gen_qpainter_types.QPainter): void =
   fcQPainter_save(self.h)
@@ -524,10 +522,10 @@ proc setTransform*(self: gen_qpainter_types.QPainter, transform: gen_qtransform_
   fcQPainter_setTransformTransform(self.h, transform.h)
 
 proc transform*(self: gen_qpainter_types.QPainter): gen_qtransform_types.QTransform =
-  gen_qtransform_types.QTransform(h: fcQPainter_transform(self.h))
+  gen_qtransform_types.QTransform(h: fcQPainter_transform(self.h), owned: false)
 
 proc deviceTransform*(self: gen_qpainter_types.QPainter): gen_qtransform_types.QTransform =
-  gen_qtransform_types.QTransform(h: fcQPainter_deviceTransform(self.h))
+  gen_qtransform_types.QTransform(h: fcQPainter_deviceTransform(self.h), owned: false)
 
 proc resetTransform*(self: gen_qpainter_types.QPainter): void =
   fcQPainter_resetTransform(self.h)
@@ -536,10 +534,10 @@ proc setWorldTransform*(self: gen_qpainter_types.QPainter, matrix: gen_qtransfor
   fcQPainter_setWorldTransformMatrix(self.h, matrix.h)
 
 proc worldTransform*(self: gen_qpainter_types.QPainter): gen_qtransform_types.QTransform =
-  gen_qtransform_types.QTransform(h: fcQPainter_worldTransform(self.h))
+  gen_qtransform_types.QTransform(h: fcQPainter_worldTransform(self.h), owned: false)
 
 proc combinedTransform*(self: gen_qpainter_types.QPainter): gen_qtransform_types.QTransform =
-  gen_qtransform_types.QTransform(h: fcQPainter_combinedTransform(self.h))
+  gen_qtransform_types.QTransform(h: fcQPainter_combinedTransform(self.h), owned: true)
 
 proc setWorldMatrixEnabled*(self: gen_qpainter_types.QPainter, enabled: bool): void =
   fcQPainter_setWorldMatrixEnabled(self.h, enabled)
@@ -566,7 +564,7 @@ proc translate*(self: gen_qpainter_types.QPainter, dx: float64, dy: float64): vo
   fcQPainter_translateQrealQreal(self.h, dx, dy)
 
 proc window*(self: gen_qpainter_types.QPainter): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQPainter_window(self.h))
+  gen_qrect_types.QRect(h: fcQPainter_window(self.h), owned: true)
 
 proc setWindow*(self: gen_qpainter_types.QPainter, window: gen_qrect_types.QRect): void =
   fcQPainter_setWindowWindow(self.h, window.h)
@@ -575,7 +573,7 @@ proc setWindow*(self: gen_qpainter_types.QPainter, x: cint, y: cint, w: cint, h:
   fcQPainter_setWindowXYWH(self.h, x, y, w, h)
 
 proc viewport*(self: gen_qpainter_types.QPainter): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQPainter_viewport(self.h))
+  gen_qrect_types.QRect(h: fcQPainter_viewport(self.h), owned: true)
 
 proc setViewport*(self: gen_qpainter_types.QPainter, viewport: gen_qrect_types.QRect): void =
   fcQPainter_setViewportViewport(self.h, viewport.h)
@@ -890,16 +888,16 @@ proc drawText*(self: gen_qpainter_types.QPainter, r: gen_qrect_types.QRectF, tex
   fcQPainter_drawText_QRectF_QString(self.h, r.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))))
 
 proc boundingRect*(self: gen_qpainter_types.QPainter, rect: gen_qrect_types.QRectF, flags: cint, text: openArray[char]): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQPainter_boundingRect_QRectFInt_QString(self.h, rect.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRectF(h: fcQPainter_boundingRect_QRectFInt_QString(self.h, rect.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc boundingRect*(self: gen_qpainter_types.QPainter, rect: gen_qrect_types.QRect, flags: cint, text: openArray[char]): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQPainter_boundingRect_QRectInt_QString(self.h, rect.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRect(h: fcQPainter_boundingRect_QRectInt_QString(self.h, rect.h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc boundingRect*(self: gen_qpainter_types.QPainter, x: cint, y: cint, w: cint, h: cint, flags: cint, text: openArray[char]): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQPainter_boundingRectIntIntIntIntInt_QString(self.h, x, y, w, h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRect(h: fcQPainter_boundingRectIntIntIntIntInt_QString(self.h, x, y, w, h, flags, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc boundingRect*(self: gen_qpainter_types.QPainter, rect: gen_qrect_types.QRectF, text: openArray[char]): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQPainter_boundingRect_QRectF_QString(self.h, rect.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))))
+  gen_qrect_types.QRectF(h: fcQPainter_boundingRect_QRectF_QString(self.h, rect.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text)))), owned: true)
 
 proc drawTextItem*(self: gen_qpainter_types.QPainter, p: gen_qpoint_types.QPointF, ti: gen_qpaintengine_types.QTextItem): void =
   fcQPainter_drawTextItem_QPointF_QTextItem(self.h, p.h, ti.h)
@@ -977,7 +975,7 @@ proc testRenderHint*(self: gen_qpainter_types.QPainter, hint: cint): bool =
   fcQPainter_testRenderHint(self.h, cint(hint))
 
 proc paintEngine*(self: gen_qpainter_types.QPainter): gen_qpaintengine_types.QPaintEngine =
-  gen_qpaintengine_types.QPaintEngine(h: fcQPainter_paintEngine(self.h))
+  gen_qpaintengine_types.QPaintEngine(h: fcQPainter_paintEngine(self.h), owned: false)
 
 proc beginNativePainting*(self: gen_qpainter_types.QPainter): void =
   fcQPainter_beginNativePainting(self.h)
@@ -1076,7 +1074,7 @@ proc drawText*(self: gen_qpainter_types.QPainter, r: gen_qrect_types.QRectF, tex
   fcQPainter_drawText_QRectF_QString_QTextOption(self.h, r.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), o.h)
 
 proc boundingRect*(self: gen_qpainter_types.QPainter, rect: gen_qrect_types.QRectF, text: openArray[char], o: gen_qtextoption_types.QTextOption): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQPainter_boundingRect_QRectF_QString_QTextOption(self.h, rect.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), o.h))
+  gen_qrect_types.QRectF(h: fcQPainter_boundingRect_QRectF_QString_QTextOption(self.h, rect.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))), o.h), owned: true)
 
 proc setRenderHint*(self: gen_qpainter_types.QPainter, hint: cint, on: bool): void =
   fcQPainter_setRenderHintHintOn(self.h, cint(hint), on)
@@ -1085,16 +1083,14 @@ proc setRenderHints*(self: gen_qpainter_types.QPainter, hints: cint, on: bool): 
   fcQPainter_setRenderHintsHintsOn(self.h, cint(hints), on)
 
 proc create*(T: type gen_qpainter_types.QPainter): gen_qpainter_types.QPainter =
-  let tmp = gen_qpainter_types.QPainter(h: fcQPainter_new())
+  let tmp = gen_qpainter_types.QPainter(h: fcQPainter_new(), owned: true)
   tmp
 proc create*(T: type gen_qpainter_types.QPainter,
     param1: gen_qpaintdevice_types.QPaintDevice): gen_qpainter_types.QPainter =
-  let tmp = gen_qpainter_types.QPainter(h: fcQPainter_new2(param1.h))
+  let tmp = gen_qpainter_types.QPainter(h: fcQPainter_new2(param1.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qpainter_types.QPainter): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQPainter_staticMetaObject())
-proc delete*(self: gen_qpainter_types.QPainter) =
-  fcQPainter_delete(self.h)
 proc x*(self: gen_qpainter_types.QPainterPixmapFragment): float64 =
   fcQPainterPixmapFragment_x(self.h)
 
@@ -1156,26 +1152,24 @@ proc setOpacity*(self: gen_qpainter_types.QPainterPixmapFragment, opacity: float
   fcQPainterPixmapFragment_setOpacity(self.h, opacity)
 
 proc createX*(_: type gen_qpainter_types.QPainterPixmapFragment, pos: gen_qpoint_types.QPointF, sourceRect: gen_qrect_types.QRectF): gen_qpainter_types.QPainterPixmapFragment =
-  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRect(pos.h, sourceRect.h))
+  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRect(pos.h, sourceRect.h), owned: true)
 
 proc createX*(_: type gen_qpainter_types.QPainterPixmapFragment, pos: gen_qpoint_types.QPointF, sourceRect: gen_qrect_types.QRectF, scaleX: float64): gen_qpainter_types.QPainterPixmapFragment =
-  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRectScaleX(pos.h, sourceRect.h, scaleX))
+  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRectScaleX(pos.h, sourceRect.h, scaleX), owned: true)
 
 proc createX*(_: type gen_qpainter_types.QPainterPixmapFragment, pos: gen_qpoint_types.QPointF, sourceRect: gen_qrect_types.QRectF, scaleX: float64, scaleY: float64): gen_qpainter_types.QPainterPixmapFragment =
-  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRectScaleXScaleY(pos.h, sourceRect.h, scaleX, scaleY))
+  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRectScaleXScaleY(pos.h, sourceRect.h, scaleX, scaleY), owned: true)
 
 proc createX*(_: type gen_qpainter_types.QPainterPixmapFragment, pos: gen_qpoint_types.QPointF, sourceRect: gen_qrect_types.QRectF, scaleX: float64, scaleY: float64, rotation: float64): gen_qpainter_types.QPainterPixmapFragment =
-  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRectScaleXScaleYRotation(pos.h, sourceRect.h, scaleX, scaleY, rotation))
+  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRectScaleXScaleYRotation(pos.h, sourceRect.h, scaleX, scaleY, rotation), owned: true)
 
 proc createX*(_: type gen_qpainter_types.QPainterPixmapFragment, pos: gen_qpoint_types.QPointF, sourceRect: gen_qrect_types.QRectF, scaleX: float64, scaleY: float64, rotation: float64, opacity: float64): gen_qpainter_types.QPainterPixmapFragment =
-  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRectScaleXScaleYRotationOpacity(pos.h, sourceRect.h, scaleX, scaleY, rotation, opacity))
+  gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_createPosSourceRectScaleXScaleYRotationOpacity(pos.h, sourceRect.h, scaleX, scaleY, rotation, opacity), owned: true)
 
 proc create*(T: type gen_qpainter_types.QPainterPixmapFragment): gen_qpainter_types.QPainterPixmapFragment =
-  let tmp = gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_new())
+  let tmp = gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_new(), owned: true)
   tmp
 proc create*(T: type gen_qpainter_types.QPainterPixmapFragment,
     fromVal: gen_qpainter_types.QPainterPixmapFragment): gen_qpainter_types.QPainterPixmapFragment =
-  let tmp = gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_new2(fromVal.h))
+  let tmp = gen_qpainter_types.QPainterPixmapFragment(h: fcQPainterPixmapFragment_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qpainter_types.QPainterPixmapFragment) =
-  fcQPainterPixmapFragment_delete(self.h)

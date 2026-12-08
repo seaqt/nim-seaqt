@@ -92,7 +92,6 @@ proc fcQMetaContainer_diffConstIterator(self: pointer, i: pointer, j: pointer): 
 proc fcQMetaContainer_new(): ptr cQMetaContainer {.importc: "QMetaContainer_new".}
 proc fcQMetaContainer_new2(d: pointer): ptr cQMetaContainer {.importc: "QMetaContainer_new_d".}
 proc fcQMetaContainer_new3(fromVal: pointer): ptr cQMetaContainer {.importc: "QMetaContainer_new_from".}
-proc fcQMetaContainer_delete(self: pointer) {.importc: "QMetaContainer_delete".}
 proc fcQMetaSequence_valueMetaType(self: pointer): pointer {.importc: "QMetaSequence_valueMetaType".}
 proc fcQMetaSequence_isSortable(self: pointer): bool {.importc: "QMetaSequence_isSortable".}
 proc fcQMetaSequence_canAddValueAtBegin(self: pointer): bool {.importc: "QMetaSequence_canAddValueAtBegin".}
@@ -126,7 +125,6 @@ proc fcQMetaSequence_valueAtConstIterator(self: pointer, iteratorVal: pointer, r
 proc fcQMetaSequence_iface(self: pointer): pointer {.importc: "QMetaSequence_iface".}
 proc fcQMetaSequence_new(): ptr cQMetaSequence {.importc: "QMetaSequence_new".}
 proc fcQMetaSequence_new2(d: pointer): ptr cQMetaSequence {.importc: "QMetaSequence_new_d".}
-proc fcQMetaSequence_delete(self: pointer) {.importc: "QMetaSequence_delete".}
 proc fcQMetaAssociation_keyMetaType(self: pointer): pointer {.importc: "QMetaAssociation_keyMetaType".}
 proc fcQMetaAssociation_mappedMetaType(self: pointer): pointer {.importc: "QMetaAssociation_mappedMetaType".}
 proc fcQMetaAssociation_canInsertKey(self: pointer): bool {.importc: "QMetaAssociation_canInsertKey".}
@@ -156,7 +154,6 @@ proc fcQMetaAssociation_createConstIteratorAtKey(self: pointer, container: point
 proc fcQMetaAssociation_iface(self: pointer): pointer {.importc: "QMetaAssociation_iface".}
 proc fcQMetaAssociation_new(): ptr cQMetaAssociation {.importc: "QMetaAssociation_new".}
 proc fcQMetaAssociation_new2(d: pointer): ptr cQMetaAssociation {.importc: "QMetaAssociation_new_d".}
-proc fcQMetaAssociation_delete(self: pointer) {.importc: "QMetaAssociation_delete".}
 
 proc hasInputIterator*(self: gen_qmetacontainer_types.QMetaContainer): bool =
   fcQMetaContainer_hasInputIterator(self.h)
@@ -231,20 +228,18 @@ proc diffConstIterator*(self: gen_qmetacontainer_types.QMetaContainer, i: pointe
   fcQMetaContainer_diffConstIterator(self.h, i, j)
 
 proc create*(T: type gen_qmetacontainer_types.QMetaContainer): gen_qmetacontainer_types.QMetaContainer =
-  let tmp = gen_qmetacontainer_types.QMetaContainer(h: fcQMetaContainer_new())
+  let tmp = gen_qmetacontainer_types.QMetaContainer(h: fcQMetaContainer_new(), owned: true)
   tmp
 proc create*(T: type gen_qmetacontainer_types.QMetaContainer,
     d: pointer): gen_qmetacontainer_types.QMetaContainer =
-  let tmp = gen_qmetacontainer_types.QMetaContainer(h: fcQMetaContainer_new2(d))
+  let tmp = gen_qmetacontainer_types.QMetaContainer(h: fcQMetaContainer_new2(d), owned: true)
   tmp
 proc create*(T: type gen_qmetacontainer_types.QMetaContainer,
     fromVal: gen_qmetacontainer_types.QMetaContainer): gen_qmetacontainer_types.QMetaContainer =
-  let tmp = gen_qmetacontainer_types.QMetaContainer(h: fcQMetaContainer_new3(fromVal.h))
+  let tmp = gen_qmetacontainer_types.QMetaContainer(h: fcQMetaContainer_new3(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qmetacontainer_types.QMetaContainer) =
-  fcQMetaContainer_delete(self.h)
 proc valueMetaType*(self: gen_qmetacontainer_types.QMetaSequence): gen_qmetatype_types.QMetaType =
-  gen_qmetatype_types.QMetaType(h: fcQMetaSequence_valueMetaType(self.h))
+  gen_qmetatype_types.QMetaType(h: fcQMetaSequence_valueMetaType(self.h), owned: true)
 
 proc isSortable*(self: gen_qmetacontainer_types.QMetaSequence): bool =
   fcQMetaSequence_isSortable(self.h)
@@ -337,19 +332,17 @@ proc iface*(self: gen_qmetacontainer_types.QMetaSequence): pointer =
   fcQMetaSequence_iface(self.h)
 
 proc create*(T: type gen_qmetacontainer_types.QMetaSequence): gen_qmetacontainer_types.QMetaSequence =
-  let tmp = gen_qmetacontainer_types.QMetaSequence(h: fcQMetaSequence_new())
+  let tmp = gen_qmetacontainer_types.QMetaSequence(h: fcQMetaSequence_new(), owned: true)
   tmp
 proc create*(T: type gen_qmetacontainer_types.QMetaSequence,
     d: pointer): gen_qmetacontainer_types.QMetaSequence =
-  let tmp = gen_qmetacontainer_types.QMetaSequence(h: fcQMetaSequence_new2(d))
+  let tmp = gen_qmetacontainer_types.QMetaSequence(h: fcQMetaSequence_new2(d), owned: true)
   tmp
-proc delete*(self: gen_qmetacontainer_types.QMetaSequence) =
-  fcQMetaSequence_delete(self.h)
 proc keyMetaType*(self: gen_qmetacontainer_types.QMetaAssociation): gen_qmetatype_types.QMetaType =
-  gen_qmetatype_types.QMetaType(h: fcQMetaAssociation_keyMetaType(self.h))
+  gen_qmetatype_types.QMetaType(h: fcQMetaAssociation_keyMetaType(self.h), owned: true)
 
 proc mappedMetaType*(self: gen_qmetacontainer_types.QMetaAssociation): gen_qmetatype_types.QMetaType =
-  gen_qmetatype_types.QMetaType(h: fcQMetaAssociation_mappedMetaType(self.h))
+  gen_qmetatype_types.QMetaType(h: fcQMetaAssociation_mappedMetaType(self.h), owned: true)
 
 proc canInsertKey*(self: gen_qmetacontainer_types.QMetaAssociation): bool =
   fcQMetaAssociation_canInsertKey(self.h)
@@ -427,11 +420,9 @@ proc iface*(self: gen_qmetacontainer_types.QMetaAssociation): pointer =
   fcQMetaAssociation_iface(self.h)
 
 proc create*(T: type gen_qmetacontainer_types.QMetaAssociation): gen_qmetacontainer_types.QMetaAssociation =
-  let tmp = gen_qmetacontainer_types.QMetaAssociation(h: fcQMetaAssociation_new())
+  let tmp = gen_qmetacontainer_types.QMetaAssociation(h: fcQMetaAssociation_new(), owned: true)
   tmp
 proc create*(T: type gen_qmetacontainer_types.QMetaAssociation,
     d: pointer): gen_qmetacontainer_types.QMetaAssociation =
-  let tmp = gen_qmetacontainer_types.QMetaAssociation(h: fcQMetaAssociation_new2(d))
+  let tmp = gen_qmetacontainer_types.QMetaAssociation(h: fcQMetaAssociation_new2(d), owned: true)
   tmp
-proc delete*(self: gen_qmetacontainer_types.QMetaAssociation) =
-  fcQMetaAssociation_delete(self.h)

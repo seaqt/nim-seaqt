@@ -1,4 +1,4 @@
-type QWebEngineFrame* {.inheritable, pure.} = object
+type QWebEngineFrame* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

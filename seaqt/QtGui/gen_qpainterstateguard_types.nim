@@ -1,4 +1,4 @@
-type QPainterStateGuard* {.inheritable, pure.} = object
+type QPainterStateGuard* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

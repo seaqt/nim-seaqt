@@ -1,4 +1,4 @@
-type QJsonDocument* {.inheritable, pure.} = object
+type QJsonDocument* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

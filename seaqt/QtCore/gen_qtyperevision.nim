@@ -47,10 +47,9 @@ proc fcQTypeRevision_minorVersion(self: pointer): uint8 {.importc: "QTypeRevisio
 proc fcQTypeRevision_isValid(self: pointer): bool {.importc: "QTypeRevision_isValid".}
 proc fcQTypeRevision_new(): ptr cQTypeRevision {.importc: "QTypeRevision_new".}
 proc fcQTypeRevision_new2(fromVal: pointer): ptr cQTypeRevision {.importc: "QTypeRevision_new_from".}
-proc fcQTypeRevision_delete(self: pointer) {.importc: "QTypeRevision_delete".}
 
 proc zero*(_: type gen_qtyperevision_types.QTypeRevision): gen_qtyperevision_types.QTypeRevision =
-  gen_qtyperevision_types.QTypeRevision(h: fcQTypeRevision_zero())
+  gen_qtyperevision_types.QTypeRevision(h: fcQTypeRevision_zero(), owned: true)
 
 proc hasMajorVersion*(self: gen_qtyperevision_types.QTypeRevision): bool =
   fcQTypeRevision_hasMajorVersion(self.h)
@@ -68,11 +67,9 @@ proc isValid*(self: gen_qtyperevision_types.QTypeRevision): bool =
   fcQTypeRevision_isValid(self.h)
 
 proc create*(T: type gen_qtyperevision_types.QTypeRevision): gen_qtyperevision_types.QTypeRevision =
-  let tmp = gen_qtyperevision_types.QTypeRevision(h: fcQTypeRevision_new())
+  let tmp = gen_qtyperevision_types.QTypeRevision(h: fcQTypeRevision_new(), owned: true)
   tmp
 proc create*(T: type gen_qtyperevision_types.QTypeRevision,
     fromVal: gen_qtyperevision_types.QTypeRevision): gen_qtyperevision_types.QTypeRevision =
-  let tmp = gen_qtyperevision_types.QTypeRevision(h: fcQTypeRevision_new2(fromVal.h))
+  let tmp = gen_qtyperevision_types.QTypeRevision(h: fcQTypeRevision_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qtyperevision_types.QTypeRevision) =
-  fcQTypeRevision_delete(self.h)

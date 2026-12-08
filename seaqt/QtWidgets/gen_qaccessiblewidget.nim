@@ -100,7 +100,7 @@ proc isValid*(self: gen_qaccessiblewidget_types.QAccessibleWidget): bool =
   fcQAccessibleWidget_isValid(self.h)
 
 proc window*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qwindow_types.QWindow =
-  gen_qwindow_types.QWindow(h: fcQAccessibleWidget_window(self.h))
+  gen_qwindow_types.QWindow(h: fcQAccessibleWidget_window(self.h), owned: false)
 
 proc childCount*(self: gen_qaccessiblewidget_types.QAccessibleWidget): cint =
   fcQAccessibleWidget_childCount(self.h)
@@ -109,16 +109,16 @@ proc indexOfChild*(self: gen_qaccessiblewidget_types.QAccessibleWidget, child: g
   fcQAccessibleWidget_indexOfChild(self.h, child.h)
 
 proc focusChild*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleWidget_focusChild(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleWidget_focusChild(self.h), owned: false)
 
 proc rect*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQAccessibleWidget_rect(self.h))
+  gen_qrect_types.QRect(h: fcQAccessibleWidget_rect(self.h), owned: true)
 
 proc parent*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleWidget_parent(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleWidget_parent(self.h), owned: false)
 
 proc child*(self: gen_qaccessiblewidget_types.QAccessibleWidget, index: cint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleWidget_child(self.h, index))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessibleWidget_child(self.h, index), owned: false)
 
 proc text*(self: gen_qaccessiblewidget_types.QAccessibleWidget, t: cint): string =
   let v_ms = fcQAccessibleWidget_text(self.h, cint(t))
@@ -130,13 +130,13 @@ proc role*(self: gen_qaccessiblewidget_types.QAccessibleWidget): cint =
   cint(fcQAccessibleWidget_role(self.h))
 
 proc state*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qaccessible_base_types.QAccessibleState =
-  gen_qaccessible_base_types.QAccessibleState(h: fcQAccessibleWidget_state(self.h))
+  gen_qaccessible_base_types.QAccessibleState(h: fcQAccessibleWidget_state(self.h), owned: true)
 
 proc foregroundColor*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQAccessibleWidget_foregroundColor(self.h))
+  gen_qcolor_types.QColor(h: fcQAccessibleWidget_foregroundColor(self.h), owned: true)
 
 proc backgroundColor*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQAccessibleWidget_backgroundColor(self.h))
+  gen_qcolor_types.QColor(h: fcQAccessibleWidget_backgroundColor(self.h), owned: true)
 
 proc interfaceCast*(self: gen_qaccessiblewidget_types.QAccessibleWidget, t: cint): pointer =
   fcQAccessibleWidget_interfaceCast(self.h, cint(t))
@@ -169,25 +169,25 @@ proc keyBindingsForAction*(self: gen_qaccessiblewidget_types.QAccessibleWidget, 
   vx_ret
 
 proc widget*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qwidget_types.QWidget =
-  gen_qwidget_types.QWidget(h: fcQAccessibleWidget_protectedbase_widget(self.h))
+  gen_qwidget_types.QWidget(h: fcQAccessibleWidget_protectedbase_widget(self.h), owned: false)
 
 proc parentObject*(self: gen_qaccessiblewidget_types.QAccessibleWidget): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQAccessibleWidget_protectedbase_parentObject(self.h))
+  gen_qobject_types.QObject(h: fcQAccessibleWidget_protectedbase_parentObject(self.h), owned: false)
 
 proc addControllingSignal*(self: gen_qaccessiblewidget_types.QAccessibleWidget, signal: openArray[char]): void =
   fcQAccessibleWidget_protectedbase_addControllingSignal(self.h, struct_seaqt_string(data: if len(signal) > 0: addr signal[0] else: nil, len: csize_t(len(signal))))
 
 proc create*(T: type gen_qaccessiblewidget_types.QAccessibleWidget,
     o: gen_qwidget_types.QWidget): gen_qaccessiblewidget_types.QAccessibleWidget =
-  let tmp = gen_qaccessiblewidget_types.QAccessibleWidget(h: fcQAccessibleWidget_new(o.h))
+  let tmp = gen_qaccessiblewidget_types.QAccessibleWidget(h: fcQAccessibleWidget_new(o.h), owned: true)
   tmp
 proc create*(T: type gen_qaccessiblewidget_types.QAccessibleWidget,
     o: gen_qwidget_types.QWidget, r: cint, name: openArray[char]): gen_qaccessiblewidget_types.QAccessibleWidget =
-  let tmp = gen_qaccessiblewidget_types.QAccessibleWidget(h: fcQAccessibleWidget_new2(o.h, cint(r), struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  let tmp = gen_qaccessiblewidget_types.QAccessibleWidget(h: fcQAccessibleWidget_new2(o.h, cint(r), struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
   tmp
 proc create*(T: type gen_qaccessiblewidget_types.QAccessibleWidget,
     o: gen_qwidget_types.QWidget, r: cint): gen_qaccessiblewidget_types.QAccessibleWidget =
-  let tmp = gen_qaccessiblewidget_types.QAccessibleWidget(h: fcQAccessibleWidget_new3(o.h, cint(r)))
+  let tmp = gen_qaccessiblewidget_types.QAccessibleWidget(h: fcQAccessibleWidget_new3(o.h, cint(r)), owned: true)
   tmp
 proc interfaceCast*(self: gen_qaccessiblewidget_types.QAccessibleWidgetV2, t: cint): pointer =
   fcQAccessibleWidgetV2_interfaceCast(self.h, cint(t))
@@ -202,26 +202,26 @@ proc attributeKeys*(self: gen_qaccessiblewidget_types.QAccessibleWidgetV2): seq[
   vx_ret
 
 proc attributeValue*(self: gen_qaccessiblewidget_types.QAccessibleWidgetV2, key: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAccessibleWidgetV2_attributeValue(self.h, cint(key)))
+  gen_qvariant_types.QVariant(h: fcQAccessibleWidgetV2_attributeValue(self.h, cint(key)), owned: true)
 
 proc widget*(self: gen_qaccessiblewidget_types.QAccessibleWidgetV2): gen_qwidget_types.QWidget =
-  gen_qwidget_types.QWidget(h: fcQAccessibleWidgetV2_protectedbase_widget(self.h))
+  gen_qwidget_types.QWidget(h: fcQAccessibleWidgetV2_protectedbase_widget(self.h), owned: false)
 
 proc parentObject*(self: gen_qaccessiblewidget_types.QAccessibleWidgetV2): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQAccessibleWidgetV2_protectedbase_parentObject(self.h))
+  gen_qobject_types.QObject(h: fcQAccessibleWidgetV2_protectedbase_parentObject(self.h), owned: false)
 
 proc addControllingSignal*(self: gen_qaccessiblewidget_types.QAccessibleWidgetV2, signal: openArray[char]): void =
   fcQAccessibleWidgetV2_protectedbase_addControllingSignal(self.h, struct_seaqt_string(data: if len(signal) > 0: addr signal[0] else: nil, len: csize_t(len(signal))))
 
 proc create*(T: type gen_qaccessiblewidget_types.QAccessibleWidgetV2,
     objectVal: gen_qwidget_types.QWidget): gen_qaccessiblewidget_types.QAccessibleWidgetV2 =
-  let tmp = gen_qaccessiblewidget_types.QAccessibleWidgetV2(h: fcQAccessibleWidgetV2_new(objectVal.h))
+  let tmp = gen_qaccessiblewidget_types.QAccessibleWidgetV2(h: fcQAccessibleWidgetV2_new(objectVal.h), owned: true)
   tmp
 proc create*(T: type gen_qaccessiblewidget_types.QAccessibleWidgetV2,
     objectVal: gen_qwidget_types.QWidget, role: cint, name: openArray[char]): gen_qaccessiblewidget_types.QAccessibleWidgetV2 =
-  let tmp = gen_qaccessiblewidget_types.QAccessibleWidgetV2(h: fcQAccessibleWidgetV2_new2(objectVal.h, cint(role), struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  let tmp = gen_qaccessiblewidget_types.QAccessibleWidgetV2(h: fcQAccessibleWidgetV2_new2(objectVal.h, cint(role), struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
   tmp
 proc create*(T: type gen_qaccessiblewidget_types.QAccessibleWidgetV2,
     objectVal: gen_qwidget_types.QWidget, role: cint): gen_qaccessiblewidget_types.QAccessibleWidgetV2 =
-  let tmp = gen_qaccessiblewidget_types.QAccessibleWidgetV2(h: fcQAccessibleWidgetV2_new3(objectVal.h, cint(role)))
+  let tmp = gen_qaccessiblewidget_types.QAccessibleWidgetV2(h: fcQAccessibleWidgetV2_new3(objectVal.h, cint(role)), owned: true)
   tmp

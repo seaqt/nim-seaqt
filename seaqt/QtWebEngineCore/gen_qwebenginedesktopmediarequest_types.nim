@@ -1,4 +1,4 @@
-type QWebEngineDesktopMediaRequest* {.inheritable, pure.} = object
+type QWebEngineDesktopMediaRequest* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

@@ -62,7 +62,6 @@ proc fcQMimeType_filterString(self: pointer): struct_seaqt_string {.importc: "QM
 proc fcQMimeType_new(): ptr cQMimeType {.importc: "QMimeType_new".}
 proc fcQMimeType_new2(fromVal: pointer): ptr cQMimeType {.importc: "QMimeType_new_from".}
 proc fcQMimeType_staticMetaObject(): pointer {.importc: "QMimeType_staticMetaObject".}
-proc fcQMimeType_delete(self: pointer) {.importc: "QMimeType_delete".}
 
 proc operatorAssign*(self: gen_qmimetype_types.QMimeType, fromVal: gen_qmimetype_types.QMimeType): void =
   fcQMimeType_operatorAssign(self.h, fromVal.h)
@@ -176,13 +175,11 @@ proc filterString*(self: gen_qmimetype_types.QMimeType): string =
   vx_ret
 
 proc create*(T: type gen_qmimetype_types.QMimeType): gen_qmimetype_types.QMimeType =
-  let tmp = gen_qmimetype_types.QMimeType(h: fcQMimeType_new())
+  let tmp = gen_qmimetype_types.QMimeType(h: fcQMimeType_new(), owned: true)
   tmp
 proc create*(T: type gen_qmimetype_types.QMimeType,
     fromVal: gen_qmimetype_types.QMimeType): gen_qmimetype_types.QMimeType =
-  let tmp = gen_qmimetype_types.QMimeType(h: fcQMimeType_new2(fromVal.h))
+  let tmp = gen_qmimetype_types.QMimeType(h: fcQMimeType_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qmimetype_types.QMimeType): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQMimeType_staticMetaObject())
-proc delete*(self: gen_qmimetype_types.QMimeType) =
-  fcQMimeType_delete(self.h)

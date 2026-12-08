@@ -1,4 +1,4 @@
-type QTypeRevision* {.inheritable, pure.} = object
+type QTypeRevision* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

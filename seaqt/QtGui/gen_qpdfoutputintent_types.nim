@@ -1,4 +1,4 @@
-type QPdfOutputIntent* {.inheritable, pure.} = object
+type QPdfOutputIntent* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

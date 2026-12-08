@@ -92,7 +92,6 @@ proc fcQSystemSemaphore_new4(key: pointer, initialValue: cint, param3: cint): pt
 proc fcQSystemSemaphore_new5(key: struct_seaqt_string, initialValue: cint): ptr cQSystemSemaphore {.importc: "QSystemSemaphore_new_QString_int".}
 proc fcQSystemSemaphore_new6(key: struct_seaqt_string, initialValue: cint, mode: cint): ptr cQSystemSemaphore {.importc: "QSystemSemaphore_new_QString_int_QSystemSemaphore_AccessMode".}
 proc fcQSystemSemaphore_staticMetaObject(): pointer {.importc: "QSystemSemaphore_staticMetaObject".}
-proc fcQSystemSemaphore_delete(self: pointer) {.importc: "QSystemSemaphore_delete".}
 
 proc tr*(_: type gen_qsystemsemaphore_types.QSystemSemaphore, sourceText: cstring): string =
   let v_ms = fcQSystemSemaphore_trSourceText(sourceText)
@@ -107,7 +106,7 @@ proc setNativeKey*(self: gen_qsystemsemaphore_types.QSystemSemaphore, key: openA
   fcQSystemSemaphore_setNativeKey_QString(self.h, struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))))
 
 proc nativeIpcKey*(self: gen_qsystemsemaphore_types.QSystemSemaphore): gen_qtipccommon_types.QNativeIpcKey =
-  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_nativeIpcKey(self.h))
+  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_nativeIpcKey(self.h), owned: true)
 
 proc setKey*(self: gen_qsystemsemaphore_types.QSystemSemaphore, key: openArray[char]): void =
   fcQSystemSemaphore_setKeyKey(self.h, struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))))
@@ -137,10 +136,10 @@ proc isKeyTypeSupported*(_: type gen_qsystemsemaphore_types.QSystemSemaphore, ty
   fcQSystemSemaphore_isKeyTypeSupported(cint(typeVal))
 
 proc platformSafeKey*(_: type gen_qsystemsemaphore_types.QSystemSemaphore, key: openArray[char]): gen_qtipccommon_types.QNativeIpcKey =
-  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_platformSafeKeyKey(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key)))))
+  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_platformSafeKeyKey(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key)))), owned: true)
 
 proc legacyNativeKey*(_: type gen_qsystemsemaphore_types.QSystemSemaphore, key: openArray[char]): gen_qtipccommon_types.QNativeIpcKey =
-  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_legacyNativeKeyKey(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key)))))
+  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_legacyNativeKeyKey(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key)))), owned: true)
 
 proc tr*(_: type gen_qsystemsemaphore_types.QSystemSemaphore, sourceText: cstring, disambiguation: cstring): string =
   let v_ms = fcQSystemSemaphore_trSourceTextDisambiguation(sourceText, disambiguation)
@@ -179,36 +178,34 @@ proc release*(self: gen_qsystemsemaphore_types.QSystemSemaphore, n: cint): bool 
   fcQSystemSemaphore_releaseN(self.h, n)
 
 proc platformSafeKey*(_: type gen_qsystemsemaphore_types.QSystemSemaphore, key: openArray[char], typeVal: cint): gen_qtipccommon_types.QNativeIpcKey =
-  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_platformSafeKeyKeyType(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), cint(typeVal)))
+  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_platformSafeKeyKeyType(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), cint(typeVal)), owned: true)
 
 proc legacyNativeKey*(_: type gen_qsystemsemaphore_types.QSystemSemaphore, key: openArray[char], typeVal: cint): gen_qtipccommon_types.QNativeIpcKey =
-  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_legacyNativeKeyKeyType(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), cint(typeVal)))
+  gen_qtipccommon_types.QNativeIpcKey(h: fcQSystemSemaphore_legacyNativeKeyKeyType(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), cint(typeVal)), owned: true)
 
 proc create*(T: type gen_qsystemsemaphore_types.QSystemSemaphore,
     key: gen_qtipccommon_types.QNativeIpcKey): gen_qsystemsemaphore_types.QSystemSemaphore =
-  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new(key.h))
+  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new(key.h), owned: true)
   tmp
 proc create*(T: type gen_qsystemsemaphore_types.QSystemSemaphore,
     key: openArray[char]): gen_qsystemsemaphore_types.QSystemSemaphore =
-  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new2(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key)))))
+  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new2(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key)))), owned: true)
   tmp
 proc create*(T: type gen_qsystemsemaphore_types.QSystemSemaphore,
     key: gen_qtipccommon_types.QNativeIpcKey, initialValue: cint): gen_qsystemsemaphore_types.QSystemSemaphore =
-  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new3(key.h, initialValue))
+  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new3(key.h, initialValue), owned: true)
   tmp
 proc create*(T: type gen_qsystemsemaphore_types.QSystemSemaphore,
     key: gen_qtipccommon_types.QNativeIpcKey, initialValue: cint, param3: cint): gen_qsystemsemaphore_types.QSystemSemaphore =
-  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new4(key.h, initialValue, cint(param3)))
+  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new4(key.h, initialValue, cint(param3)), owned: true)
   tmp
 proc create*(T: type gen_qsystemsemaphore_types.QSystemSemaphore,
     key: openArray[char], initialValue: cint): gen_qsystemsemaphore_types.QSystemSemaphore =
-  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new5(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), initialValue))
+  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new5(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), initialValue), owned: true)
   tmp
 proc create*(T: type gen_qsystemsemaphore_types.QSystemSemaphore,
     key: openArray[char], initialValue: cint, mode: cint): gen_qsystemsemaphore_types.QSystemSemaphore =
-  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new6(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), initialValue, cint(mode)))
+  let tmp = gen_qsystemsemaphore_types.QSystemSemaphore(h: fcQSystemSemaphore_new6(struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), initialValue, cint(mode)), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qsystemsemaphore_types.QSystemSemaphore): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQSystemSemaphore_staticMetaObject())
-proc delete*(self: gen_qsystemsemaphore_types.QSystemSemaphore) =
-  fcQSystemSemaphore_delete(self.h)

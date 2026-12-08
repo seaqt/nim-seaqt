@@ -119,10 +119,9 @@ proc fcQScreenCapture_protectedbase_isSignalConnected(self: pointer, signal: poi
 proc fcQScreenCapture_new(vtbl: pointer, vdata: csize_t): ptr cQScreenCapture {.importc: "QScreenCapture_new".}
 proc fcQScreenCapture_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQScreenCapture {.importc: "QScreenCapture_new_parent".}
 proc fcQScreenCapture_staticMetaObject(): pointer {.importc: "QScreenCapture_staticMetaObject".}
-proc fcQScreenCapture_delete(self: pointer) {.importc: "QScreenCapture_delete".}
 
 proc metaObject*(self: gen_qscreencapture_types.QScreenCapture): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQScreenCapture_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQScreenCapture_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qscreencapture_types.QScreenCapture, param1: cstring): pointer =
   fcQScreenCapture_metacast(self.h, param1)
@@ -137,13 +136,13 @@ proc tr*(_: type gen_qscreencapture_types.QScreenCapture, s: cstring): string =
   vx_ret
 
 proc captureSession*(self: gen_qscreencapture_types.QScreenCapture): gen_qmediacapturesession_types.QMediaCaptureSession =
-  gen_qmediacapturesession_types.QMediaCaptureSession(h: fcQScreenCapture_captureSession(self.h))
+  gen_qmediacapturesession_types.QMediaCaptureSession(h: fcQScreenCapture_captureSession(self.h), owned: false)
 
 proc setScreen*(self: gen_qscreencapture_types.QScreenCapture, screen: gen_qscreen_types.QScreen): void =
   fcQScreenCapture_setScreen(self.h, screen.h)
 
 proc screen*(self: gen_qscreencapture_types.QScreenCapture): gen_qscreen_types.QScreen =
-  gen_qscreen_types.QScreen(h: fcQScreenCapture_screen(self.h))
+  gen_qscreen_types.QScreen(h: fcQScreenCapture_screen(self.h), owned: false)
 
 proc isActive*(self: gen_qscreencapture_types.QScreenCapture): bool =
   fcQScreenCapture_isActive(self.h)
@@ -210,7 +209,7 @@ proc screenChanged*(self: gen_qscreencapture_types.QScreenCapture, param1: gen_q
 type QScreenCapturescreenChangedSlot* = proc(param1: gen_qscreen_types.QScreen)
 proc fcQScreenCapture_slot_callback_screenChanged(slot: int, param1: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QScreenCapturescreenChangedSlot](cast[pointer](slot))
-  let slotval1 = gen_qscreen_types.QScreen(h: param1)
+  let slotval1 = gen_qscreen_types.QScreen(h: param1, owned: false)
 
   nimfunc[](slotval1)
 
@@ -271,7 +270,8 @@ type QScreenCapturechildEventProc* = proc(self: QScreenCapture, event: gen_qcore
 type QScreenCapturecustomEventProc* = proc(self: QScreenCapture, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QScreenCaptureconnectNotifyProc* = proc(self: QScreenCapture, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QScreenCapturedisconnectNotifyProc* = proc(self: QScreenCapture, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QScreenCaptureVTable* = object
+
+type QScreenCaptureVTable* {.inheritable, pure.} = object
   vtbl: cQScreenCaptureVTable
   metaObject*: QScreenCapturemetaObjectProc
   metacast*: QScreenCapturemetacastProc
@@ -285,7 +285,7 @@ type QScreenCaptureVTable* = object
   disconnectNotify*: QScreenCapturedisconnectNotifyProc
 
 proc QScreenCapturemetaObject*(self: gen_qscreencapture_types.QScreenCapture): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQScreenCapture_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQScreenCapture_virtualbase_metaObject(self.h), owned: false)
 
 proc QScreenCapturemetacast*(self: gen_qscreencapture_types.QScreenCapture, param1: cstring): pointer =
   fcQScreenCapture_virtualbase_metacast(self.h, param1)
@@ -319,7 +319,10 @@ proc fcQScreenCapture_vtable_callback_metaObject(self: pointer): pointer {.cdecl
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
   let self = QScreenCapture(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQScreenCapture_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
@@ -340,46 +343,46 @@ proc fcQScreenCapture_vtable_callback_metacall(self: pointer, param1: cint, para
 proc fcQScreenCapture_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
   let self = QScreenCapture(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQScreenCapture_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
   let self = QScreenCapture(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQScreenCapture_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
   let self = QScreenCapture(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQScreenCapture_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
   let self = QScreenCapture(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQScreenCapture_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
   let self = QScreenCapture(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQScreenCapture_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
   let self = QScreenCapture(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQScreenCapture_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QScreenCaptureVTable](fcQScreenCapture_vdata(self)[])
   let self = QScreenCapture(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQScreenCapture* {.inheritable.} = ref object of QScreenCapture
@@ -409,7 +412,10 @@ method disconnectNotify*(self: VirtualQScreenCapture, signal: gen_qmetaobject_ty
 proc fcQScreenCapture_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQScreenCapture_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
@@ -427,45 +433,45 @@ proc fcQScreenCapture_method_callback_metacall(self: pointer, param1: cint, para
 
 proc fcQScreenCapture_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQScreenCapture_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQScreenCapture_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQScreenCapture_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQScreenCapture_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQScreenCapture_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQScreenCapture_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQScreenCapture](fcQScreenCapture_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qscreencapture_types.QScreenCapture): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQScreenCapture_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQScreenCapture_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qscreencapture_types.QScreenCapture): cint =
   fcQScreenCapture_protectedbase_senderSignalIndex(self.h)
@@ -503,7 +509,7 @@ proc create*(T: type gen_qscreencapture_types.QScreenCapture,
     vtbl[].vtbl.connectNotify = fcQScreenCapture_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQScreenCapture_vtable_callback_disconnectNotify
-  let tmp = gen_qscreencapture_types.QScreenCapture(h: fcQScreenCapture_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qscreencapture_types.QScreenCapture(h: fcQScreenCapture_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQScreenCapture_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qscreencapture_types.QScreenCapture,
@@ -534,13 +540,14 @@ proc create*(T: type gen_qscreencapture_types.QScreenCapture,
     vtbl[].vtbl.connectNotify = fcQScreenCapture_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQScreenCapture_vtable_callback_disconnectNotify
-  let tmp = gen_qscreencapture_types.QScreenCapture(h: fcQScreenCapture_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qscreencapture_types.QScreenCapture(h: fcQScreenCapture_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQScreenCapture_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQScreenCapture_mvtbl = cQScreenCaptureVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQScreenCapture()[])](self.fcQScreenCapture_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQScreenCapture_method_callback_metaObject,
   metacast: fcQScreenCapture_method_callback_metacast,
@@ -570,5 +577,3 @@ proc create*(T: type gen_qscreencapture_types.QScreenCapture,
 
 proc staticMetaObject*(_: type gen_qscreencapture_types.QScreenCapture): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQScreenCapture_staticMetaObject())
-proc delete*(self: gen_qscreencapture_types.QScreenCapture) =
-  fcQScreenCapture_delete(self.h)

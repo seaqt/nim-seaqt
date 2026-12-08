@@ -121,7 +121,6 @@ proc fcQSGMaterialShader_setFlagFlagsOn(self: pointer, flags: cint, on: bool): v
 proc fcQSGMaterialShader_protectedbase_setShaderFileName_stage_filename(self: pointer, stage: cint, filename: struct_seaqt_string): void {.importc: "QSGMaterialShader_protectedbase_setShaderFileName_stage_filename".}
 proc fcQSGMaterialShader_protectedbase_setShaderFileName_stage_filename_viewCount(self: pointer, stage: cint, filename: struct_seaqt_string, viewCount: cint): void {.importc: "QSGMaterialShader_protectedbase_setShaderFileName_stage_filename_viewCount".}
 proc fcQSGMaterialShader_new(): ptr cQSGMaterialShader {.importc: "QSGMaterialShader_new".}
-proc fcQSGMaterialShader_delete(self: pointer) {.importc: "QSGMaterialShader_delete".}
 proc fcQSGMaterialShaderRenderState_dirtyStates(self: pointer): cint {.importc: "QSGMaterialShader__RenderState_dirtyStates".}
 proc fcQSGMaterialShaderRenderState_isMatrixDirty(self: pointer): bool {.importc: "QSGMaterialShader__RenderState_isMatrixDirty".}
 proc fcQSGMaterialShaderRenderState_isOpacityDirty(self: pointer): bool {.importc: "QSGMaterialShader__RenderState_isOpacityDirty".}
@@ -138,7 +137,6 @@ proc fcQSGMaterialShaderRenderState_determinant(self: pointer): float32 {.import
 proc fcQSGMaterialShaderRenderState_devicePixelRatio(self: pointer): float32 {.importc: "QSGMaterialShader__RenderState_devicePixelRatio".}
 proc fcQSGMaterialShaderRenderState_uniformData(self: pointer): struct_seaqt_string {.importc: "QSGMaterialShader__RenderState_uniformData".}
 proc fcQSGMaterialShaderRenderState_new(): ptr cQSGMaterialShaderRenderState {.importc: "QSGMaterialShader__RenderState_new".}
-proc fcQSGMaterialShaderRenderState_delete(self: pointer) {.importc: "QSGMaterialShader__RenderState_delete".}
 proc fcQSGMaterialShaderGraphicsPipelineState_blendEnable(self: pointer): bool {.importc: "QSGMaterialShader__GraphicsPipelineState_blendEnable".}
 proc fcQSGMaterialShaderGraphicsPipelineState_setBlendEnable(self: pointer, blendEnable: bool): void {.importc: "QSGMaterialShader__GraphicsPipelineState_setBlendEnable".}
 proc fcQSGMaterialShaderGraphicsPipelineState_srcColor(self: pointer): cint {.importc: "QSGMaterialShader__GraphicsPipelineState_srcColor".}
@@ -164,7 +162,6 @@ proc fcQSGMaterialShaderGraphicsPipelineState_setOpColor(self: pointer, opColor:
 proc fcQSGMaterialShaderGraphicsPipelineState_opAlpha(self: pointer): cint {.importc: "QSGMaterialShader__GraphicsPipelineState_opAlpha".}
 proc fcQSGMaterialShaderGraphicsPipelineState_setOpAlpha(self: pointer, opAlpha: cint): void {.importc: "QSGMaterialShader__GraphicsPipelineState_setOpAlpha".}
 proc fcQSGMaterialShaderGraphicsPipelineState_new(): ptr cQSGMaterialShaderGraphicsPipelineState {.importc: "QSGMaterialShader__GraphicsPipelineState_new".}
-proc fcQSGMaterialShaderGraphicsPipelineState_delete(self: pointer) {.importc: "QSGMaterialShader__GraphicsPipelineState_delete".}
 
 proc flags*(self: gen_qsgmaterialshader_types.QSGMaterialShader): cint =
   cint(fcQSGMaterialShader_flags(self.h))
@@ -188,10 +185,8 @@ proc setShaderFileName*(self: gen_qsgmaterialshader_types.QSGMaterialShader, sta
   fcQSGMaterialShader_protectedbase_setShaderFileName_stage_filename_viewCount(self.h, cint(stage), struct_seaqt_string(data: if len(filename) > 0: addr filename[0] else: nil, len: csize_t(len(filename))), viewCount)
 
 proc create*(T: type gen_qsgmaterialshader_types.QSGMaterialShader): gen_qsgmaterialshader_types.QSGMaterialShader =
-  let tmp = gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGMaterialShader_new())
+  let tmp = gen_qsgmaterialshader_types.QSGMaterialShader(h: fcQSGMaterialShader_new(), owned: true)
   tmp
-proc delete*(self: gen_qsgmaterialshader_types.QSGMaterialShader) =
-  fcQSGMaterialShader_delete(self.h)
 proc dirtyStates*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): cint =
   cint(fcQSGMaterialShaderRenderState_dirtyStates(self.h))
 
@@ -205,28 +200,28 @@ proc opacity*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): f
   fcQSGMaterialShaderRenderState_opacity(self.h)
 
 proc combinedMatrix*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): gen_qmatrix4x4_types.QMatrix4x4 =
-  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_combinedMatrix(self.h))
+  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_combinedMatrix(self.h), owned: true)
 
 proc combinedMatrix*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState, index: int64): gen_qmatrix4x4_types.QMatrix4x4 =
-  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_combinedMatrixIndex(self.h, index))
+  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_combinedMatrixIndex(self.h, index), owned: true)
 
 proc modelViewMatrix*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): gen_qmatrix4x4_types.QMatrix4x4 =
-  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_modelViewMatrix(self.h))
+  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_modelViewMatrix(self.h), owned: true)
 
 proc projectionMatrix*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): gen_qmatrix4x4_types.QMatrix4x4 =
-  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_projectionMatrix(self.h))
+  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_projectionMatrix(self.h), owned: true)
 
 proc projectionMatrix*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState, index: int64): gen_qmatrix4x4_types.QMatrix4x4 =
-  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_projectionMatrixIndex(self.h, index))
+  gen_qmatrix4x4_types.QMatrix4x4(h: fcQSGMaterialShaderRenderState_projectionMatrixIndex(self.h, index), owned: true)
 
 proc projectionMatrixCount*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): int64 =
   fcQSGMaterialShaderRenderState_projectionMatrixCount(self.h)
 
 proc viewportRect*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQSGMaterialShaderRenderState_viewportRect(self.h))
+  gen_qrect_types.QRect(h: fcQSGMaterialShaderRenderState_viewportRect(self.h), owned: true)
 
 proc deviceRect*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQSGMaterialShaderRenderState_deviceRect(self.h))
+  gen_qrect_types.QRect(h: fcQSGMaterialShaderRenderState_deviceRect(self.h), owned: true)
 
 proc determinant*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): float32 =
   fcQSGMaterialShaderRenderState_determinant(self.h)
@@ -241,10 +236,8 @@ proc uniformData*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState
   vx_ret
 
 proc create*(T: type gen_qsgmaterialshader_types.QSGMaterialShaderRenderState): gen_qsgmaterialshader_types.QSGMaterialShaderRenderState =
-  let tmp = gen_qsgmaterialshader_types.QSGMaterialShaderRenderState(h: fcQSGMaterialShaderRenderState_new())
+  let tmp = gen_qsgmaterialshader_types.QSGMaterialShaderRenderState(h: fcQSGMaterialShaderRenderState_new(), owned: true)
   tmp
-proc delete*(self: gen_qsgmaterialshader_types.QSGMaterialShaderRenderState) =
-  fcQSGMaterialShaderRenderState_delete(self.h)
 proc blendEnable*(self: gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipelineState): bool =
   fcQSGMaterialShaderGraphicsPipelineState_blendEnable(self.h)
 
@@ -270,7 +263,7 @@ proc setColorWrite*(self: gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsP
   fcQSGMaterialShaderGraphicsPipelineState_setColorWrite(self.h, cint(colorWrite))
 
 proc blendConstant*(self: gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipelineState): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQSGMaterialShaderGraphicsPipelineState_blendConstant(self.h))
+  gen_qcolor_types.QColor(h: fcQSGMaterialShaderGraphicsPipelineState_blendConstant(self.h), owned: true)
 
 proc setBlendConstant*(self: gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipelineState, blendConstant: gen_qcolor_types.QColor): void =
   fcQSGMaterialShaderGraphicsPipelineState_setBlendConstant(self.h, blendConstant.h)
@@ -318,7 +311,5 @@ proc setOpAlpha*(self: gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipe
   fcQSGMaterialShaderGraphicsPipelineState_setOpAlpha(self.h, cint(opAlpha))
 
 proc create*(T: type gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipelineState): gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipelineState =
-  let tmp = gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipelineState(h: fcQSGMaterialShaderGraphicsPipelineState_new())
+  let tmp = gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipelineState(h: fcQSGMaterialShaderGraphicsPipelineState_new(), owned: true)
   tmp
-proc delete*(self: gen_qsgmaterialshader_types.QSGMaterialShaderGraphicsPipelineState) =
-  fcQSGMaterialShaderGraphicsPipelineState_delete(self.h)

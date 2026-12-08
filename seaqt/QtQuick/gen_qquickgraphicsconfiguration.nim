@@ -61,7 +61,6 @@ proc fcQQuickGraphicsConfiguration_setPipelineCacheLoadFile(self: pointer, filen
 proc fcQQuickGraphicsConfiguration_pipelineCacheLoadFile(self: pointer): struct_seaqt_string {.importc: "QQuickGraphicsConfiguration_pipelineCacheLoadFile".}
 proc fcQQuickGraphicsConfiguration_new(): ptr cQQuickGraphicsConfiguration {.importc: "QQuickGraphicsConfiguration_new".}
 proc fcQQuickGraphicsConfiguration_new2(fromVal: pointer): ptr cQQuickGraphicsConfiguration {.importc: "QQuickGraphicsConfiguration_new_from".}
-proc fcQQuickGraphicsConfiguration_delete(self: pointer) {.importc: "QQuickGraphicsConfiguration_delete".}
 
 proc operatorAssign*(self: gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration, fromVal: gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration): void =
   fcQQuickGraphicsConfiguration_operatorAssign(self.h, fromVal.h)
@@ -152,11 +151,9 @@ proc pipelineCacheLoadFile*(self: gen_qquickgraphicsconfiguration_types.QQuickGr
   vx_ret
 
 proc create*(T: type gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration): gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration =
-  let tmp = gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration(h: fcQQuickGraphicsConfiguration_new())
+  let tmp = gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration(h: fcQQuickGraphicsConfiguration_new(), owned: true)
   tmp
 proc create*(T: type gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration,
     fromVal: gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration): gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration =
-  let tmp = gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration(h: fcQQuickGraphicsConfiguration_new2(fromVal.h))
+  let tmp = gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration(h: fcQQuickGraphicsConfiguration_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qquickgraphicsconfiguration_types.QQuickGraphicsConfiguration) =
-  fcQQuickGraphicsConfiguration_delete(self.h)

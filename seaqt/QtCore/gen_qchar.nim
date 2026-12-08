@@ -384,7 +384,6 @@ type cQChar*{.exportc: "QChar", incompleteStruct.} = object
 proc fcQLatin1Char_toLatin1(self: pointer): cchar {.importc: "QLatin1Char_toLatin1".}
 proc fcQLatin1Char_new(c: cchar): ptr cQLatin1Char {.importc: "QLatin1Char_new_c".}
 proc fcQLatin1Char_new2(fromVal: pointer): ptr cQLatin1Char {.importc: "QLatin1Char_new_from".}
-proc fcQLatin1Char_delete(self: pointer) {.importc: "QLatin1Char_delete".}
 proc fcQChar_category(self: pointer): cint {.importc: "QChar_category".}
 proc fcQChar_direction(self: pointer): cint {.importc: "QChar_direction".}
 proc fcQChar_joiningType(self: pointer): cint {.importc: "QChar_joiningType".}
@@ -427,21 +426,18 @@ proc fcQChar_currentUnicodeVersion(): cint {.importc: "QChar_currentUnicodeVersi
 proc fcQChar_new(): ptr cQChar {.importc: "QChar_new".}
 proc fcQChar_new2(c: uint8, r: uint8): ptr cQChar {.importc: "QChar_new_c_r".}
 proc fcQChar_new3(fromVal: pointer): ptr cQChar {.importc: "QChar_new_from".}
-proc fcQChar_delete(self: pointer) {.importc: "QChar_delete".}
 
 proc toLatin1*(self: gen_qchar_types.QLatin1Char): cchar =
   fcQLatin1Char_toLatin1(self.h)
 
 proc create*(T: type gen_qchar_types.QLatin1Char,
     c: cchar): gen_qchar_types.QLatin1Char =
-  let tmp = gen_qchar_types.QLatin1Char(h: fcQLatin1Char_new(c))
+  let tmp = gen_qchar_types.QLatin1Char(h: fcQLatin1Char_new(c), owned: true)
   tmp
 proc create*(T: type gen_qchar_types.QLatin1Char,
     fromVal: gen_qchar_types.QLatin1Char): gen_qchar_types.QLatin1Char =
-  let tmp = gen_qchar_types.QLatin1Char(h: fcQLatin1Char_new2(fromVal.h))
+  let tmp = gen_qchar_types.QLatin1Char(h: fcQLatin1Char_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qchar_types.QLatin1Char) =
-  fcQLatin1Char_delete(self.h)
 proc category*(self: gen_qchar_types.QChar): cint =
   cint(fcQChar_category(self.h))
 
@@ -455,7 +451,7 @@ proc combiningClass*(self: gen_qchar_types.QChar): uint8 =
   fcQChar_combiningClass(self.h)
 
 proc mirroredChar*(self: gen_qchar_types.QChar): gen_qchar_types.QChar =
-  gen_qchar_types.QChar(h: fcQChar_mirroredChar(self.h))
+  gen_qchar_types.QChar(h: fcQChar_mirroredChar(self.h), owned: true)
 
 proc hasMirrored*(self: gen_qchar_types.QChar): bool =
   fcQChar_hasMirrored(self.h)
@@ -473,16 +469,16 @@ proc digitValue*(self: gen_qchar_types.QChar): cint =
   fcQChar_digitValue(self.h)
 
 proc toLower*(self: gen_qchar_types.QChar): gen_qchar_types.QChar =
-  gen_qchar_types.QChar(h: fcQChar_toLower(self.h))
+  gen_qchar_types.QChar(h: fcQChar_toLower(self.h), owned: true)
 
 proc toUpper*(self: gen_qchar_types.QChar): gen_qchar_types.QChar =
-  gen_qchar_types.QChar(h: fcQChar_toUpper(self.h))
+  gen_qchar_types.QChar(h: fcQChar_toUpper(self.h), owned: true)
 
 proc toTitleCase*(self: gen_qchar_types.QChar): gen_qchar_types.QChar =
-  gen_qchar_types.QChar(h: fcQChar_toTitleCase(self.h))
+  gen_qchar_types.QChar(h: fcQChar_toTitleCase(self.h), owned: true)
 
 proc toCaseFolded*(self: gen_qchar_types.QChar): gen_qchar_types.QChar =
-  gen_qchar_types.QChar(h: fcQChar_toCaseFolded(self.h))
+  gen_qchar_types.QChar(h: fcQChar_toCaseFolded(self.h), owned: true)
 
 proc script*(self: gen_qchar_types.QChar): cint =
   cint(fcQChar_script(self.h))
@@ -494,7 +490,7 @@ proc toLatin1*(self: gen_qchar_types.QChar): cchar =
   fcQChar_toLatin1(self.h)
 
 proc fromLatin1*(_: type gen_qchar_types.QChar, c: cchar): gen_qchar_types.QChar =
-  gen_qchar_types.QChar(h: fcQChar_fromLatin1(c))
+  gen_qchar_types.QChar(h: fcQChar_fromLatin1(c), owned: true)
 
 proc isNull*(self: gen_qchar_types.QChar): bool =
   fcQChar_isNull(self.h)
@@ -563,15 +559,13 @@ proc currentUnicodeVersion*(_: type gen_qchar_types.QChar): cint =
   cint(fcQChar_currentUnicodeVersion())
 
 proc create*(T: type gen_qchar_types.QChar): gen_qchar_types.QChar =
-  let tmp = gen_qchar_types.QChar(h: fcQChar_new())
+  let tmp = gen_qchar_types.QChar(h: fcQChar_new(), owned: true)
   tmp
 proc create*(T: type gen_qchar_types.QChar,
     c: uint8, r: uint8): gen_qchar_types.QChar =
-  let tmp = gen_qchar_types.QChar(h: fcQChar_new2(c, r))
+  let tmp = gen_qchar_types.QChar(h: fcQChar_new2(c, r), owned: true)
   tmp
 proc create*(T: type gen_qchar_types.QChar,
     fromVal: gen_qchar_types.QChar): gen_qchar_types.QChar =
-  let tmp = gen_qchar_types.QChar(h: fcQChar_new3(fromVal.h))
+  let tmp = gen_qchar_types.QChar(h: fcQChar_new3(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qchar_types.QChar) =
-  fcQChar_delete(self.h)

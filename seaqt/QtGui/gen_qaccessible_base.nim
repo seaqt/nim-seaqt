@@ -276,7 +276,6 @@ proc fcQAccessible_setActive(active: bool): void {.importc: "QAccessible_setActi
 proc fcQAccessible_setRootObject(objectVal: pointer): void {.importc: "QAccessible_setRootObject".}
 proc fcQAccessible_cleanup(): void {.importc: "QAccessible_cleanup".}
 proc fcQAccessible_staticMetaObject(): pointer {.importc: "QAccessible_staticMetaObject".}
-proc fcQAccessible_delete(self: pointer) {.importc: "QAccessible_delete".}
 proc fcQAccessibleState_disabled(self: pointer): culonglong {.importc: "QAccessible__State_disabled".}
 proc fcQAccessibleState_setDisabled(self: pointer, disabled: culonglong): void {.importc: "QAccessible__State_setDisabled".}
 proc fcQAccessibleState_selected(self: pointer): culonglong {.importc: "QAccessible__State_selected".}
@@ -354,10 +353,8 @@ proc fcQAccessibleState_setSearchEdit(self: pointer, searchEdit: culonglong): vo
 proc fcQAccessibleState_reserved(self: pointer): culonglong {.importc: "QAccessible__State_reserved".}
 proc fcQAccessibleState_setQtReserved(self: pointer, qt_reserved: culonglong): void {.importc: "QAccessible__State_setQt_reserved".}
 proc fcQAccessibleState_new(): ptr cQAccessibleState {.importc: "QAccessible__State_new".}
-proc fcQAccessibleState_delete(self: pointer) {.importc: "QAccessible__State_delete".}
 proc fcQAccessibleActivationObserver_accessibilityActiveChanged(self: pointer, active: bool): void {.importc: "QAccessible__ActivationObserver_accessibilityActiveChanged".}
 proc fcQAccessibleActivationObserver_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QAccessible__ActivationObserver_operatorAssign".}
-proc fcQAccessibleActivationObserver_delete(self: pointer) {.importc: "QAccessible__ActivationObserver_delete".}
 
 proc installActivationObserver*(_: type gen_qaccessible_base_types.QAccessible, param1: gen_qaccessible_base_types.QAccessibleActivationObserver): void =
   fcQAccessible_installActivationObserver(param1.h)
@@ -366,13 +363,13 @@ proc removeActivationObserver*(_: type gen_qaccessible_base_types.QAccessible, p
   fcQAccessible_removeActivationObserver(param1.h)
 
 proc queryAccessibleInterface*(_: type gen_qaccessible_base_types.QAccessible, param1: gen_qobject_types.QObject): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessible_queryAccessibleInterface(param1.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessible_queryAccessibleInterface(param1.h), owned: false)
 
 proc uniqueId*(_: type gen_qaccessible_base_types.QAccessible, iface: gen_qaccessible_types.QAccessibleInterface): cuint =
   fcQAccessible_uniqueId(iface.h)
 
 proc accessibleInterface*(_: type gen_qaccessible_base_types.QAccessible, uniqueId: cuint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessible_accessibleInterface(uniqueId))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQAccessible_accessibleInterface(uniqueId), owned: false)
 
 proc registerAccessibleInterface*(_: type gen_qaccessible_base_types.QAccessible, iface: gen_qaccessible_types.QAccessibleInterface): cuint =
   fcQAccessible_registerAccessibleInterface(iface.h)
@@ -397,8 +394,6 @@ proc cleanup*(_: type gen_qaccessible_base_types.QAccessible): void =
 
 proc staticMetaObject*(_: type gen_qaccessible_base_types.QAccessible): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQAccessible_staticMetaObject())
-proc delete*(self: gen_qaccessible_base_types.QAccessible) =
-  fcQAccessible_delete(self.h)
 proc disabled*(self: gen_qaccessible_base_types.QAccessibleState): culonglong =
   fcQAccessibleState_disabled(self.h)
 
@@ -628,15 +623,11 @@ proc setQtReserved*(self: gen_qaccessible_base_types.QAccessibleState, qt_reserv
   fcQAccessibleState_setQtReserved(self.h, qt_reserved)
 
 proc create*(T: type gen_qaccessible_base_types.QAccessibleState): gen_qaccessible_base_types.QAccessibleState =
-  let tmp = gen_qaccessible_base_types.QAccessibleState(h: fcQAccessibleState_new())
+  let tmp = gen_qaccessible_base_types.QAccessibleState(h: fcQAccessibleState_new(), owned: true)
   tmp
-proc delete*(self: gen_qaccessible_base_types.QAccessibleState) =
-  fcQAccessibleState_delete(self.h)
 proc accessibilityActiveChanged*(self: gen_qaccessible_base_types.QAccessibleActivationObserver, active: bool): void =
   fcQAccessibleActivationObserver_accessibilityActiveChanged(self.h, active)
 
 proc operatorAssign*(self: gen_qaccessible_base_types.QAccessibleActivationObserver, fromVal: gen_qaccessible_base_types.QAccessibleActivationObserver): void =
   fcQAccessibleActivationObserver_operatorAssign(self.h, fromVal.h)
 
-proc delete*(self: gen_qaccessible_base_types.QAccessibleActivationObserver) =
-  fcQAccessibleActivationObserver_delete(self.h)

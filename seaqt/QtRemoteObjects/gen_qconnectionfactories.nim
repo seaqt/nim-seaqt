@@ -126,7 +126,6 @@ proc fcQtROIoDeviceBase_protectedbase_isSignalConnected(self: pointer, signal: p
 proc fcQtROIoDeviceBase_new(vtbl: pointer, vdata: csize_t): ptr cQtROIoDeviceBase {.importc: "QtROIoDeviceBase_new".}
 proc fcQtROIoDeviceBase_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQtROIoDeviceBase {.importc: "QtROIoDeviceBase_new_parent".}
 proc fcQtROIoDeviceBase_staticMetaObject(): pointer {.importc: "QtROIoDeviceBase_staticMetaObject".}
-proc fcQtROIoDeviceBase_delete(self: pointer) {.importc: "QtROIoDeviceBase_delete".}
 proc fcQtROServerIoDevice_metaObject(self: pointer): pointer {.importc: "QtROServerIoDevice_metaObject".}
 proc fcQtROServerIoDevice_metacast(self: pointer, param1: cstring): pointer {.importc: "QtROServerIoDevice_metacast".}
 proc fcQtROServerIoDevice_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QtROServerIoDevice_metacall".}
@@ -177,7 +176,6 @@ proc fcQtROServerIoDevice_protectedbase_isSignalConnected(self: pointer, signal:
 proc fcQtROServerIoDevice_new(vtbl: pointer, vdata: csize_t): ptr cQtROServerIoDevice {.importc: "QtROServerIoDevice_new".}
 proc fcQtROServerIoDevice_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQtROServerIoDevice {.importc: "QtROServerIoDevice_new_parent".}
 proc fcQtROServerIoDevice_staticMetaObject(): pointer {.importc: "QtROServerIoDevice_staticMetaObject".}
-proc fcQtROServerIoDevice_delete(self: pointer) {.importc: "QtROServerIoDevice_delete".}
 proc fcQConnectionAbstractServer_metaObject(self: pointer): pointer {.importc: "QConnectionAbstractServer_metaObject".}
 proc fcQConnectionAbstractServer_metacast(self: pointer, param1: cstring): pointer {.importc: "QConnectionAbstractServer_metacast".}
 proc fcQConnectionAbstractServer_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QConnectionAbstractServer_metacall".}
@@ -230,7 +228,6 @@ proc fcQConnectionAbstractServer_protectedbase_isSignalConnected(self: pointer, 
 proc fcQConnectionAbstractServer_new(vtbl: pointer, vdata: csize_t): ptr cQConnectionAbstractServer {.importc: "QConnectionAbstractServer_new".}
 proc fcQConnectionAbstractServer_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQConnectionAbstractServer {.importc: "QConnectionAbstractServer_new_parent".}
 proc fcQConnectionAbstractServer_staticMetaObject(): pointer {.importc: "QConnectionAbstractServer_staticMetaObject".}
-proc fcQConnectionAbstractServer_delete(self: pointer) {.importc: "QConnectionAbstractServer_delete".}
 proc fcQtROClientIoDevice_metaObject(self: pointer): pointer {.importc: "QtROClientIoDevice_metaObject".}
 proc fcQtROClientIoDevice_metacast(self: pointer, param1: cstring): pointer {.importc: "QtROClientIoDevice_metacast".}
 proc fcQtROClientIoDevice_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QtROClientIoDevice_metacall".}
@@ -291,24 +288,21 @@ proc fcQtROClientIoDevice_protectedbase_isSignalConnected(self: pointer, signal:
 proc fcQtROClientIoDevice_new(vtbl: pointer, vdata: csize_t): ptr cQtROClientIoDevice {.importc: "QtROClientIoDevice_new".}
 proc fcQtROClientIoDevice_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQtROClientIoDevice {.importc: "QtROClientIoDevice_new_parent".}
 proc fcQtROClientIoDevice_staticMetaObject(): pointer {.importc: "QtROClientIoDevice_staticMetaObject".}
-proc fcQtROClientIoDevice_delete(self: pointer) {.importc: "QtROClientIoDevice_delete".}
 proc fcQtROServerFactory_instance(): pointer {.importc: "QtROServerFactory_instance".}
 proc fcQtROServerFactory_createUrl(self: pointer, url: pointer): pointer {.importc: "QtROServerFactory_create_url".}
 proc fcQtROServerFactory_isValid(self: pointer, url: pointer): bool {.importc: "QtROServerFactory_isValid".}
 proc fcQtROServerFactory_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QtROServerFactory_operatorAssign".}
 proc fcQtROServerFactory_createUrlParent(self: pointer, url: pointer, parent: pointer): pointer {.importc: "QtROServerFactory_create_url_parent".}
 proc fcQtROServerFactory_new(fromVal: pointer): ptr cQtROServerFactory {.importc: "QtROServerFactory_new".}
-proc fcQtROServerFactory_delete(self: pointer) {.importc: "QtROServerFactory_delete".}
 proc fcQtROClientFactory_instance(): pointer {.importc: "QtROClientFactory_instance".}
 proc fcQtROClientFactory_createUrl(self: pointer, url: pointer): pointer {.importc: "QtROClientFactory_create_url".}
 proc fcQtROClientFactory_isValid(self: pointer, url: pointer): bool {.importc: "QtROClientFactory_isValid".}
 proc fcQtROClientFactory_operatorAssign(self: pointer, fromVal: pointer): void {.importc: "QtROClientFactory_operatorAssign".}
 proc fcQtROClientFactory_createUrlParent(self: pointer, url: pointer, parent: pointer): pointer {.importc: "QtROClientFactory_create_url_parent".}
 proc fcQtROClientFactory_new(fromVal: pointer): ptr cQtROClientFactory {.importc: "QtROClientFactory_new".}
-proc fcQtROClientFactory_delete(self: pointer) {.importc: "QtROClientFactory_delete".}
 
 proc metaObject*(self: gen_qconnectionfactories_types.QtROIoDeviceBase): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQtROIoDeviceBase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQtROIoDeviceBase_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qconnectionfactories_types.QtROIoDeviceBase, param1: cstring): pointer =
   fcQtROIoDeviceBase_metacast(self.h, param1)
@@ -341,7 +335,7 @@ proc bytesAvailable*(self: gen_qconnectionfactories_types.QtROIoDeviceBase): clo
   fcQtROIoDeviceBase_bytesAvailable(self.h)
 
 proc connection*(self: gen_qconnectionfactories_types.QtROIoDeviceBase): gen_qiodevice_types.QIODevice =
-  gen_qiodevice_types.QIODevice(h: fcQtROIoDeviceBase_connection(self.h))
+  gen_qiodevice_types.QIODevice(h: fcQtROIoDeviceBase_connection(self.h), owned: false)
 
 proc initializeDataStream*(self: gen_qconnectionfactories_types.QtROIoDeviceBase): void =
   fcQtROIoDeviceBase_initializeDataStream(self.h)
@@ -433,7 +427,8 @@ type QtROIoDeviceBasechildEventProc* = proc(self: QtROIoDeviceBase, event: gen_q
 type QtROIoDeviceBasecustomEventProc* = proc(self: QtROIoDeviceBase, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QtROIoDeviceBaseconnectNotifyProc* = proc(self: QtROIoDeviceBase, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QtROIoDeviceBasedisconnectNotifyProc* = proc(self: QtROIoDeviceBase, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QtROIoDeviceBaseVTable* = object
+
+type QtROIoDeviceBaseVTable* {.inheritable, pure.} = object
   vtbl: cQtROIoDeviceBaseVTable
   metaObject*: QtROIoDeviceBasemetaObjectProc
   metacast*: QtROIoDeviceBasemetacastProc
@@ -455,7 +450,7 @@ type QtROIoDeviceBaseVTable* = object
   disconnectNotify*: QtROIoDeviceBasedisconnectNotifyProc
 
 proc QtROIoDeviceBasemetaObject*(self: gen_qconnectionfactories_types.QtROIoDeviceBase): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQtROIoDeviceBase_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQtROIoDeviceBase_virtualbase_metaObject(self.h), owned: false)
 
 proc QtROIoDeviceBasemetacast*(self: gen_qconnectionfactories_types.QtROIoDeviceBase, param1: cstring): pointer =
   fcQtROIoDeviceBase_virtualbase_metacast(self.h, param1)
@@ -504,7 +499,10 @@ proc fcQtROIoDeviceBase_vtable_callback_metaObject(self: pointer): pointer {.cde
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROIoDeviceBase_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
@@ -562,7 +560,10 @@ proc fcQtROIoDeviceBase_vtable_callback_connection(self: pointer): pointer {.cde
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
   var virtualReturn = vtbl[].connection(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROIoDeviceBase_vtable_callback_deviceType(self: pointer): struct_seaqt_string {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
@@ -580,46 +581,46 @@ proc fcQtROIoDeviceBase_vtable_callback_doClose(self: pointer): void {.cdecl.} =
 proc fcQtROIoDeviceBase_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQtROIoDeviceBase_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQtROIoDeviceBase_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQtROIoDeviceBase_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQtROIoDeviceBase_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQtROIoDeviceBase_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQtROIoDeviceBase_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROIoDeviceBaseVTable](fcQtROIoDeviceBase_vdata(self)[])
   let self = QtROIoDeviceBase(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQtROIoDeviceBase* {.inheritable.} = ref object of QtROIoDeviceBase
@@ -665,7 +666,10 @@ method disconnectNotify*(self: VirtualQtROIoDeviceBase, signal: gen_qmetaobject_
 proc fcQtROIoDeviceBase_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROIoDeviceBase_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
@@ -715,7 +719,10 @@ proc fcQtROIoDeviceBase_method_callback_bytesAvailable(self: pointer): clonglong
 proc fcQtROIoDeviceBase_method_callback_connection(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
   var virtualReturn = inst.connection()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROIoDeviceBase_method_callback_deviceType(self: pointer): struct_seaqt_string {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
@@ -730,45 +737,45 @@ proc fcQtROIoDeviceBase_method_callback_doClose(self: pointer): void {.cdecl.} =
 
 proc fcQtROIoDeviceBase_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQtROIoDeviceBase_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQtROIoDeviceBase_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQtROIoDeviceBase_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQtROIoDeviceBase_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQtROIoDeviceBase_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQtROIoDeviceBase_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROIoDeviceBase](fcQtROIoDeviceBase_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qconnectionfactories_types.QtROIoDeviceBase): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQtROIoDeviceBase_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQtROIoDeviceBase_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qconnectionfactories_types.QtROIoDeviceBase): cint =
   fcQtROIoDeviceBase_protectedbase_senderSignalIndex(self.h)
@@ -822,7 +829,7 @@ proc create*(T: type gen_qconnectionfactories_types.QtROIoDeviceBase,
     vtbl[].vtbl.connectNotify = fcQtROIoDeviceBase_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQtROIoDeviceBase_vtable_callback_disconnectNotify
-  let tmp = gen_qconnectionfactories_types.QtROIoDeviceBase(h: fcQtROIoDeviceBase_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qconnectionfactories_types.QtROIoDeviceBase(h: fcQtROIoDeviceBase_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQtROIoDeviceBase_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qconnectionfactories_types.QtROIoDeviceBase,
@@ -869,13 +876,14 @@ proc create*(T: type gen_qconnectionfactories_types.QtROIoDeviceBase,
     vtbl[].vtbl.connectNotify = fcQtROIoDeviceBase_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQtROIoDeviceBase_vtable_callback_disconnectNotify
-  let tmp = gen_qconnectionfactories_types.QtROIoDeviceBase(h: fcQtROIoDeviceBase_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qconnectionfactories_types.QtROIoDeviceBase(h: fcQtROIoDeviceBase_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQtROIoDeviceBase_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQtROIoDeviceBase_mvtbl = cQtROIoDeviceBaseVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQtROIoDeviceBase()[])](self.fcQtROIoDeviceBase_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQtROIoDeviceBase_method_callback_metaObject,
   metacast: fcQtROIoDeviceBase_method_callback_metacast,
@@ -913,10 +921,8 @@ proc create*(T: type gen_qconnectionfactories_types.QtROIoDeviceBase,
 
 proc staticMetaObject*(_: type gen_qconnectionfactories_types.QtROIoDeviceBase): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQtROIoDeviceBase_staticMetaObject())
-proc delete*(self: gen_qconnectionfactories_types.QtROIoDeviceBase) =
-  fcQtROIoDeviceBase_delete(self.h)
 proc metaObject*(self: gen_qconnectionfactories_types.QtROServerIoDevice): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQtROServerIoDevice_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQtROServerIoDevice_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qconnectionfactories_types.QtROServerIoDevice, param1: cstring): pointer =
   fcQtROServerIoDevice_metacast(self.h, param1)
@@ -959,7 +965,8 @@ type QtROServerIoDevicechildEventProc* = proc(self: QtROServerIoDevice, event: g
 type QtROServerIoDevicecustomEventProc* = proc(self: QtROServerIoDevice, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QtROServerIoDeviceconnectNotifyProc* = proc(self: QtROServerIoDevice, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QtROServerIoDevicedisconnectNotifyProc* = proc(self: QtROServerIoDevice, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QtROServerIoDeviceVTable* = object
+
+type QtROServerIoDeviceVTable* {.inheritable, pure.} = object
   vtbl: cQtROServerIoDeviceVTable
   metaObject*: QtROServerIoDevicemetaObjectProc
   metacast*: QtROServerIoDevicemetacastProc
@@ -980,7 +987,7 @@ type QtROServerIoDeviceVTable* = object
   disconnectNotify*: QtROServerIoDevicedisconnectNotifyProc
 
 proc QtROServerIoDevicemetaObject*(self: gen_qconnectionfactories_types.QtROServerIoDevice): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQtROServerIoDevice_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQtROServerIoDevice_virtualbase_metaObject(self.h), owned: false)
 
 proc QtROServerIoDevicemetacast*(self: gen_qconnectionfactories_types.QtROServerIoDevice, param1: cstring): pointer =
   fcQtROServerIoDevice_virtualbase_metacast(self.h, param1)
@@ -1032,7 +1039,10 @@ proc fcQtROServerIoDevice_vtable_callback_metaObject(self: pointer): pointer {.c
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROServerIoDevice_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
@@ -1088,7 +1098,10 @@ proc fcQtROServerIoDevice_vtable_callback_connection(self: pointer): pointer {.c
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
   var virtualReturn = vtbl[].connection(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROServerIoDevice_vtable_callback_doClose(self: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
@@ -1098,46 +1111,46 @@ proc fcQtROServerIoDevice_vtable_callback_doClose(self: pointer): void {.cdecl.}
 proc fcQtROServerIoDevice_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQtROServerIoDevice_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQtROServerIoDevice_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQtROServerIoDevice_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQtROServerIoDevice_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQtROServerIoDevice_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQtROServerIoDevice_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROServerIoDeviceVTable](fcQtROServerIoDevice_vdata(self)[])
   let self = QtROServerIoDevice(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQtROServerIoDevice* {.inheritable.} = ref object of QtROServerIoDevice
@@ -1181,7 +1194,10 @@ method disconnectNotify*(self: VirtualQtROServerIoDevice, signal: gen_qmetaobjec
 proc fcQtROServerIoDevice_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROServerIoDevice_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
@@ -1229,7 +1245,10 @@ proc fcQtROServerIoDevice_method_callback_bytesAvailable(self: pointer): clonglo
 proc fcQtROServerIoDevice_method_callback_connection(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
   var virtualReturn = inst.connection()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROServerIoDevice_method_callback_doClose(self: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
@@ -1237,45 +1256,45 @@ proc fcQtROServerIoDevice_method_callback_doClose(self: pointer): void {.cdecl.}
 
 proc fcQtROServerIoDevice_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQtROServerIoDevice_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQtROServerIoDevice_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQtROServerIoDevice_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQtROServerIoDevice_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQtROServerIoDevice_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQtROServerIoDevice_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROServerIoDevice](fcQtROServerIoDevice_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qconnectionfactories_types.QtROServerIoDevice): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQtROServerIoDevice_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQtROServerIoDevice_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qconnectionfactories_types.QtROServerIoDevice): cint =
   fcQtROServerIoDevice_protectedbase_senderSignalIndex(self.h)
@@ -1327,7 +1346,7 @@ proc create*(T: type gen_qconnectionfactories_types.QtROServerIoDevice,
     vtbl[].vtbl.connectNotify = fcQtROServerIoDevice_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQtROServerIoDevice_vtable_callback_disconnectNotify
-  let tmp = gen_qconnectionfactories_types.QtROServerIoDevice(h: fcQtROServerIoDevice_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qconnectionfactories_types.QtROServerIoDevice(h: fcQtROServerIoDevice_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQtROServerIoDevice_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qconnectionfactories_types.QtROServerIoDevice,
@@ -1372,13 +1391,14 @@ proc create*(T: type gen_qconnectionfactories_types.QtROServerIoDevice,
     vtbl[].vtbl.connectNotify = fcQtROServerIoDevice_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQtROServerIoDevice_vtable_callback_disconnectNotify
-  let tmp = gen_qconnectionfactories_types.QtROServerIoDevice(h: fcQtROServerIoDevice_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qconnectionfactories_types.QtROServerIoDevice(h: fcQtROServerIoDevice_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQtROServerIoDevice_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQtROServerIoDevice_mvtbl = cQtROServerIoDeviceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQtROServerIoDevice()[])](self.fcQtROServerIoDevice_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQtROServerIoDevice_method_callback_metaObject,
   metacast: fcQtROServerIoDevice_method_callback_metacast,
@@ -1415,10 +1435,8 @@ proc create*(T: type gen_qconnectionfactories_types.QtROServerIoDevice,
 
 proc staticMetaObject*(_: type gen_qconnectionfactories_types.QtROServerIoDevice): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQtROServerIoDevice_staticMetaObject())
-proc delete*(self: gen_qconnectionfactories_types.QtROServerIoDevice) =
-  fcQtROServerIoDevice_delete(self.h)
 proc metaObject*(self: gen_qconnectionfactories_types.QConnectionAbstractServer): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQConnectionAbstractServer_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQConnectionAbstractServer_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qconnectionfactories_types.QConnectionAbstractServer, param1: cstring): pointer =
   fcQConnectionAbstractServer_metacast(self.h, param1)
@@ -1436,10 +1454,10 @@ proc hasPendingConnections*(self: gen_qconnectionfactories_types.QConnectionAbst
   fcQConnectionAbstractServer_hasPendingConnections(self.h)
 
 proc nextPendingConnection*(self: gen_qconnectionfactories_types.QConnectionAbstractServer): gen_qconnectionfactories_types.QtROServerIoDevice =
-  gen_qconnectionfactories_types.QtROServerIoDevice(h: fcQConnectionAbstractServer_nextPendingConnection(self.h))
+  gen_qconnectionfactories_types.QtROServerIoDevice(h: fcQConnectionAbstractServer_nextPendingConnection(self.h), owned: false)
 
 proc address*(self: gen_qconnectionfactories_types.QConnectionAbstractServer): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQConnectionAbstractServer_address(self.h))
+  gen_qurl_types.QUrl(h: fcQConnectionAbstractServer_address(self.h), owned: true)
 
 proc listen*(self: gen_qconnectionfactories_types.QConnectionAbstractServer, address: gen_qurl_types.QUrl): bool =
   fcQConnectionAbstractServer_listen(self.h, address.h)
@@ -1496,7 +1514,8 @@ type QConnectionAbstractServerchildEventProc* = proc(self: QConnectionAbstractSe
 type QConnectionAbstractServercustomEventProc* = proc(self: QConnectionAbstractServer, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QConnectionAbstractServerconnectNotifyProc* = proc(self: QConnectionAbstractServer, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QConnectionAbstractServerdisconnectNotifyProc* = proc(self: QConnectionAbstractServer, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QConnectionAbstractServerVTable* = object
+
+type QConnectionAbstractServerVTable* {.inheritable, pure.} = object
   vtbl: cQConnectionAbstractServerVTable
   metaObject*: QConnectionAbstractServermetaObjectProc
   metacast*: QConnectionAbstractServermetacastProc
@@ -1516,7 +1535,7 @@ type QConnectionAbstractServerVTable* = object
   disconnectNotify*: QConnectionAbstractServerdisconnectNotifyProc
 
 proc QConnectionAbstractServermetaObject*(self: gen_qconnectionfactories_types.QConnectionAbstractServer): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQConnectionAbstractServer_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQConnectionAbstractServer_virtualbase_metaObject(self.h), owned: false)
 
 proc QConnectionAbstractServermetacast*(self: gen_qconnectionfactories_types.QConnectionAbstractServer, param1: cstring): pointer =
   fcQConnectionAbstractServer_virtualbase_metacast(self.h, param1)
@@ -1550,7 +1569,10 @@ proc fcQConnectionAbstractServer_vtable_callback_metaObject(self: pointer): poin
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQConnectionAbstractServer_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
@@ -1578,12 +1600,15 @@ proc fcQConnectionAbstractServer_vtable_callback_address(self: pointer): pointer
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
   var virtualReturn = vtbl[].address(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQConnectionAbstractServer_vtable_callback_listen(self: pointer, address: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
-  let slotval1 = gen_qurl_types.QUrl(h: address)
+  let slotval1 = gen_qurl_types.QUrl(h: address, owned: false)
   var virtualReturn = vtbl[].listen(self, slotval1)
   virtualReturn
 
@@ -1602,51 +1627,54 @@ proc fcQConnectionAbstractServer_vtable_callback_configureNewConnection(self: po
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
   var virtualReturn = vtbl[].configureNewConnection(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQConnectionAbstractServer_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQConnectionAbstractServer_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQConnectionAbstractServer_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQConnectionAbstractServer_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQConnectionAbstractServer_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQConnectionAbstractServer_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQConnectionAbstractServer_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QConnectionAbstractServerVTable](fcQConnectionAbstractServer_vdata(self)[])
   let self = QConnectionAbstractServer(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQConnectionAbstractServer* {.inheritable.} = ref object of QConnectionAbstractServer
@@ -1688,7 +1716,10 @@ method disconnectNotify*(self: VirtualQConnectionAbstractServer, signal: gen_qme
 proc fcQConnectionAbstractServer_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQConnectionAbstractServer_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
@@ -1712,11 +1743,14 @@ proc fcQConnectionAbstractServer_method_callback_hasPendingConnections(self: poi
 proc fcQConnectionAbstractServer_method_callback_address(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
   var virtualReturn = inst.address()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQConnectionAbstractServer_method_callback_listen(self: pointer, address: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
-  let slotval1 = gen_qurl_types.QUrl(h: address)
+  let slotval1 = gen_qurl_types.QUrl(h: address, owned: false)
   var virtualReturn = inst.listen(slotval1)
   virtualReturn
 
@@ -1732,49 +1766,52 @@ proc fcQConnectionAbstractServer_method_callback_close(self: pointer): void {.cd
 proc fcQConnectionAbstractServer_method_callback_configureNewConnection(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
   var virtualReturn = inst.configureNewConnection()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQConnectionAbstractServer_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQConnectionAbstractServer_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQConnectionAbstractServer_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQConnectionAbstractServer_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQConnectionAbstractServer_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQConnectionAbstractServer_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQConnectionAbstractServer_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQConnectionAbstractServer](fcQConnectionAbstractServer_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qconnectionfactories_types.QConnectionAbstractServer): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQConnectionAbstractServer_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQConnectionAbstractServer_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qconnectionfactories_types.QConnectionAbstractServer): cint =
   fcQConnectionAbstractServer_protectedbase_senderSignalIndex(self.h)
@@ -1824,7 +1861,7 @@ proc create*(T: type gen_qconnectionfactories_types.QConnectionAbstractServer,
     vtbl[].vtbl.connectNotify = fcQConnectionAbstractServer_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQConnectionAbstractServer_vtable_callback_disconnectNotify
-  let tmp = gen_qconnectionfactories_types.QConnectionAbstractServer(h: fcQConnectionAbstractServer_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qconnectionfactories_types.QConnectionAbstractServer(h: fcQConnectionAbstractServer_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQConnectionAbstractServer_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qconnectionfactories_types.QConnectionAbstractServer,
@@ -1867,13 +1904,14 @@ proc create*(T: type gen_qconnectionfactories_types.QConnectionAbstractServer,
     vtbl[].vtbl.connectNotify = fcQConnectionAbstractServer_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQConnectionAbstractServer_vtable_callback_disconnectNotify
-  let tmp = gen_qconnectionfactories_types.QConnectionAbstractServer(h: fcQConnectionAbstractServer_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qconnectionfactories_types.QConnectionAbstractServer(h: fcQConnectionAbstractServer_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQConnectionAbstractServer_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQConnectionAbstractServer_mvtbl = cQConnectionAbstractServerVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQConnectionAbstractServer()[])](self.fcQConnectionAbstractServer_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQConnectionAbstractServer_method_callback_metaObject,
   metacast: fcQConnectionAbstractServer_method_callback_metacast,
@@ -1909,10 +1947,8 @@ proc create*(T: type gen_qconnectionfactories_types.QConnectionAbstractServer,
 
 proc staticMetaObject*(_: type gen_qconnectionfactories_types.QConnectionAbstractServer): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQConnectionAbstractServer_staticMetaObject())
-proc delete*(self: gen_qconnectionfactories_types.QConnectionAbstractServer) =
-  fcQConnectionAbstractServer_delete(self.h)
 proc metaObject*(self: gen_qconnectionfactories_types.QtROClientIoDevice): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQtROClientIoDevice_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQtROClientIoDevice_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qconnectionfactories_types.QtROClientIoDevice, param1: cstring): pointer =
   fcQtROClientIoDevice_metacast(self.h, param1)
@@ -1933,7 +1969,7 @@ proc connectToServer*(self: gen_qconnectionfactories_types.QtROClientIoDevice): 
   fcQtROClientIoDevice_connectToServer(self.h)
 
 proc url*(self: gen_qconnectionfactories_types.QtROClientIoDevice): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQtROClientIoDevice_url(self.h))
+  gen_qurl_types.QUrl(h: fcQtROClientIoDevice_url(self.h), owned: true)
 
 proc shouldReconnect*(self: gen_qconnectionfactories_types.QtROClientIoDevice, param1: gen_qconnectionfactories_types.QtROClientIoDevice): void =
   fcQtROClientIoDevice_shouldReconnect(self.h, param1.h)
@@ -1941,7 +1977,7 @@ proc shouldReconnect*(self: gen_qconnectionfactories_types.QtROClientIoDevice, p
 type QtROClientIoDeviceshouldReconnectSlot* = proc(param1: gen_qconnectionfactories_types.QtROClientIoDevice)
 proc fcQtROClientIoDevice_slot_callback_shouldReconnect(slot: int, param1: pointer) {.cdecl.} =
   let nimfunc = cast[ptr QtROClientIoDeviceshouldReconnectSlot](cast[pointer](slot))
-  let slotval1 = gen_qconnectionfactories_types.QtROClientIoDevice(h: param1)
+  let slotval1 = gen_qconnectionfactories_types.QtROClientIoDevice(h: param1, owned: false)
 
   nimfunc[](slotval1)
 
@@ -2006,7 +2042,8 @@ type QtROClientIoDevicechildEventProc* = proc(self: QtROClientIoDevice, event: g
 type QtROClientIoDevicecustomEventProc* = proc(self: QtROClientIoDevice, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QtROClientIoDeviceconnectNotifyProc* = proc(self: QtROClientIoDevice, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QtROClientIoDevicedisconnectNotifyProc* = proc(self: QtROClientIoDevice, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QtROClientIoDeviceVTable* = object
+
+type QtROClientIoDeviceVTable* {.inheritable, pure.} = object
   vtbl: cQtROClientIoDeviceVTable
   metaObject*: QtROClientIoDevicemetaObjectProc
   metacast*: QtROClientIoDevicemetacastProc
@@ -2029,7 +2066,7 @@ type QtROClientIoDeviceVTable* = object
   disconnectNotify*: QtROClientIoDevicedisconnectNotifyProc
 
 proc QtROClientIoDevicemetaObject*(self: gen_qconnectionfactories_types.QtROClientIoDevice): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQtROClientIoDevice_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQtROClientIoDevice_virtualbase_metaObject(self.h), owned: false)
 
 proc QtROClientIoDevicemetacast*(self: gen_qconnectionfactories_types.QtROClientIoDevice, param1: cstring): pointer =
   fcQtROClientIoDevice_virtualbase_metacast(self.h, param1)
@@ -2081,7 +2118,10 @@ proc fcQtROClientIoDevice_vtable_callback_metaObject(self: pointer): pointer {.c
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROClientIoDevice_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
@@ -2147,7 +2187,10 @@ proc fcQtROClientIoDevice_vtable_callback_connection(self: pointer): pointer {.c
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
   var virtualReturn = vtbl[].connection(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROClientIoDevice_vtable_callback_doClose(self: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
@@ -2157,46 +2200,46 @@ proc fcQtROClientIoDevice_vtable_callback_doClose(self: pointer): void {.cdecl.}
 proc fcQtROClientIoDevice_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQtROClientIoDevice_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQtROClientIoDevice_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQtROClientIoDevice_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQtROClientIoDevice_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQtROClientIoDevice_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQtROClientIoDevice_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QtROClientIoDeviceVTable](fcQtROClientIoDevice_vdata(self)[])
   let self = QtROClientIoDevice(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQtROClientIoDevice* {.inheritable.} = ref object of QtROClientIoDevice
@@ -2244,7 +2287,10 @@ method disconnectNotify*(self: VirtualQtROClientIoDevice, signal: gen_qmetaobjec
 proc fcQtROClientIoDevice_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROClientIoDevice_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
@@ -2300,7 +2346,10 @@ proc fcQtROClientIoDevice_method_callback_bytesAvailable(self: pointer): clonglo
 proc fcQtROClientIoDevice_method_callback_connection(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
   var virtualReturn = inst.connection()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQtROClientIoDevice_method_callback_doClose(self: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
@@ -2308,40 +2357,40 @@ proc fcQtROClientIoDevice_method_callback_doClose(self: pointer): void {.cdecl.}
 
 proc fcQtROClientIoDevice_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQtROClientIoDevice_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQtROClientIoDevice_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQtROClientIoDevice_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQtROClientIoDevice_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQtROClientIoDevice_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQtROClientIoDevice_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQtROClientIoDevice](fcQtROClientIoDevice_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
@@ -2349,7 +2398,7 @@ proc setUrl*(self: gen_qconnectionfactories_types.QtROClientIoDevice, url: gen_q
   fcQtROClientIoDevice_protectedbase_setUrl(self.h, url.h)
 
 proc sender*(self: gen_qconnectionfactories_types.QtROClientIoDevice): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQtROClientIoDevice_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQtROClientIoDevice_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qconnectionfactories_types.QtROClientIoDevice): cint =
   fcQtROClientIoDevice_protectedbase_senderSignalIndex(self.h)
@@ -2405,7 +2454,7 @@ proc create*(T: type gen_qconnectionfactories_types.QtROClientIoDevice,
     vtbl[].vtbl.connectNotify = fcQtROClientIoDevice_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQtROClientIoDevice_vtable_callback_disconnectNotify
-  let tmp = gen_qconnectionfactories_types.QtROClientIoDevice(h: fcQtROClientIoDevice_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qconnectionfactories_types.QtROClientIoDevice(h: fcQtROClientIoDevice_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQtROClientIoDevice_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qconnectionfactories_types.QtROClientIoDevice,
@@ -2454,13 +2503,14 @@ proc create*(T: type gen_qconnectionfactories_types.QtROClientIoDevice,
     vtbl[].vtbl.connectNotify = fcQtROClientIoDevice_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQtROClientIoDevice_vtable_callback_disconnectNotify
-  let tmp = gen_qconnectionfactories_types.QtROClientIoDevice(h: fcQtROClientIoDevice_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qconnectionfactories_types.QtROClientIoDevice(h: fcQtROClientIoDevice_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQtROClientIoDevice_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQtROClientIoDevice_mvtbl = cQtROClientIoDeviceVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQtROClientIoDevice()[])](self.fcQtROClientIoDevice_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQtROClientIoDevice_method_callback_metaObject,
   metacast: fcQtROClientIoDevice_method_callback_metacast,
@@ -2499,13 +2549,11 @@ proc create*(T: type gen_qconnectionfactories_types.QtROClientIoDevice,
 
 proc staticMetaObject*(_: type gen_qconnectionfactories_types.QtROClientIoDevice): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQtROClientIoDevice_staticMetaObject())
-proc delete*(self: gen_qconnectionfactories_types.QtROClientIoDevice) =
-  fcQtROClientIoDevice_delete(self.h)
 proc instance*(_: type gen_qconnectionfactories_types.QtROServerFactory): gen_qconnectionfactories_types.QtROServerFactory =
-  gen_qconnectionfactories_types.QtROServerFactory(h: fcQtROServerFactory_instance())
+  gen_qconnectionfactories_types.QtROServerFactory(h: fcQtROServerFactory_instance(), owned: false)
 
 proc createX*(self: gen_qconnectionfactories_types.QtROServerFactory, url: gen_qurl_types.QUrl): gen_qconnectionfactories_types.QConnectionAbstractServer =
-  gen_qconnectionfactories_types.QConnectionAbstractServer(h: fcQtROServerFactory_createUrl(self.h, url.h))
+  gen_qconnectionfactories_types.QConnectionAbstractServer(h: fcQtROServerFactory_createUrl(self.h, url.h), owned: false)
 
 proc isValid*(self: gen_qconnectionfactories_types.QtROServerFactory, url: gen_qurl_types.QUrl): bool =
   fcQtROServerFactory_isValid(self.h, url.h)
@@ -2514,19 +2562,17 @@ proc operatorAssign*(self: gen_qconnectionfactories_types.QtROServerFactory, fro
   fcQtROServerFactory_operatorAssign(self.h, fromVal.h)
 
 proc createX*(self: gen_qconnectionfactories_types.QtROServerFactory, url: gen_qurl_types.QUrl, parent: gen_qobject_types.QObject): gen_qconnectionfactories_types.QConnectionAbstractServer =
-  gen_qconnectionfactories_types.QConnectionAbstractServer(h: fcQtROServerFactory_createUrlParent(self.h, url.h, parent.h))
+  gen_qconnectionfactories_types.QConnectionAbstractServer(h: fcQtROServerFactory_createUrlParent(self.h, url.h, parent.h), owned: false)
 
 proc create*(T: type gen_qconnectionfactories_types.QtROServerFactory,
     fromVal: gen_qconnectionfactories_types.QtROServerFactory): gen_qconnectionfactories_types.QtROServerFactory =
-  let tmp = gen_qconnectionfactories_types.QtROServerFactory(h: fcQtROServerFactory_new(fromVal.h))
+  let tmp = gen_qconnectionfactories_types.QtROServerFactory(h: fcQtROServerFactory_new(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qconnectionfactories_types.QtROServerFactory) =
-  fcQtROServerFactory_delete(self.h)
 proc instance*(_: type gen_qconnectionfactories_types.QtROClientFactory): gen_qconnectionfactories_types.QtROClientFactory =
-  gen_qconnectionfactories_types.QtROClientFactory(h: fcQtROClientFactory_instance())
+  gen_qconnectionfactories_types.QtROClientFactory(h: fcQtROClientFactory_instance(), owned: false)
 
 proc createX*(self: gen_qconnectionfactories_types.QtROClientFactory, url: gen_qurl_types.QUrl): gen_qconnectionfactories_types.QtROClientIoDevice =
-  gen_qconnectionfactories_types.QtROClientIoDevice(h: fcQtROClientFactory_createUrl(self.h, url.h))
+  gen_qconnectionfactories_types.QtROClientIoDevice(h: fcQtROClientFactory_createUrl(self.h, url.h), owned: false)
 
 proc isValid*(self: gen_qconnectionfactories_types.QtROClientFactory, url: gen_qurl_types.QUrl): bool =
   fcQtROClientFactory_isValid(self.h, url.h)
@@ -2535,11 +2581,9 @@ proc operatorAssign*(self: gen_qconnectionfactories_types.QtROClientFactory, fro
   fcQtROClientFactory_operatorAssign(self.h, fromVal.h)
 
 proc createX*(self: gen_qconnectionfactories_types.QtROClientFactory, url: gen_qurl_types.QUrl, parent: gen_qobject_types.QObject): gen_qconnectionfactories_types.QtROClientIoDevice =
-  gen_qconnectionfactories_types.QtROClientIoDevice(h: fcQtROClientFactory_createUrlParent(self.h, url.h, parent.h))
+  gen_qconnectionfactories_types.QtROClientIoDevice(h: fcQtROClientFactory_createUrlParent(self.h, url.h, parent.h), owned: false)
 
 proc create*(T: type gen_qconnectionfactories_types.QtROClientFactory,
     fromVal: gen_qconnectionfactories_types.QtROClientFactory): gen_qconnectionfactories_types.QtROClientFactory =
-  let tmp = gen_qconnectionfactories_types.QtROClientFactory(h: fcQtROClientFactory_new(fromVal.h))
+  let tmp = gen_qconnectionfactories_types.QtROClientFactory(h: fcQtROClientFactory_new(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qconnectionfactories_types.QtROClientFactory) =
-  fcQtROClientFactory_delete(self.h)

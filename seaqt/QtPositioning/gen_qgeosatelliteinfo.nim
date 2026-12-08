@@ -75,7 +75,6 @@ proc fcQGeoSatelliteInfo_detach(self: pointer): void {.importc: "QGeoSatelliteIn
 proc fcQGeoSatelliteInfo_new(): ptr cQGeoSatelliteInfo {.importc: "QGeoSatelliteInfo_new".}
 proc fcQGeoSatelliteInfo_new2(fromVal: pointer): ptr cQGeoSatelliteInfo {.importc: "QGeoSatelliteInfo_new_from".}
 proc fcQGeoSatelliteInfo_staticMetaObject(): pointer {.importc: "QGeoSatelliteInfo_staticMetaObject".}
-proc fcQGeoSatelliteInfo_delete(self: pointer) {.importc: "QGeoSatelliteInfo_delete".}
 
 proc operatorAssign*(self: gen_qgeosatelliteinfo_types.QGeoSatelliteInfo, fromVal: gen_qgeosatelliteinfo_types.QGeoSatelliteInfo): void =
   fcQGeoSatelliteInfo_operatorAssign(self.h, fromVal.h)
@@ -117,13 +116,11 @@ proc detach*(self: gen_qgeosatelliteinfo_types.QGeoSatelliteInfo): void =
   fcQGeoSatelliteInfo_detach(self.h)
 
 proc create*(T: type gen_qgeosatelliteinfo_types.QGeoSatelliteInfo): gen_qgeosatelliteinfo_types.QGeoSatelliteInfo =
-  let tmp = gen_qgeosatelliteinfo_types.QGeoSatelliteInfo(h: fcQGeoSatelliteInfo_new())
+  let tmp = gen_qgeosatelliteinfo_types.QGeoSatelliteInfo(h: fcQGeoSatelliteInfo_new(), owned: true)
   tmp
 proc create*(T: type gen_qgeosatelliteinfo_types.QGeoSatelliteInfo,
     fromVal: gen_qgeosatelliteinfo_types.QGeoSatelliteInfo): gen_qgeosatelliteinfo_types.QGeoSatelliteInfo =
-  let tmp = gen_qgeosatelliteinfo_types.QGeoSatelliteInfo(h: fcQGeoSatelliteInfo_new2(fromVal.h))
+  let tmp = gen_qgeosatelliteinfo_types.QGeoSatelliteInfo(h: fcQGeoSatelliteInfo_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qgeosatelliteinfo_types.QGeoSatelliteInfo): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQGeoSatelliteInfo_staticMetaObject())
-proc delete*(self: gen_qgeosatelliteinfo_types.QGeoSatelliteInfo) =
-  fcQGeoSatelliteInfo_delete(self.h)

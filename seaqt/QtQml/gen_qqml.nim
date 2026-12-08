@@ -95,10 +95,9 @@ proc fcQQmlTypeNotAvailable_protectedbase_receivers(self: pointer, signal: cstri
 proc fcQQmlTypeNotAvailable_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QQmlTypeNotAvailable_protectedbase_isSignalConnected".}
 proc fcQQmlTypeNotAvailable_new(vtbl: pointer, vdata: csize_t): ptr cQQmlTypeNotAvailable {.importc: "QQmlTypeNotAvailable_new".}
 proc fcQQmlTypeNotAvailable_staticMetaObject(): pointer {.importc: "QQmlTypeNotAvailable_staticMetaObject".}
-proc fcQQmlTypeNotAvailable_delete(self: pointer) {.importc: "QQmlTypeNotAvailable_delete".}
 
 proc metaObject*(self: gen_qqml_types.QQmlTypeNotAvailable): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQQmlTypeNotAvailable_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQQmlTypeNotAvailable_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qqml_types.QQmlTypeNotAvailable, param1: cstring): pointer =
   fcQQmlTypeNotAvailable_metacast(self.h, param1)
@@ -134,7 +133,8 @@ type QQmlTypeNotAvailablechildEventProc* = proc(self: QQmlTypeNotAvailable, even
 type QQmlTypeNotAvailablecustomEventProc* = proc(self: QQmlTypeNotAvailable, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QQmlTypeNotAvailableconnectNotifyProc* = proc(self: QQmlTypeNotAvailable, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QQmlTypeNotAvailabledisconnectNotifyProc* = proc(self: QQmlTypeNotAvailable, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QQmlTypeNotAvailableVTable* = object
+
+type QQmlTypeNotAvailableVTable* {.inheritable, pure.} = object
   vtbl: cQQmlTypeNotAvailableVTable
   metaObject*: QQmlTypeNotAvailablemetaObjectProc
   metacast*: QQmlTypeNotAvailablemetacastProc
@@ -148,7 +148,7 @@ type QQmlTypeNotAvailableVTable* = object
   disconnectNotify*: QQmlTypeNotAvailabledisconnectNotifyProc
 
 proc QQmlTypeNotAvailablemetaObject*(self: gen_qqml_types.QQmlTypeNotAvailable): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQQmlTypeNotAvailable_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQQmlTypeNotAvailable_virtualbase_metaObject(self.h), owned: false)
 
 proc QQmlTypeNotAvailablemetacast*(self: gen_qqml_types.QQmlTypeNotAvailable, param1: cstring): pointer =
   fcQQmlTypeNotAvailable_virtualbase_metacast(self.h, param1)
@@ -182,7 +182,10 @@ proc fcQQmlTypeNotAvailable_vtable_callback_metaObject(self: pointer): pointer {
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
   let self = QQmlTypeNotAvailable(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQmlTypeNotAvailable_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
@@ -203,46 +206,46 @@ proc fcQQmlTypeNotAvailable_vtable_callback_metacall(self: pointer, param1: cint
 proc fcQQmlTypeNotAvailable_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
   let self = QQmlTypeNotAvailable(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQQmlTypeNotAvailable_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
   let self = QQmlTypeNotAvailable(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQQmlTypeNotAvailable_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
   let self = QQmlTypeNotAvailable(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQQmlTypeNotAvailable_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
   let self = QQmlTypeNotAvailable(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQQmlTypeNotAvailable_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
   let self = QQmlTypeNotAvailable(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQQmlTypeNotAvailable_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
   let self = QQmlTypeNotAvailable(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQQmlTypeNotAvailable_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQmlTypeNotAvailableVTable](fcQQmlTypeNotAvailable_vdata(self)[])
   let self = QQmlTypeNotAvailable(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQQmlTypeNotAvailable* {.inheritable.} = ref object of QQmlTypeNotAvailable
@@ -272,7 +275,10 @@ method disconnectNotify*(self: VirtualQQmlTypeNotAvailable, signal: gen_qmetaobj
 proc fcQQmlTypeNotAvailable_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQmlTypeNotAvailable_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
@@ -290,45 +296,45 @@ proc fcQQmlTypeNotAvailable_method_callback_metacall(self: pointer, param1: cint
 
 proc fcQQmlTypeNotAvailable_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQQmlTypeNotAvailable_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQQmlTypeNotAvailable_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQQmlTypeNotAvailable_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQQmlTypeNotAvailable_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQQmlTypeNotAvailable_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQQmlTypeNotAvailable_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQmlTypeNotAvailable](fcQQmlTypeNotAvailable_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qqml_types.QQmlTypeNotAvailable): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQQmlTypeNotAvailable_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQQmlTypeNotAvailable_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qqml_types.QQmlTypeNotAvailable): cint =
   fcQQmlTypeNotAvailable_protectedbase_senderSignalIndex(self.h)
@@ -366,13 +372,14 @@ proc create*(T: type gen_qqml_types.QQmlTypeNotAvailable,
     vtbl[].vtbl.connectNotify = fcQQmlTypeNotAvailable_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQQmlTypeNotAvailable_vtable_callback_disconnectNotify
-  let tmp = gen_qqml_types.QQmlTypeNotAvailable(h: fcQQmlTypeNotAvailable_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qqml_types.QQmlTypeNotAvailable(h: fcQQmlTypeNotAvailable_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQQmlTypeNotAvailable_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQQmlTypeNotAvailable_mvtbl = cQQmlTypeNotAvailableVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQQmlTypeNotAvailable()[])](self.fcQQmlTypeNotAvailable_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQQmlTypeNotAvailable_method_callback_metaObject,
   metacast: fcQQmlTypeNotAvailable_method_callback_metacast,
@@ -394,5 +401,3 @@ proc create*(T: type gen_qqml_types.QQmlTypeNotAvailable,
 
 proc staticMetaObject*(_: type gen_qqml_types.QQmlTypeNotAvailable): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQQmlTypeNotAvailable_staticMetaObject())
-proc delete*(self: gen_qqml_types.QQmlTypeNotAvailable) =
-  fcQQmlTypeNotAvailable_delete(self.h)

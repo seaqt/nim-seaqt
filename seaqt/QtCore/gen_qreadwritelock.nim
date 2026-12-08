@@ -70,7 +70,6 @@ proc fcQBasicReadWriteLock_protectedbase_contendedTryLockForWrite(self: pointer,
 proc fcQBasicReadWriteLock_protectedbase_contendedUnlock(self: pointer, dd: pointer): void {.importc: "QBasicReadWriteLock_protectedbase_contendedUnlock".}
 proc fcQBasicReadWriteLock_protectedbase_isContendedLockForRead(self: pointer, dd: pointer): bool {.importc: "QBasicReadWriteLock_protectedbase_isContendedLockForRead".}
 proc fcQBasicReadWriteLock_new(): ptr cQBasicReadWriteLock {.importc: "QBasicReadWriteLock_new".}
-proc fcQBasicReadWriteLock_delete(self: pointer) {.importc: "QBasicReadWriteLock_delete".}
 proc fcQReadWriteLock_tryLockForRead(self: pointer, timeout: cint): bool {.importc: "QReadWriteLock_tryLockForRead".}
 proc fcQReadWriteLock_tryLockForWrite(self: pointer, timeout: cint): bool {.importc: "QReadWriteLock_tryLockForWrite".}
 proc fcQReadWriteLock_protectedbase_tryLockForReadInternal(self: pointer, timeout: pointer, tsanFlags: cuint): bool {.importc: "QReadWriteLock_protectedbase_tryLockForReadInternal".}
@@ -81,17 +80,14 @@ proc fcQReadWriteLock_protectedbase_contendedUnlock(self: pointer, dd: pointer):
 proc fcQReadWriteLock_protectedbase_isContendedLockForRead(self: pointer, dd: pointer): bool {.importc: "QReadWriteLock_protectedbase_isContendedLockForRead".}
 proc fcQReadWriteLock_new(): ptr cQReadWriteLock {.importc: "QReadWriteLock_new".}
 proc fcQReadWriteLock_new2(recursionMode: cint): ptr cQReadWriteLock {.importc: "QReadWriteLock_new_recursionMode".}
-proc fcQReadWriteLock_delete(self: pointer) {.importc: "QReadWriteLock_delete".}
 proc fcQReadLocker_unlock(self: pointer): void {.importc: "QReadLocker_unlock".}
 proc fcQReadLocker_relock(self: pointer): void {.importc: "QReadLocker_relock".}
 proc fcQReadLocker_readWriteLock(self: pointer): pointer {.importc: "QReadLocker_readWriteLock".}
 proc fcQReadLocker_new(readWriteLock: pointer): ptr cQReadLocker {.importc: "QReadLocker_new".}
-proc fcQReadLocker_delete(self: pointer) {.importc: "QReadLocker_delete".}
 proc fcQWriteLocker_unlock(self: pointer): void {.importc: "QWriteLocker_unlock".}
 proc fcQWriteLocker_relock(self: pointer): void {.importc: "QWriteLocker_relock".}
 proc fcQWriteLocker_readWriteLock(self: pointer): pointer {.importc: "QWriteLocker_readWriteLock".}
 proc fcQWriteLocker_new(readWriteLock: pointer): ptr cQWriteLocker {.importc: "QWriteLocker_new".}
-proc fcQWriteLocker_delete(self: pointer) {.importc: "QWriteLocker_delete".}
 
 proc lockForRead*(self: gen_qreadwritelock_types.QBasicReadWriteLock): void =
   fcQBasicReadWriteLock_lockForRead(self.h)
@@ -148,10 +144,8 @@ proc isContendedLockForRead*(self: gen_qreadwritelock_types.QBasicReadWriteLock,
   fcQBasicReadWriteLock_protectedbase_isContendedLockForRead(self.h, dd)
 
 proc create*(T: type gen_qreadwritelock_types.QBasicReadWriteLock): gen_qreadwritelock_types.QBasicReadWriteLock =
-  let tmp = gen_qreadwritelock_types.QBasicReadWriteLock(h: fcQBasicReadWriteLock_new())
+  let tmp = gen_qreadwritelock_types.QBasicReadWriteLock(h: fcQBasicReadWriteLock_new(), owned: true)
   tmp
-proc delete*(self: gen_qreadwritelock_types.QBasicReadWriteLock) =
-  fcQBasicReadWriteLock_delete(self.h)
 proc tryLockForRead*(self: gen_qreadwritelock_types.QReadWriteLock, timeout: cint): bool =
   fcQReadWriteLock_tryLockForRead(self.h, timeout)
 
@@ -177,14 +171,12 @@ proc isContendedLockForRead*(self: gen_qreadwritelock_types.QReadWriteLock, dd: 
   fcQReadWriteLock_protectedbase_isContendedLockForRead(self.h, dd)
 
 proc create*(T: type gen_qreadwritelock_types.QReadWriteLock): gen_qreadwritelock_types.QReadWriteLock =
-  let tmp = gen_qreadwritelock_types.QReadWriteLock(h: fcQReadWriteLock_new())
+  let tmp = gen_qreadwritelock_types.QReadWriteLock(h: fcQReadWriteLock_new(), owned: true)
   tmp
 proc create*(T: type gen_qreadwritelock_types.QReadWriteLock,
     recursionMode: cint): gen_qreadwritelock_types.QReadWriteLock =
-  let tmp = gen_qreadwritelock_types.QReadWriteLock(h: fcQReadWriteLock_new2(cint(recursionMode)))
+  let tmp = gen_qreadwritelock_types.QReadWriteLock(h: fcQReadWriteLock_new2(cint(recursionMode)), owned: true)
   tmp
-proc delete*(self: gen_qreadwritelock_types.QReadWriteLock) =
-  fcQReadWriteLock_delete(self.h)
 proc unlock*(self: gen_qreadwritelock_types.QReadLocker): void =
   fcQReadLocker_unlock(self.h)
 
@@ -192,14 +184,12 @@ proc relock*(self: gen_qreadwritelock_types.QReadLocker): void =
   fcQReadLocker_relock(self.h)
 
 proc readWriteLock*(self: gen_qreadwritelock_types.QReadLocker): gen_qreadwritelock_types.QReadWriteLock =
-  gen_qreadwritelock_types.QReadWriteLock(h: fcQReadLocker_readWriteLock(self.h))
+  gen_qreadwritelock_types.QReadWriteLock(h: fcQReadLocker_readWriteLock(self.h), owned: false)
 
 proc create*(T: type gen_qreadwritelock_types.QReadLocker,
     readWriteLock: gen_qreadwritelock_types.QReadWriteLock): gen_qreadwritelock_types.QReadLocker =
-  let tmp = gen_qreadwritelock_types.QReadLocker(h: fcQReadLocker_new(readWriteLock.h))
+  let tmp = gen_qreadwritelock_types.QReadLocker(h: fcQReadLocker_new(readWriteLock.h), owned: true)
   tmp
-proc delete*(self: gen_qreadwritelock_types.QReadLocker) =
-  fcQReadLocker_delete(self.h)
 proc unlock*(self: gen_qreadwritelock_types.QWriteLocker): void =
   fcQWriteLocker_unlock(self.h)
 
@@ -207,11 +197,9 @@ proc relock*(self: gen_qreadwritelock_types.QWriteLocker): void =
   fcQWriteLocker_relock(self.h)
 
 proc readWriteLock*(self: gen_qreadwritelock_types.QWriteLocker): gen_qreadwritelock_types.QReadWriteLock =
-  gen_qreadwritelock_types.QReadWriteLock(h: fcQWriteLocker_readWriteLock(self.h))
+  gen_qreadwritelock_types.QReadWriteLock(h: fcQWriteLocker_readWriteLock(self.h), owned: false)
 
 proc create*(T: type gen_qreadwritelock_types.QWriteLocker,
     readWriteLock: gen_qreadwritelock_types.QReadWriteLock): gen_qreadwritelock_types.QWriteLocker =
-  let tmp = gen_qreadwritelock_types.QWriteLocker(h: fcQWriteLocker_new(readWriteLock.h))
+  let tmp = gen_qreadwritelock_types.QWriteLocker(h: fcQWriteLocker_new(readWriteLock.h), owned: true)
   tmp
-proc delete*(self: gen_qreadwritelock_types.QWriteLocker) =
-  fcQWriteLocker_delete(self.h)

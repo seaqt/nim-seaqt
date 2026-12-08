@@ -62,7 +62,6 @@ proc fcQPlaybackOptions_resetProbeSize(self: pointer): void {.importc: "QPlaybac
 proc fcQPlaybackOptions_new(): ptr cQPlaybackOptions {.importc: "QPlaybackOptions_new".}
 proc fcQPlaybackOptions_new2(fromVal: pointer): ptr cQPlaybackOptions {.importc: "QPlaybackOptions_new_from".}
 proc fcQPlaybackOptions_staticMetaObject(): pointer {.importc: "QPlaybackOptions_staticMetaObject".}
-proc fcQPlaybackOptions_delete(self: pointer) {.importc: "QPlaybackOptions_delete".}
 
 proc operatorAssign*(self: gen_qplaybackoptions_types.QPlaybackOptions, fromVal: gen_qplaybackoptions_types.QPlaybackOptions): void =
   fcQPlaybackOptions_operatorAssign(self.h, fromVal.h)
@@ -98,13 +97,11 @@ proc resetProbeSize*(self: gen_qplaybackoptions_types.QPlaybackOptions): void =
   fcQPlaybackOptions_resetProbeSize(self.h)
 
 proc create*(T: type gen_qplaybackoptions_types.QPlaybackOptions): gen_qplaybackoptions_types.QPlaybackOptions =
-  let tmp = gen_qplaybackoptions_types.QPlaybackOptions(h: fcQPlaybackOptions_new())
+  let tmp = gen_qplaybackoptions_types.QPlaybackOptions(h: fcQPlaybackOptions_new(), owned: true)
   tmp
 proc create*(T: type gen_qplaybackoptions_types.QPlaybackOptions,
     fromVal: gen_qplaybackoptions_types.QPlaybackOptions): gen_qplaybackoptions_types.QPlaybackOptions =
-  let tmp = gen_qplaybackoptions_types.QPlaybackOptions(h: fcQPlaybackOptions_new2(fromVal.h))
+  let tmp = gen_qplaybackoptions_types.QPlaybackOptions(h: fcQPlaybackOptions_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qplaybackoptions_types.QPlaybackOptions): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQPlaybackOptions_staticMetaObject())
-proc delete*(self: gen_qplaybackoptions_types.QPlaybackOptions) =
-  fcQPlaybackOptions_delete(self.h)

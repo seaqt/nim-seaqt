@@ -129,10 +129,9 @@ proc fcQRestAccessManager_protectedbase_isSignalConnected(self: pointer, signal:
 proc fcQRestAccessManager_new(vtbl: pointer, vdata: csize_t, manager: pointer): ptr cQRestAccessManager {.importc: "QRestAccessManager_new_manager".}
 proc fcQRestAccessManager_new2(vtbl: pointer, vdata: csize_t, manager: pointer, parent: pointer): ptr cQRestAccessManager {.importc: "QRestAccessManager_new_manager_parent".}
 proc fcQRestAccessManager_staticMetaObject(): pointer {.importc: "QRestAccessManager_staticMetaObject".}
-proc fcQRestAccessManager_delete(self: pointer) {.importc: "QRestAccessManager_delete".}
 
 proc metaObject*(self: gen_qrestaccessmanager_types.QRestAccessManager): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRestAccessManager_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRestAccessManager_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qrestaccessmanager_types.QRestAccessManager, param1: cstring): pointer =
   fcQRestAccessManager_metacast(self.h, param1)
@@ -147,100 +146,109 @@ proc tr*(_: type gen_qrestaccessmanager_types.QRestAccessManager, s: cstring): s
   vx_ret
 
 proc networkAccessManager*(self: gen_qrestaccessmanager_types.QRestAccessManager): gen_qnetworkaccessmanager_types.QNetworkAccessManager =
-  gen_qnetworkaccessmanager_types.QNetworkAccessManager(h: fcQRestAccessManager_networkAccessManager(self.h))
+  gen_qnetworkaccessmanager_types.QNetworkAccessManager(h: fcQRestAccessManager_networkAccessManager(self.h), owned: false)
 
 proc deleteResource*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_deleteResource(self.h, request.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_deleteResource(self.h, request.h), owned: false)
 
 proc head*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_head(self.h, request.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_head(self.h, request.h), owned: false)
 
 proc get*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_get_QNetworkRequest(self.h, request.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_get_QNetworkRequest(self.h, request.h), owned: false)
 
 proc get*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: openArray[byte]): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_get_QNetworkRequest_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_get_QNetworkRequest_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: false)
 
 proc get*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qjsondocument_types.QJsonDocument): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_get_QNetworkRequest_QJsonDocument(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_get_QNetworkRequest_QJsonDocument(self.h, request.h, data.h), owned: false)
 
 proc get*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qiodevice_types.QIODevice): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_get_QNetworkRequest_QIODevice(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_get_QNetworkRequest_QIODevice(self.h, request.h, data.h), owned: false)
 
 proc post*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qjsondocument_types.QJsonDocument): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QJsonDocument(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QJsonDocument(self.h, request.h, data.h), owned: false)
 
 proc post*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: Table[string,gen_qvariant_types.QVariant]): gen_qnetworkreply_types.QNetworkReply =
   var data_Keys_CArray = newSeq[struct_seaqt_string](len(data))
   var data_Values_CArray = newSeq[pointer](len(data))
   var data_ctr = 0
-  for data_k, data_v in data:
+  for data_k in data.keys():
     data_Keys_CArray[data_ctr] = struct_seaqt_string(data: if len(data_k) > 0: addr data_k[0] else: nil, len: csize_t(len(data_k)))
+    data_ctr += 1
+  data_ctr = 0
+  for data_v in data.values():
     data_Values_CArray[data_ctr] = data_v.h
     data_ctr += 1
 
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QVariantMap(self.h, request.h, struct_seaqt_map(len: csize_t(len(data)),keys: if len(data) == 0: nil else: addr(data_Keys_CArray[0]), values: if len(data) == 0: nil else: addr(data_Values_CArray[0]),)))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QVariantMap(self.h, request.h, struct_seaqt_map(len: csize_t(len(data)),keys: if len(data) == 0: nil else: addr(data_Keys_CArray[0]), values: if len(data) == 0: nil else: addr(data_Values_CArray[0]),)), owned: false)
 
 proc post*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: openArray[byte]): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: false)
 
 proc post*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qhttpmultipart_types.QHttpMultiPart): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QHttpMultiPart(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QHttpMultiPart(self.h, request.h, data.h), owned: false)
 
 proc post*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qiodevice_types.QIODevice): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QIODevice(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_post_QNetworkRequest_QIODevice(self.h, request.h, data.h), owned: false)
 
 proc put*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qjsondocument_types.QJsonDocument): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QJsonDocument(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QJsonDocument(self.h, request.h, data.h), owned: false)
 
 proc put*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: Table[string,gen_qvariant_types.QVariant]): gen_qnetworkreply_types.QNetworkReply =
   var data_Keys_CArray = newSeq[struct_seaqt_string](len(data))
   var data_Values_CArray = newSeq[pointer](len(data))
   var data_ctr = 0
-  for data_k, data_v in data:
+  for data_k in data.keys():
     data_Keys_CArray[data_ctr] = struct_seaqt_string(data: if len(data_k) > 0: addr data_k[0] else: nil, len: csize_t(len(data_k)))
+    data_ctr += 1
+  data_ctr = 0
+  for data_v in data.values():
     data_Values_CArray[data_ctr] = data_v.h
     data_ctr += 1
 
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QVariantMap(self.h, request.h, struct_seaqt_map(len: csize_t(len(data)),keys: if len(data) == 0: nil else: addr(data_Keys_CArray[0]), values: if len(data) == 0: nil else: addr(data_Values_CArray[0]),)))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QVariantMap(self.h, request.h, struct_seaqt_map(len: csize_t(len(data)),keys: if len(data) == 0: nil else: addr(data_Keys_CArray[0]), values: if len(data) == 0: nil else: addr(data_Values_CArray[0]),)), owned: false)
 
 proc put*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: openArray[byte]): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: false)
 
 proc put*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qhttpmultipart_types.QHttpMultiPart): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QHttpMultiPart(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QHttpMultiPart(self.h, request.h, data.h), owned: false)
 
 proc put*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qiodevice_types.QIODevice): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QIODevice(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_put_QNetworkRequest_QIODevice(self.h, request.h, data.h), owned: false)
 
 proc patch*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qjsondocument_types.QJsonDocument): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_patch_QNetworkRequest_QJsonDocument(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_patch_QNetworkRequest_QJsonDocument(self.h, request.h, data.h), owned: false)
 
 proc patch*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: Table[string,gen_qvariant_types.QVariant]): gen_qnetworkreply_types.QNetworkReply =
   var data_Keys_CArray = newSeq[struct_seaqt_string](len(data))
   var data_Values_CArray = newSeq[pointer](len(data))
   var data_ctr = 0
-  for data_k, data_v in data:
+  for data_k in data.keys():
     data_Keys_CArray[data_ctr] = struct_seaqt_string(data: if len(data_k) > 0: addr data_k[0] else: nil, len: csize_t(len(data_k)))
+    data_ctr += 1
+  data_ctr = 0
+  for data_v in data.values():
     data_Values_CArray[data_ctr] = data_v.h
     data_ctr += 1
 
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_patch_QNetworkRequest_QVariantMap(self.h, request.h, struct_seaqt_map(len: csize_t(len(data)),keys: if len(data) == 0: nil else: addr(data_Keys_CArray[0]), values: if len(data) == 0: nil else: addr(data_Values_CArray[0]),)))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_patch_QNetworkRequest_QVariantMap(self.h, request.h, struct_seaqt_map(len: csize_t(len(data)),keys: if len(data) == 0: nil else: addr(data_Keys_CArray[0]), values: if len(data) == 0: nil else: addr(data_Values_CArray[0]),)), owned: false)
 
 proc patch*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: openArray[byte]): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_patch_QNetworkRequest_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_patch_QNetworkRequest_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: false)
 
 proc patch*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, data: gen_qiodevice_types.QIODevice): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_patch_QNetworkRequest_QIODevice(self.h, request.h, data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_patch_QNetworkRequest_QIODevice(self.h, request.h, data.h), owned: false)
 
 proc sendCustomRequest*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, methodVal: openArray[byte], data: openArray[byte]): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_sendCustomRequest_QNetworkRequest_QByteArray_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(methodVal) > 0: addr methodVal[0] else: nil, len: csize_t(len(methodVal))), struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_sendCustomRequest_QNetworkRequest_QByteArray_QByteArray(self.h, request.h, struct_seaqt_string(data: if len(methodVal) > 0: addr methodVal[0] else: nil, len: csize_t(len(methodVal))), struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: false)
 
 proc sendCustomRequest*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, methodVal: openArray[byte], data: gen_qiodevice_types.QIODevice): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_sendCustomRequest_QNetworkRequest_QByteArray_QIODevice(self.h, request.h, struct_seaqt_string(data: if len(methodVal) > 0: addr methodVal[0] else: nil, len: csize_t(len(methodVal))), data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_sendCustomRequest_QNetworkRequest_QByteArray_QIODevice(self.h, request.h, struct_seaqt_string(data: if len(methodVal) > 0: addr methodVal[0] else: nil, len: csize_t(len(methodVal))), data.h), owned: false)
 
 proc sendCustomRequest*(self: gen_qrestaccessmanager_types.QRestAccessManager, request: gen_qnetworkrequest_types.QNetworkRequest, methodVal: openArray[byte], data: gen_qhttpmultipart_types.QHttpMultiPart): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_sendCustomRequest_QNetworkRequest_QByteArray_QHttpMultiPart(self.h, request.h, struct_seaqt_string(data: if len(methodVal) > 0: addr methodVal[0] else: nil, len: csize_t(len(methodVal))), data.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestAccessManager_sendCustomRequest_QNetworkRequest_QByteArray_QHttpMultiPart(self.h, request.h, struct_seaqt_string(data: if len(methodVal) > 0: addr methodVal[0] else: nil, len: csize_t(len(methodVal))), data.h), owned: false)
 
 proc tr*(_: type gen_qrestaccessmanager_types.QRestAccessManager, s: cstring, c: cstring): string =
   let v_ms = fcQRestAccessManager_trSC(s, c)
@@ -264,7 +272,8 @@ type QRestAccessManagerchildEventProc* = proc(self: QRestAccessManager, event: g
 type QRestAccessManagercustomEventProc* = proc(self: QRestAccessManager, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QRestAccessManagerconnectNotifyProc* = proc(self: QRestAccessManager, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QRestAccessManagerdisconnectNotifyProc* = proc(self: QRestAccessManager, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QRestAccessManagerVTable* = object
+
+type QRestAccessManagerVTable* {.inheritable, pure.} = object
   vtbl: cQRestAccessManagerVTable
   metaObject*: QRestAccessManagermetaObjectProc
   metacast*: QRestAccessManagermetacastProc
@@ -278,7 +287,7 @@ type QRestAccessManagerVTable* = object
   disconnectNotify*: QRestAccessManagerdisconnectNotifyProc
 
 proc QRestAccessManagermetaObject*(self: gen_qrestaccessmanager_types.QRestAccessManager): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRestAccessManager_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRestAccessManager_virtualbase_metaObject(self.h), owned: false)
 
 proc QRestAccessManagermetacast*(self: gen_qrestaccessmanager_types.QRestAccessManager, param1: cstring): pointer =
   fcQRestAccessManager_virtualbase_metacast(self.h, param1)
@@ -312,7 +321,10 @@ proc fcQRestAccessManager_vtable_callback_metaObject(self: pointer): pointer {.c
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
   let self = QRestAccessManager(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRestAccessManager_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
@@ -333,46 +345,46 @@ proc fcQRestAccessManager_vtable_callback_metacall(self: pointer, param1: cint, 
 proc fcQRestAccessManager_vtable_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
   let self = QRestAccessManager(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQRestAccessManager_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
   let self = QRestAccessManager(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQRestAccessManager_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
   let self = QRestAccessManager(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQRestAccessManager_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
   let self = QRestAccessManager(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQRestAccessManager_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
   let self = QRestAccessManager(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQRestAccessManager_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
   let self = QRestAccessManager(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQRestAccessManager_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QRestAccessManagerVTable](fcQRestAccessManager_vdata(self)[])
   let self = QRestAccessManager(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQRestAccessManager* {.inheritable.} = ref object of QRestAccessManager
@@ -402,7 +414,10 @@ method disconnectNotify*(self: VirtualQRestAccessManager, signal: gen_qmetaobjec
 proc fcQRestAccessManager_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQRestAccessManager_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
@@ -420,45 +435,45 @@ proc fcQRestAccessManager_method_callback_metacall(self: pointer, param1: cint, 
 
 proc fcQRestAccessManager_method_callback_event(self: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQRestAccessManager_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQRestAccessManager_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQRestAccessManager_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQRestAccessManager_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQRestAccessManager_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQRestAccessManager_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQRestAccessManager](fcQRestAccessManager_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
 proc sender*(self: gen_qrestaccessmanager_types.QRestAccessManager): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRestAccessManager_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRestAccessManager_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qrestaccessmanager_types.QRestAccessManager): cint =
   fcQRestAccessManager_protectedbase_senderSignalIndex(self.h)
@@ -497,7 +512,7 @@ proc create*(T: type gen_qrestaccessmanager_types.QRestAccessManager,
     vtbl[].vtbl.connectNotify = fcQRestAccessManager_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRestAccessManager_vtable_callback_disconnectNotify
-  let tmp = gen_qrestaccessmanager_types.QRestAccessManager(h: fcQRestAccessManager_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), manager.h))
+  let tmp = gen_qrestaccessmanager_types.QRestAccessManager(h: fcQRestAccessManager_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), manager.h), owned: true)
   fcQRestAccessManager_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qrestaccessmanager_types.QRestAccessManager,
@@ -528,13 +543,14 @@ proc create*(T: type gen_qrestaccessmanager_types.QRestAccessManager,
     vtbl[].vtbl.connectNotify = fcQRestAccessManager_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQRestAccessManager_vtable_callback_disconnectNotify
-  let tmp = gen_qrestaccessmanager_types.QRestAccessManager(h: fcQRestAccessManager_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), manager.h, parent.h))
+  let tmp = gen_qrestaccessmanager_types.QRestAccessManager(h: fcQRestAccessManager_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), manager.h, parent.h), owned: true)
   fcQRestAccessManager_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQRestAccessManager_mvtbl = cQRestAccessManagerVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQRestAccessManager()[])](self.fcQRestAccessManager_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQRestAccessManager_method_callback_metaObject,
   metacast: fcQRestAccessManager_method_callback_metacast,
@@ -565,5 +581,3 @@ proc create*(T: type gen_qrestaccessmanager_types.QRestAccessManager,
 
 proc staticMetaObject*(_: type gen_qrestaccessmanager_types.QRestAccessManager): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQRestAccessManager_staticMetaObject())
-proc delete*(self: gen_qrestaccessmanager_types.QRestAccessManager) =
-  fcQRestAccessManager_delete(self.h)

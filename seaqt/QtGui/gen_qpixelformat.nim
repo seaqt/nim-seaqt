@@ -130,7 +130,6 @@ proc fcQPixelFormat_new3(fromVal: pointer): ptr cQPixelFormat {.importc: "QPixel
 proc fcQPixelFormat_new4(colorModel: cint, firstSize: uint8, secondSize: uint8, thirdSize: uint8, fourthSize: uint8, fifthSize: uint8, alphaSize: uint8, alphaUsage: cint, alphaPosition: cint, premultiplied: cint, typeInterpretation: cint, byteOrder: cint): ptr cQPixelFormat {.importc: "QPixelFormat_new_colorModel_firstSize_secondSize_thirdSize_fourthSize_fifthSize_alphaSize_alphaUsage_alphaPosition_premultiplied_typeInterpretation_byteOrder".}
 proc fcQPixelFormat_new5(colorModel: cint, firstSize: uint8, secondSize: uint8, thirdSize: uint8, fourthSize: uint8, fifthSize: uint8, alphaSize: uint8, alphaUsage: cint, alphaPosition: cint, premultiplied: cint, typeInterpretation: cint, byteOrder: cint, subEnum: uint8): ptr cQPixelFormat {.importc: "QPixelFormat_new_colorModel_firstSize_secondSize_thirdSize_fourthSize_fifthSize_alphaSize_alphaUsage_alphaPosition_premultiplied_typeInterpretation_byteOrder_subEnum".}
 proc fcQPixelFormat_staticMetaObject(): pointer {.importc: "QPixelFormat_staticMetaObject".}
-proc fcQPixelFormat_delete(self: pointer) {.importc: "QPixelFormat_delete".}
 
 proc colorModel*(self: gen_qpixelformat_types.QPixelFormat): cint =
   cint(fcQPixelFormat_colorModel(self.h))
@@ -199,25 +198,23 @@ proc subEnum*(self: gen_qpixelformat_types.QPixelFormat): uint8 =
   fcQPixelFormat_subEnum(self.h)
 
 proc create*(T: type gen_qpixelformat_types.QPixelFormat): gen_qpixelformat_types.QPixelFormat =
-  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new())
+  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new(), owned: true)
   tmp
 proc create*(T: type gen_qpixelformat_types.QPixelFormat,
     colorModel: cint, firstSize: uint8, secondSize: uint8, thirdSize: uint8, fourthSize: uint8, fifthSize: uint8, alphaSize: uint8, alphaUsage: cint, alphaPosition: cint, premultiplied: cint, typeInterpretation: cint): gen_qpixelformat_types.QPixelFormat =
-  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new2(cint(colorModel), firstSize, secondSize, thirdSize, fourthSize, fifthSize, alphaSize, cint(alphaUsage), cint(alphaPosition), cint(premultiplied), cint(typeInterpretation)))
+  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new2(cint(colorModel), firstSize, secondSize, thirdSize, fourthSize, fifthSize, alphaSize, cint(alphaUsage), cint(alphaPosition), cint(premultiplied), cint(typeInterpretation)), owned: true)
   tmp
 proc create*(T: type gen_qpixelformat_types.QPixelFormat,
     fromVal: gen_qpixelformat_types.QPixelFormat): gen_qpixelformat_types.QPixelFormat =
-  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new3(fromVal.h))
+  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new3(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qpixelformat_types.QPixelFormat,
     colorModel: cint, firstSize: uint8, secondSize: uint8, thirdSize: uint8, fourthSize: uint8, fifthSize: uint8, alphaSize: uint8, alphaUsage: cint, alphaPosition: cint, premultiplied: cint, typeInterpretation: cint, byteOrder: cint): gen_qpixelformat_types.QPixelFormat =
-  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new4(cint(colorModel), firstSize, secondSize, thirdSize, fourthSize, fifthSize, alphaSize, cint(alphaUsage), cint(alphaPosition), cint(premultiplied), cint(typeInterpretation), cint(byteOrder)))
+  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new4(cint(colorModel), firstSize, secondSize, thirdSize, fourthSize, fifthSize, alphaSize, cint(alphaUsage), cint(alphaPosition), cint(premultiplied), cint(typeInterpretation), cint(byteOrder)), owned: true)
   tmp
 proc create*(T: type gen_qpixelformat_types.QPixelFormat,
     colorModel: cint, firstSize: uint8, secondSize: uint8, thirdSize: uint8, fourthSize: uint8, fifthSize: uint8, alphaSize: uint8, alphaUsage: cint, alphaPosition: cint, premultiplied: cint, typeInterpretation: cint, byteOrder: cint, subEnum: uint8): gen_qpixelformat_types.QPixelFormat =
-  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new5(cint(colorModel), firstSize, secondSize, thirdSize, fourthSize, fifthSize, alphaSize, cint(alphaUsage), cint(alphaPosition), cint(premultiplied), cint(typeInterpretation), cint(byteOrder), subEnum))
+  let tmp = gen_qpixelformat_types.QPixelFormat(h: fcQPixelFormat_new5(cint(colorModel), firstSize, secondSize, thirdSize, fourthSize, fifthSize, alphaSize, cint(alphaUsage), cint(alphaPosition), cint(premultiplied), cint(typeInterpretation), cint(byteOrder), subEnum), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qpixelformat_types.QPixelFormat): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQPixelFormat_staticMetaObject())
-proc delete*(self: gen_qpixelformat_types.QPixelFormat) =
-  fcQPixelFormat_delete(self.h)
