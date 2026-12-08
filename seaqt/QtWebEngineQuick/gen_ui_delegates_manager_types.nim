@@ -1,4 +1,4 @@
-type QtWebEngineCoreUIDelegatesManager* {.inheritable, pure.} = object
+type QtWebEngineCoreUIDelegatesManager* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

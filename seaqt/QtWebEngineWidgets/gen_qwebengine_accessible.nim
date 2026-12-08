@@ -64,7 +64,6 @@ proc fcQWebEngineViewAccessible_protectedbase_widget(self: pointer): pointer {.i
 proc fcQWebEngineViewAccessible_protectedbase_parentObject(self: pointer): pointer {.importc: "QWebEngineViewAccessible_protectedbase_parentObject".}
 proc fcQWebEngineViewAccessible_protectedbase_addControllingSignal(self: pointer, signal: struct_seaqt_string): void {.importc: "QWebEngineViewAccessible_protectedbase_addControllingSignal".}
 proc fcQWebEngineViewAccessible_new(o: pointer): ptr cQWebEngineViewAccessible {.importc: "QWebEngineViewAccessible_new".}
-proc fcQWebEngineViewAccessible_delete(self: pointer) {.importc: "QWebEngineViewAccessible_delete".}
 proc fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_isValid(self: pointer): bool {.importc: "QtWebEngineCore__RenderWidgetHostViewQtDelegateWidgetAccessible_isValid".}
 proc fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_focusChild(self: pointer): pointer {.importc: "QtWebEngineCore__RenderWidgetHostViewQtDelegateWidgetAccessible_focusChild".}
 proc fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_childCount(self: pointer): cint {.importc: "QtWebEngineCore__RenderWidgetHostViewQtDelegateWidgetAccessible_childCount".}
@@ -74,65 +73,60 @@ proc fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_protectedba
 proc fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_parentObject(self: pointer): pointer {.importc: "QtWebEngineCore__RenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_parentObject".}
 proc fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_addControllingSignal(self: pointer, signal: struct_seaqt_string): void {.importc: "QtWebEngineCore__RenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_addControllingSignal".}
 proc fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_new(o: pointer, view: pointer): ptr cQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible {.importc: "QtWebEngineCore__RenderWidgetHostViewQtDelegateWidgetAccessible_new".}
-proc fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_delete(self: pointer) {.importc: "QtWebEngineCore__RenderWidgetHostViewQtDelegateWidgetAccessible_delete".}
 
 proc isValid*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible): bool =
   fcQWebEngineViewAccessible_isValid(self.h)
 
 proc focusChild*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQWebEngineViewAccessible_focusChild(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQWebEngineViewAccessible_focusChild(self.h), owned: false)
 
 proc childCount*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible): cint =
   fcQWebEngineViewAccessible_childCount(self.h)
 
 proc child*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible, index: cint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQWebEngineViewAccessible_child(self.h, index))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQWebEngineViewAccessible_child(self.h, index), owned: false)
 
 proc indexOfChild*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible, child: gen_qaccessible_types.QAccessibleInterface): cint =
   fcQWebEngineViewAccessible_indexOfChild(self.h, child.h)
 
 proc widget*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible): gen_qwidget_types.QWidget =
-  gen_qwidget_types.QWidget(h: fcQWebEngineViewAccessible_protectedbase_widget(self.h))
+  gen_qwidget_types.QWidget(h: fcQWebEngineViewAccessible_protectedbase_widget(self.h), owned: false)
 
 proc parentObject*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQWebEngineViewAccessible_protectedbase_parentObject(self.h))
+  gen_qobject_types.QObject(h: fcQWebEngineViewAccessible_protectedbase_parentObject(self.h), owned: false)
 
 proc addControllingSignal*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible, signal: openArray[char]): void =
   fcQWebEngineViewAccessible_protectedbase_addControllingSignal(self.h, struct_seaqt_string(data: if len(signal) > 0: addr signal[0] else: nil, len: csize_t(len(signal))))
 
 proc create*(T: type gen_qwebengine_accessible_types.QWebEngineViewAccessible,
     o: gen_qwebengineview_types.QWebEngineView): gen_qwebengine_accessible_types.QWebEngineViewAccessible =
-  let tmp = gen_qwebengine_accessible_types.QWebEngineViewAccessible(h: fcQWebEngineViewAccessible_new(o.h))
+  let tmp = gen_qwebengine_accessible_types.QWebEngineViewAccessible(h: fcQWebEngineViewAccessible_new(o.h), owned: true)
   tmp
-proc delete*(self: gen_qwebengine_accessible_types.QWebEngineViewAccessible) =
-  fcQWebEngineViewAccessible_delete(self.h)
 proc isValid*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible): bool =
   fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_isValid(self.h)
 
 proc focusChild*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_focusChild(self.h))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_focusChild(self.h), owned: false)
 
 proc childCount*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible): cint =
   fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_childCount(self.h)
 
 proc child*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible, index: cint): gen_qaccessible_types.QAccessibleInterface =
-  gen_qaccessible_types.QAccessibleInterface(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_child(self.h, index))
+  gen_qaccessible_types.QAccessibleInterface(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_child(self.h, index), owned: false)
 
 proc indexOfChild*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible, child: gen_qaccessible_types.QAccessibleInterface): cint =
   fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_indexOfChild(self.h, child.h)
 
 proc widget*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible): gen_qwidget_types.QWidget =
-  gen_qwidget_types.QWidget(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_widget(self.h))
+  gen_qwidget_types.QWidget(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_widget(self.h), owned: false)
 
 proc parentObject*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_parentObject(self.h))
+  gen_qobject_types.QObject(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_parentObject(self.h), owned: false)
 
 proc addControllingSignal*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible, signal: openArray[char]): void =
   fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_protectedbase_addControllingSignal(self.h, struct_seaqt_string(data: if len(signal) > 0: addr signal[0] else: nil, len: csize_t(len(signal))))
 
 proc create*(T: type gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible,
     o: gen_qwidget_types.QWidget, view: gen_qwebengineview_types.QWebEngineView): gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible =
-  let tmp = gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_new(o.h, view.h))
+  let tmp = gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible(h: fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_new(o.h, view.h), owned: true)
   tmp
-proc delete*(self: gen_qwebengine_accessible_types.QtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible) =
-  fcQtWebEngineCoreRenderWidgetHostViewQtDelegateWidgetAccessible_delete(self.h)

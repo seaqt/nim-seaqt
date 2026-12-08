@@ -89,7 +89,6 @@ proc fcQtWebEngineCoreUIDelegatesManager_hideTouchSelectionMenu(self: pointer): 
 proc fcQtWebEngineCoreUIDelegatesManager_hideAutofillPopup(self: pointer): void {.importc: "QtWebEngineCore__UIDelegatesManager_hideAutofillPopup".}
 proc fcQtWebEngineCoreUIDelegatesManager_trSourceTextDisambiguation(sourceText: cstring, disambiguation: cstring): struct_seaqt_string {.importc: "QtWebEngineCore__UIDelegatesManager_tr_sourceText_disambiguation".}
 proc fcQtWebEngineCoreUIDelegatesManager_trSourceTextDisambiguationN(sourceText: cstring, disambiguation: cstring, n: cint): struct_seaqt_string {.importc: "QtWebEngineCore__UIDelegatesManager_tr_sourceText_disambiguation_n".}
-proc fcQtWebEngineCoreUIDelegatesManager_delete(self: pointer) {.importc: "QtWebEngineCore__UIDelegatesManager_delete".}
 proc fcQtWebEngineCoreAutofillPopupEventFilter_metaObject(self: pointer): pointer {.importc: "QtWebEngineCore__AutofillPopupEventFilter_metaObject".}
 proc fcQtWebEngineCoreAutofillPopupEventFilter_metacast(self: pointer, param1: cstring): pointer {.importc: "QtWebEngineCore__AutofillPopupEventFilter_metacast".}
 proc fcQtWebEngineCoreAutofillPopupEventFilter_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QtWebEngineCore__AutofillPopupEventFilter_metacall".}
@@ -101,7 +100,6 @@ proc fcQtWebEngineCoreAutofillPopupEventFilter_protectedbase_senderSignalIndex(s
 proc fcQtWebEngineCoreAutofillPopupEventFilter_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QtWebEngineCore__AutofillPopupEventFilter_protectedbase_receivers".}
 proc fcQtWebEngineCoreAutofillPopupEventFilter_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QtWebEngineCore__AutofillPopupEventFilter_protectedbase_isSignalConnected".}
 proc fcQtWebEngineCore__AutofillPopupEventFilter_staticMetaObject(): pointer {.importc: "QtWebEngineCore__AutofillPopupEventFilter_staticMetaObject".}
-proc fcQtWebEngineCoreAutofillPopupEventFilter_delete(self: pointer) {.importc: "QtWebEngineCore__AutofillPopupEventFilter_delete".}
 
 proc tr*(_: type gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegatesManager, sourceText: cstring): string =
   let v_ms = fcQtWebEngineCoreUIDelegatesManager_trSourceText(sourceText)
@@ -120,10 +118,10 @@ proc addMenuSeparator*(self: gen_ui_delegates_manager_types.QtWebEngineCoreUIDel
   fcQtWebEngineCoreUIDelegatesManager_addMenuSeparator(self.h, menu.h)
 
 proc addMenu*(self: gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegatesManager, parentMenu: gen_qobject_types.QObject, title: openArray[char], pos: gen_qpoint_types.QPoint): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQtWebEngineCoreUIDelegatesManager_addMenu(self.h, parentMenu.h, struct_seaqt_string(data: if len(title) > 0: addr title[0] else: nil, len: csize_t(len(title))), pos.h))
+  gen_qobject_types.QObject(h: fcQtWebEngineCoreUIDelegatesManager_addMenu(self.h, parentMenu.h, struct_seaqt_string(data: if len(title) > 0: addr title[0] else: nil, len: csize_t(len(title))), pos.h), owned: false)
 
 proc creationContextForComponent*(self: gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegatesManager, param1: gen_qqmlcomponent_types.QQmlComponent): gen_qqmlcontext_types.QQmlContext =
-  gen_qqmlcontext_types.QQmlContext(h: fcQtWebEngineCoreUIDelegatesManager_creationContextForComponent(self.h, param1.h))
+  gen_qqmlcontext_types.QQmlContext(h: fcQtWebEngineCoreUIDelegatesManager_creationContextForComponent(self.h, param1.h), owned: false)
 
 proc showMenu*(self: gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegatesManager, menu: gen_qobject_types.QObject): void =
   fcQtWebEngineCoreUIDelegatesManager_showMenu(self.h, menu.h)
@@ -132,7 +130,7 @@ proc showToolTip*(self: gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegate
   fcQtWebEngineCoreUIDelegatesManager_showToolTip(self.h, struct_seaqt_string(data: if len(text) > 0: addr text[0] else: nil, len: csize_t(len(text))))
 
 proc createTouchHandle*(self: gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegatesManager): gen_qquickitem_types.QQuickItem =
-  gen_qquickitem_types.QQuickItem(h: fcQtWebEngineCoreUIDelegatesManager_createTouchHandle(self.h))
+  gen_qquickitem_types.QQuickItem(h: fcQtWebEngineCoreUIDelegatesManager_createTouchHandle(self.h), owned: false)
 
 proc hideTouchSelectionMenu*(self: gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegatesManager): void =
   fcQtWebEngineCoreUIDelegatesManager_hideTouchSelectionMenu(self.h)
@@ -152,10 +150,8 @@ proc tr*(_: type gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegatesManage
   c_free(v_ms.data)
   vx_ret
 
-proc delete*(self: gen_ui_delegates_manager_types.QtWebEngineCoreUIDelegatesManager) =
-  fcQtWebEngineCoreUIDelegatesManager_delete(self.h)
 proc metaObject*(self: gen_ui_delegates_manager_types.QtWebEngineCoreAutofillPopupEventFilter): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQtWebEngineCoreAutofillPopupEventFilter_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQtWebEngineCoreAutofillPopupEventFilter_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_ui_delegates_manager_types.QtWebEngineCoreAutofillPopupEventFilter, param1: cstring): pointer =
   fcQtWebEngineCoreAutofillPopupEventFilter_metacast(self.h, param1)
@@ -182,7 +178,7 @@ proc tr*(_: type gen_ui_delegates_manager_types.QtWebEngineCoreAutofillPopupEven
   vx_ret
 
 proc sender*(self: gen_ui_delegates_manager_types.QtWebEngineCoreAutofillPopupEventFilter): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQtWebEngineCoreAutofillPopupEventFilter_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQtWebEngineCoreAutofillPopupEventFilter_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_ui_delegates_manager_types.QtWebEngineCoreAutofillPopupEventFilter): cint =
   fcQtWebEngineCoreAutofillPopupEventFilter_protectedbase_senderSignalIndex(self.h)
@@ -195,5 +191,3 @@ proc isSignalConnected*(self: gen_ui_delegates_manager_types.QtWebEngineCoreAuto
 
 proc staticMetaObject*(_: type gen_ui_delegates_manager_types.QtWebEngineCoreAutofillPopupEventFilter): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQtWebEngineCore__AutofillPopupEventFilter_staticMetaObject())
-proc delete*(self: gen_ui_delegates_manager_types.QtWebEngineCoreAutofillPopupEventFilter) =
-  fcQtWebEngineCoreAutofillPopupEventFilter_delete(self.h)

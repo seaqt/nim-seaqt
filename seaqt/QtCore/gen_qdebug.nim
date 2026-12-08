@@ -90,9 +90,7 @@ proc fcQDebug_operatorShiftLeftPcvoid(self: pointer, t: pointer): pointer {.impo
 proc fcQDebug_maybeQuoteC(self: pointer, c: cchar): pointer {.importc: "QDebug_maybeQuote_c".}
 proc fcQDebug_new(device: pointer): ptr cQDebug {.importc: "QDebug_new_device".}
 proc fcQDebug_new2(fromVal: pointer): ptr cQDebug {.importc: "QDebug_new_from".}
-proc fcQDebug_delete(self: pointer) {.importc: "QDebug_delete".}
 proc fcQDebugStateSaver_new(dbg: pointer): ptr cQDebugStateSaver {.importc: "QDebugStateSaver_new".}
-proc fcQDebugStateSaver_delete(self: pointer) {.importc: "QDebugStateSaver_delete".}
 proc fcQNoDebug_space(self: pointer): pointer {.importc: "QNoDebug_space".}
 proc fcQNoDebug_nospace(self: pointer): pointer {.importc: "QNoDebug_nospace".}
 proc fcQNoDebug_maybeSpace(self: pointer): pointer {.importc: "QNoDebug_maybeSpace".}
@@ -101,7 +99,6 @@ proc fcQNoDebug_noquote(self: pointer): pointer {.importc: "QNoDebug_noquote".}
 proc fcQNoDebug_maybeQuote(self: pointer): pointer {.importc: "QNoDebug_maybeQuote".}
 proc fcQNoDebug_verbosity(self: pointer, param1: cint): pointer {.importc: "QNoDebug_verbosity".}
 proc fcQNoDebug_maybeQuoteChar(self: pointer, param1: cchar): pointer {.importc: "QNoDebug_maybeQuote_char".}
-proc fcQNoDebug_delete(self: pointer) {.importc: "QNoDebug_delete".}
 
 proc operatorAssign*(self: gen_qdebug_types.QDebug, fromVal: gen_qdebug_types.QDebug): void =
   fcQDebug_operatorAssign(self.h, fromVal.h)
@@ -110,19 +107,19 @@ proc swap*(self: gen_qdebug_types.QDebug, other: gen_qdebug_types.QDebug): void 
   fcQDebug_swap(self.h, other.h)
 
 proc resetFormat*(self: gen_qdebug_types.QDebug): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_resetFormat(self.h))
+  gen_qdebug_types.QDebug(h: fcQDebug_resetFormat(self.h), owned: false)
 
 proc space*(self: gen_qdebug_types.QDebug): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_space(self.h))
+  gen_qdebug_types.QDebug(h: fcQDebug_space(self.h), owned: false)
 
 proc nospace*(self: gen_qdebug_types.QDebug): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_nospace(self.h))
+  gen_qdebug_types.QDebug(h: fcQDebug_nospace(self.h), owned: false)
 
 proc maybeSpace*(self: gen_qdebug_types.QDebug): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_maybeSpace(self.h))
+  gen_qdebug_types.QDebug(h: fcQDebug_maybeSpace(self.h), owned: false)
 
 proc verbosity*(self: gen_qdebug_types.QDebug, verbosityLevel: cint): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_verbosityVerbosityLevel(self.h, verbosityLevel))
+  gen_qdebug_types.QDebug(h: fcQDebug_verbosityVerbosityLevel(self.h, verbosityLevel), owned: false)
 
 proc verbosity*(self: gen_qdebug_types.QDebug): cint =
   fcQDebug_verbosity(self.h)
@@ -137,110 +134,104 @@ proc setAutoInsertSpaces*(self: gen_qdebug_types.QDebug, b: bool): void =
   fcQDebug_setAutoInsertSpaces(self.h, b)
 
 proc quote*(self: gen_qdebug_types.QDebug): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_quote(self.h))
+  gen_qdebug_types.QDebug(h: fcQDebug_quote(self.h), owned: false)
 
 proc noquote*(self: gen_qdebug_types.QDebug): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_noquote(self.h))
+  gen_qdebug_types.QDebug(h: fcQDebug_noquote(self.h), owned: false)
 
 proc maybeQuote*(self: gen_qdebug_types.QDebug): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_maybeQuote(self.h))
+  gen_qdebug_types.QDebug(h: fcQDebug_maybeQuote(self.h), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: gen_qchar_types.QChar): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeft_QChar(self.h, t.h))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeft_QChar(self.h, t.h), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: bool): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftBool(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftBool(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: cchar): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftChar(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftChar(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: cshort): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftShort(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftShort(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: cushort): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftUnsignedshort(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftUnsignedshort(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: cint): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftInt(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftInt(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: cuint): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftUnsignedint(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftUnsignedint(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: clong): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftLong(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftLong(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: culong): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftUnsignedlong(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftUnsignedlong(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: clonglong): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftQint64(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftQint64(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: culonglong): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftQuint64(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftQuint64(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: float32): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftFloat(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftFloat(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: float64): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftDouble(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftDouble(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: cstring): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftPcchar(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftPcchar(self.h, t), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: openArray[char]): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftCQString(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftCQString(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: openArray[byte]): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftCQByteArray(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftCQByteArray(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))), owned: false)
 
 proc operatorShiftLeft2*(self: gen_qdebug_types.QDebug, t: openArray[byte]): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeft_QByteArrayView(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeft_QByteArrayView(self.h, struct_seaqt_string(data: if len(t) > 0: addr t[0] else: nil, len: csize_t(len(t)))), owned: false)
 
 proc operatorShiftLeft*(self: gen_qdebug_types.QDebug, t: pointer): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftPcvoid(self.h, t))
+  gen_qdebug_types.QDebug(h: fcQDebug_operatorShiftLeftPcvoid(self.h, t), owned: false)
 
 proc maybeQuote*(self: gen_qdebug_types.QDebug, c: cchar): gen_qdebug_types.QDebug =
-  gen_qdebug_types.QDebug(h: fcQDebug_maybeQuoteC(self.h, c))
+  gen_qdebug_types.QDebug(h: fcQDebug_maybeQuoteC(self.h, c), owned: false)
 
 proc create*(T: type gen_qdebug_types.QDebug,
     device: gen_qiodevice_types.QIODevice): gen_qdebug_types.QDebug =
-  let tmp = gen_qdebug_types.QDebug(h: fcQDebug_new(device.h))
+  let tmp = gen_qdebug_types.QDebug(h: fcQDebug_new(device.h), owned: true)
   tmp
 proc create*(T: type gen_qdebug_types.QDebug,
     fromVal: gen_qdebug_types.QDebug): gen_qdebug_types.QDebug =
-  let tmp = gen_qdebug_types.QDebug(h: fcQDebug_new2(fromVal.h))
+  let tmp = gen_qdebug_types.QDebug(h: fcQDebug_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qdebug_types.QDebug) =
-  fcQDebug_delete(self.h)
 proc create*(T: type gen_qdebug_types.QDebugStateSaver,
     dbg: gen_qdebug_types.QDebug): gen_qdebug_types.QDebugStateSaver =
-  let tmp = gen_qdebug_types.QDebugStateSaver(h: fcQDebugStateSaver_new(dbg.h))
+  let tmp = gen_qdebug_types.QDebugStateSaver(h: fcQDebugStateSaver_new(dbg.h), owned: true)
   tmp
-proc delete*(self: gen_qdebug_types.QDebugStateSaver) =
-  fcQDebugStateSaver_delete(self.h)
 proc space*(self: gen_qdebug_types.QNoDebug): gen_qdebug_types.QNoDebug =
-  gen_qdebug_types.QNoDebug(h: fcQNoDebug_space(self.h))
+  gen_qdebug_types.QNoDebug(h: fcQNoDebug_space(self.h), owned: false)
 
 proc nospace*(self: gen_qdebug_types.QNoDebug): gen_qdebug_types.QNoDebug =
-  gen_qdebug_types.QNoDebug(h: fcQNoDebug_nospace(self.h))
+  gen_qdebug_types.QNoDebug(h: fcQNoDebug_nospace(self.h), owned: false)
 
 proc maybeSpace*(self: gen_qdebug_types.QNoDebug): gen_qdebug_types.QNoDebug =
-  gen_qdebug_types.QNoDebug(h: fcQNoDebug_maybeSpace(self.h))
+  gen_qdebug_types.QNoDebug(h: fcQNoDebug_maybeSpace(self.h), owned: false)
 
 proc quote*(self: gen_qdebug_types.QNoDebug): gen_qdebug_types.QNoDebug =
-  gen_qdebug_types.QNoDebug(h: fcQNoDebug_quote(self.h))
+  gen_qdebug_types.QNoDebug(h: fcQNoDebug_quote(self.h), owned: false)
 
 proc noquote*(self: gen_qdebug_types.QNoDebug): gen_qdebug_types.QNoDebug =
-  gen_qdebug_types.QNoDebug(h: fcQNoDebug_noquote(self.h))
+  gen_qdebug_types.QNoDebug(h: fcQNoDebug_noquote(self.h), owned: false)
 
 proc maybeQuote*(self: gen_qdebug_types.QNoDebug): gen_qdebug_types.QNoDebug =
-  gen_qdebug_types.QNoDebug(h: fcQNoDebug_maybeQuote(self.h))
+  gen_qdebug_types.QNoDebug(h: fcQNoDebug_maybeQuote(self.h), owned: false)
 
 proc verbosity*(self: gen_qdebug_types.QNoDebug, param1: cint): gen_qdebug_types.QNoDebug =
-  gen_qdebug_types.QNoDebug(h: fcQNoDebug_verbosity(self.h, param1))
+  gen_qdebug_types.QNoDebug(h: fcQNoDebug_verbosity(self.h, param1), owned: false)
 
 proc maybeQuote*(self: gen_qdebug_types.QNoDebug, param1: cchar): gen_qdebug_types.QNoDebug =
-  gen_qdebug_types.QNoDebug(h: fcQNoDebug_maybeQuoteChar(self.h, param1))
+  gen_qdebug_types.QNoDebug(h: fcQNoDebug_maybeQuoteChar(self.h, param1), owned: false)
 
-proc delete*(self: gen_qdebug_types.QNoDebug) =
-  fcQNoDebug_delete(self.h)

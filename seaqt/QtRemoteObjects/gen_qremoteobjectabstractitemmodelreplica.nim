@@ -110,10 +110,9 @@ proc fcQAbstractItemModelReplica_protectedbase_senderSignalIndex(self: pointer):
 proc fcQAbstractItemModelReplica_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QAbstractItemModelReplica_protectedbase_receivers".}
 proc fcQAbstractItemModelReplica_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QAbstractItemModelReplica_protectedbase_isSignalConnected".}
 proc fcQAbstractItemModelReplica_staticMetaObject(): pointer {.importc: "QAbstractItemModelReplica_staticMetaObject".}
-proc fcQAbstractItemModelReplica_delete(self: pointer) {.importc: "QAbstractItemModelReplica_delete".}
 
 proc metaObject*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQAbstractItemModelReplica_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQAbstractItemModelReplica_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, param1: cstring): pointer =
   fcQAbstractItemModelReplica_metacast(self.h, param1)
@@ -128,10 +127,10 @@ proc tr*(_: type gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemMo
   vx_ret
 
 proc selectionModel*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica): gen_qitemselectionmodel_types.QItemSelectionModel =
-  gen_qitemselectionmodel_types.QItemSelectionModel(h: fcQAbstractItemModelReplica_selectionModel(self.h))
+  gen_qitemselectionmodel_types.QItemSelectionModel(h: fcQAbstractItemModelReplica_selectionModel(self.h), owned: false)
 
 proc data*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, index: gen_qabstractitemmodel_types.QModelIndex): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAbstractItemModelReplica_dataIndex(self.h, index.h))
+  gen_qvariant_types.QVariant(h: fcQAbstractItemModelReplica_dataIndex(self.h, index.h), owned: true)
 
 proc multiData*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, index: gen_qabstractitemmodel_types.QModelIndex, roleDataSpan: gen_qabstractitemmodel_types.QModelRoleDataSpan): void =
   fcQAbstractItemModelReplica_multiData(self.h, index.h, roleDataSpan.h)
@@ -140,10 +139,10 @@ proc setData*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractIte
   fcQAbstractItemModelReplica_setData(self.h, index.h, value.h, role)
 
 proc parent*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, index: gen_qabstractitemmodel_types.QModelIndex): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQAbstractItemModelReplica_parent(self.h, index.h))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQAbstractItemModelReplica_parent(self.h, index.h), owned: true)
 
 proc index*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, row: cint, column: cint, parent: gen_qabstractitemmodel_types.QModelIndex): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQAbstractItemModelReplica_index(self.h, row, column, parent.h))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQAbstractItemModelReplica_index(self.h, row, column, parent.h), owned: true)
 
 proc hasChildren*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, parent: gen_qabstractitemmodel_types.QModelIndex): bool =
   fcQAbstractItemModelReplica_hasChildren(self.h, parent.h)
@@ -155,7 +154,7 @@ proc columnCount*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstrac
   fcQAbstractItemModelReplica_columnCount(self.h, parent.h)
 
 proc headerData*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, section: cint, orientation: cint, role: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAbstractItemModelReplica_headerData(self.h, section, cint(orientation), role))
+  gen_qvariant_types.QVariant(h: fcQAbstractItemModelReplica_headerData(self.h, section, cint(orientation), role), owned: true)
 
 proc flags*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, index: gen_qabstractitemmodel_types.QModelIndex): cint =
   cint(fcQAbstractItemModelReplica_flags(self.h, index.h))
@@ -230,10 +229,10 @@ proc tr*(_: type gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemMo
   vx_ret
 
 proc data*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, index: gen_qabstractitemmodel_types.QModelIndex, role: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQAbstractItemModelReplica_dataIndexRole(self.h, index.h, role))
+  gen_qvariant_types.QVariant(h: fcQAbstractItemModelReplica_dataIndexRole(self.h, index.h, role), owned: true)
 
 proc createIndex*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, row: cint, column: cint): gen_qabstractitemmodel_types.QModelIndex =
-  gen_qabstractitemmodel_types.QModelIndex(h: fcQAbstractItemModelReplica_protectedbase_createIndex_row_column(self.h, row, column))
+  gen_qabstractitemmodel_types.QModelIndex(h: fcQAbstractItemModelReplica_protectedbase_createIndex_row_column(self.h, row, column), owned: true)
 
 proc encodeData*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica, indexes: openArray[gen_qabstractitemmodel_types.QModelIndex], stream: gen_qdatastream_types.QDataStream): void =
   var indexes_CArray = newSeq[pointer](len(indexes))
@@ -306,12 +305,12 @@ proc persistentIndexList*(self: gen_qremoteobjectabstractitemmodelreplica_types.
   var vx_ret = newSeq[gen_qabstractitemmodel_types.QModelIndex](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qabstractitemmodel_types.QModelIndex(h: v_outCast[i])
+    vx_ret[i] = gen_qabstractitemmodel_types.QModelIndex(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
 proc sender*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQAbstractItemModelReplica_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQAbstractItemModelReplica_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica): cint =
   fcQAbstractItemModelReplica_protectedbase_senderSignalIndex(self.h)
@@ -324,5 +323,3 @@ proc isSignalConnected*(self: gen_qremoteobjectabstractitemmodelreplica_types.QA
 
 proc staticMetaObject*(_: type gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQAbstractItemModelReplica_staticMetaObject())
-proc delete*(self: gen_qremoteobjectabstractitemmodelreplica_types.QAbstractItemModelReplica) =
-  fcQAbstractItemModelReplica_delete(self.h)

@@ -47,7 +47,6 @@ proc fcQJSValueIterator_hasNext(self: pointer): bool {.importc: "QJSValueIterato
 proc fcQJSValueIterator_next(self: pointer): bool {.importc: "QJSValueIterator_next".}
 proc fcQJSValueIterator_name(self: pointer): struct_seaqt_string {.importc: "QJSValueIterator_name".}
 proc fcQJSValueIterator_value(self: pointer): pointer {.importc: "QJSValueIterator_value".}
-proc fcQJSValueIterator_delete(self: pointer) {.importc: "QJSValueIterator_delete".}
 
 proc hasNext*(self: gen_qjsvalueiterator_types.QJSValueIterator): bool =
   fcQJSValueIterator_hasNext(self.h)
@@ -62,7 +61,5 @@ proc name*(self: gen_qjsvalueiterator_types.QJSValueIterator): string =
   vx_ret
 
 proc value*(self: gen_qjsvalueiterator_types.QJSValueIterator): gen_qjsvalue_types.QJSValue =
-  gen_qjsvalue_types.QJSValue(h: fcQJSValueIterator_value(self.h))
+  gen_qjsvalue_types.QJSValue(h: fcQJSValueIterator_value(self.h), owned: true)
 
-proc delete*(self: gen_qjsvalueiterator_types.QJSValueIterator) =
-  fcQJSValueIterator_delete(self.h)

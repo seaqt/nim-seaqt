@@ -1,4 +1,4 @@
-type QLatin1StringMatcher* {.inheritable, pure.} = object
+type QLatin1StringMatcher* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

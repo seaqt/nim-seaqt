@@ -89,7 +89,6 @@ proc fcQCryptographicHash_hashLength(methodVal: cint): cint {.importc: "QCryptog
 proc fcQCryptographicHash_supportsAlgorithm(methodVal: cint): bool {.importc: "QCryptographicHash_supportsAlgorithm".}
 proc fcQCryptographicHash_new(methodVal: cint): ptr cQCryptographicHash {.importc: "QCryptographicHash_new".}
 proc fcQCryptographicHash_staticMetaObject(): pointer {.importc: "QCryptographicHash_staticMetaObject".}
-proc fcQCryptographicHash_delete(self: pointer) {.importc: "QCryptographicHash_delete".}
 
 proc swap*(self: gen_qcryptographichash_types.QCryptographicHash, other: gen_qcryptographichash_types.QCryptographicHash): void =
   fcQCryptographicHash_swap(self.h, other.h)
@@ -135,9 +134,7 @@ proc supportsAlgorithm*(_: type gen_qcryptographichash_types.QCryptographicHash,
 
 proc create*(T: type gen_qcryptographichash_types.QCryptographicHash,
     methodVal: cint): gen_qcryptographichash_types.QCryptographicHash =
-  let tmp = gen_qcryptographichash_types.QCryptographicHash(h: fcQCryptographicHash_new(cint(methodVal)))
+  let tmp = gen_qcryptographichash_types.QCryptographicHash(h: fcQCryptographicHash_new(cint(methodVal)), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qcryptographichash_types.QCryptographicHash): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQCryptographicHash_staticMetaObject())
-proc delete*(self: gen_qcryptographichash_types.QCryptographicHash) =
-  fcQCryptographicHash_delete(self.h)
