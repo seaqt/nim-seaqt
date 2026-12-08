@@ -299,7 +299,6 @@ proc fcQImage_new8(vtbl: pointer, vdata: csize_t, fileName: struct_seaqt_string)
 proc fcQImage_new9(vtbl: pointer, vdata: csize_t, fromVal: pointer): ptr cQImage {.importc: "QImage_new_cQImage".}
 proc fcQImage_new10(vtbl: pointer, vdata: csize_t, fileName: struct_seaqt_string, format: cstring): ptr cQImage {.importc: "QImage_new_cQString_pcchar".}
 proc fcQImage_staticMetaObject(): pointer {.importc: "QImage_staticMetaObject".}
-proc fcQImage_delete(self: pointer) {.importc: "QImage_delete".}
 
 proc operatorAssign*(self: gen_qimage_types.QImage, fromVal: gen_qimage_types.QImage): void =
   fcQImage_operatorAssign(self.h, fromVal.h)
@@ -320,7 +319,7 @@ proc operatorNotEqual*(self: gen_qimage_types.QImage, param1: gen_qimage_types.Q
   fcQImage_operatorNotEqual(self.h, param1.h)
 
 proc ToQVariant*(self: gen_qimage_types.QImage): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQImage_ToQVariant(self.h))
+  gen_qvariant_types.QVariant(h: fcQImage_ToQVariant(self.h), owned: true)
 
 proc detach*(self: gen_qimage_types.QImage): void =
   fcQImage_detach(self.h)
@@ -329,29 +328,29 @@ proc isDetached*(self: gen_qimage_types.QImage): bool =
   fcQImage_isDetached(self.h)
 
 proc copy*(self: gen_qimage_types.QImage): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_copy(self.h))
+  gen_qimage_types.QImage(h: fcQImage_copy(self.h), owned: true)
 
 proc copy*(self: gen_qimage_types.QImage, x: cint, y: cint, w: cint, h: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_copyXYWH(self.h, x, y, w, h))
+  gen_qimage_types.QImage(h: fcQImage_copyXYWH(self.h, x, y, w, h), owned: true)
 
 proc format*(self: gen_qimage_types.QImage): cint =
   cint(fcQImage_format(self.h))
 
 proc convertToFormat*(self: gen_qimage_types.QImage, f: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_convertToFormatF(self.h, cint(f)))
+  gen_qimage_types.QImage(h: fcQImage_convertToFormatF(self.h, cint(f)), owned: true)
 
 proc convertToFormat*(self: gen_qimage_types.QImage, f: cint, colorTable: openArray[cuint]): gen_qimage_types.QImage =
   var colorTable_CArray = newSeq[cuint](len(colorTable))
   for i in 0..<len(colorTable):
     colorTable_CArray[i] = colorTable[i]
 
-  gen_qimage_types.QImage(h: fcQImage_convertToFormatFColorTable(self.h, cint(f), struct_seaqt_array(len: csize_t(len(colorTable)), data: if len(colorTable) == 0: nil else: addr(colorTable_CArray[0]))))
+  gen_qimage_types.QImage(h: fcQImage_convertToFormatFColorTable(self.h, cint(f), struct_seaqt_array(len: csize_t(len(colorTable)), data: if len(colorTable) == 0: nil else: addr(colorTable_CArray[0]))), owned: true)
 
 proc reinterpretAsFormat*(self: gen_qimage_types.QImage, f: cint): bool =
   fcQImage_reinterpretAsFormat(self.h, cint(f))
 
 proc convertedTo*(self: gen_qimage_types.QImage, f: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_convertedToF(self.h, cint(f)))
+  gen_qimage_types.QImage(h: fcQImage_convertedToF(self.h, cint(f)), owned: true)
 
 proc convertTo*(self: gen_qimage_types.QImage, f: cint): void =
   fcQImage_convertToF(self.h, cint(f))
@@ -363,10 +362,10 @@ proc height*(self: gen_qimage_types.QImage): cint =
   fcQImage_height(self.h)
 
 proc size*(self: gen_qimage_types.QImage): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQImage_size(self.h))
+  gen_qsize_types.QSize(h: fcQImage_size(self.h), owned: true)
 
 proc rect*(self: gen_qimage_types.QImage): gen_qrect_types.QRect =
-  gen_qrect_types.QRect(h: fcQImage_rect(self.h))
+  gen_qrect_types.QRect(h: fcQImage_rect(self.h), owned: true)
 
 proc depth*(self: gen_qimage_types.QImage): cint =
   fcQImage_depth(self.h)
@@ -441,10 +440,10 @@ proc setPixel*(self: gen_qimage_types.QImage, pt: gen_qpoint_types.QPoint, index
   fcQImage_setPixelPtIndexOrRgb(self.h, pt.h, index_or_rgb)
 
 proc pixelColor*(self: gen_qimage_types.QImage, x: cint, y: cint): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQImage_pixelColorXY(self.h, x, y))
+  gen_qcolor_types.QColor(h: fcQImage_pixelColorXY(self.h, x, y), owned: true)
 
 proc pixelColor*(self: gen_qimage_types.QImage, pt: gen_qpoint_types.QPoint): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQImage_pixelColorPt(self.h, pt.h))
+  gen_qcolor_types.QColor(h: fcQImage_pixelColorPt(self.h, pt.h), owned: true)
 
 proc setPixelColor*(self: gen_qimage_types.QImage, x: cint, y: cint, c: gen_qcolor_types.QColor): void =
   fcQImage_setPixelColorXYC(self.h, x, y, c.h)
@@ -475,7 +474,7 @@ proc setDevicePixelRatio*(self: gen_qimage_types.QImage, scaleFactor: float64): 
   fcQImage_setDevicePixelRatio(self.h, scaleFactor)
 
 proc deviceIndependentSize*(self: gen_qimage_types.QImage): gen_qsize_types.QSizeF =
-  gen_qsize_types.QSizeF(h: fcQImage_deviceIndependentSize(self.h))
+  gen_qsize_types.QSizeF(h: fcQImage_deviceIndependentSize(self.h), owned: true)
 
 proc fill*(self: gen_qimage_types.QImage, pixel: cuint): void =
   fcQImage_fillUint(self.h, pixel)
@@ -493,37 +492,37 @@ proc setAlphaChannel*(self: gen_qimage_types.QImage, alphaChannel: gen_qimage_ty
   fcQImage_setAlphaChannel(self.h, alphaChannel.h)
 
 proc createAlphaMask*(self: gen_qimage_types.QImage): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_createAlphaMask(self.h))
+  gen_qimage_types.QImage(h: fcQImage_createAlphaMask(self.h), owned: true)
 
 proc createHeuristicMask*(self: gen_qimage_types.QImage): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_createHeuristicMask(self.h))
+  gen_qimage_types.QImage(h: fcQImage_createHeuristicMask(self.h), owned: true)
 
 proc createMaskFromColor*(self: gen_qimage_types.QImage, color: cuint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_createMaskFromColorColor(self.h, color))
+  gen_qimage_types.QImage(h: fcQImage_createMaskFromColorColor(self.h, color), owned: true)
 
 proc scaled*(self: gen_qimage_types.QImage, w: cint, h: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledWH(self.h, w, h))
+  gen_qimage_types.QImage(h: fcQImage_scaledWH(self.h, w, h), owned: true)
 
 proc scaled*(self: gen_qimage_types.QImage, s: gen_qsize_types.QSize): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledS(self.h, s.h))
+  gen_qimage_types.QImage(h: fcQImage_scaledS(self.h, s.h), owned: true)
 
 proc scaledToWidth*(self: gen_qimage_types.QImage, w: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledToWidthW(self.h, w))
+  gen_qimage_types.QImage(h: fcQImage_scaledToWidthW(self.h, w), owned: true)
 
 proc scaledToHeight*(self: gen_qimage_types.QImage, h: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledToHeightH(self.h, h))
+  gen_qimage_types.QImage(h: fcQImage_scaledToHeightH(self.h, h), owned: true)
 
 proc transformed*(self: gen_qimage_types.QImage, matrix: gen_qtransform_types.QTransform): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_transformedMatrix(self.h, matrix.h))
+  gen_qimage_types.QImage(h: fcQImage_transformedMatrix(self.h, matrix.h), owned: true)
 
 proc trueMatrix*(_: type gen_qimage_types.QImage, param1: gen_qtransform_types.QTransform, w: cint, h: cint): gen_qtransform_types.QTransform =
-  gen_qtransform_types.QTransform(h: fcQImage_trueMatrix(param1.h, w, h))
+  gen_qtransform_types.QTransform(h: fcQImage_trueMatrix(param1.h, w, h), owned: true)
 
 proc mirrored*(self: gen_qimage_types.QImage): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_mirrored(self.h))
+  gen_qimage_types.QImage(h: fcQImage_mirrored(self.h), owned: true)
 
 proc rgbSwapped*(self: gen_qimage_types.QImage): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_rgbSwapped(self.h))
+  gen_qimage_types.QImage(h: fcQImage_rgbSwapped(self.h), owned: true)
 
 proc mirror*(self: gen_qimage_types.QImage): void =
   fcQImage_mirror(self.h)
@@ -535,13 +534,13 @@ proc invertPixels*(self: gen_qimage_types.QImage): void =
   fcQImage_invertPixels(self.h)
 
 proc colorSpace*(self: gen_qimage_types.QImage): gen_qcolorspace_types.QColorSpace =
-  gen_qcolorspace_types.QColorSpace(h: fcQImage_colorSpace(self.h))
+  gen_qcolorspace_types.QColorSpace(h: fcQImage_colorSpace(self.h), owned: true)
 
 proc convertedToColorSpace*(self: gen_qimage_types.QImage, colorSpace: gen_qcolorspace_types.QColorSpace): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_convertedToColorSpaceColorSpace(self.h, colorSpace.h))
+  gen_qimage_types.QImage(h: fcQImage_convertedToColorSpaceColorSpace(self.h, colorSpace.h), owned: true)
 
 proc convertedToColorSpace*(self: gen_qimage_types.QImage, colorSpace: gen_qcolorspace_types.QColorSpace, format: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_convertedToColorSpaceColorSpaceFormat(self.h, colorSpace.h, cint(format)))
+  gen_qimage_types.QImage(h: fcQImage_convertedToColorSpaceColorSpaceFormat(self.h, colorSpace.h, cint(format)), owned: true)
 
 proc convertToColorSpace*(self: gen_qimage_types.QImage, colorSpace: gen_qcolorspace_types.QColorSpace): void =
   fcQImage_convertToColorSpaceColorSpace(self.h, colorSpace.h)
@@ -553,10 +552,10 @@ proc setColorSpace*(self: gen_qimage_types.QImage, colorSpace: gen_qcolorspace_t
   fcQImage_setColorSpace(self.h, colorSpace.h)
 
 proc colorTransformed*(self: gen_qimage_types.QImage, transform: gen_qcolortransform_types.QColorTransform): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_colorTransformedTransform(self.h, transform.h))
+  gen_qimage_types.QImage(h: fcQImage_colorTransformedTransform(self.h, transform.h), owned: true)
 
 proc colorTransformed*(self: gen_qimage_types.QImage, transform: gen_qcolortransform_types.QColorTransform, format: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_colorTransformedTransformFormat(self.h, transform.h, cint(format)))
+  gen_qimage_types.QImage(h: fcQImage_colorTransformedTransformFormat(self.h, transform.h, cint(format)), owned: true)
 
 proc applyColorTransform*(self: gen_qimage_types.QImage, transform: gen_qcolortransform_types.QColorTransform): void =
   fcQImage_applyColorTransformTransform(self.h, transform.h)
@@ -586,19 +585,19 @@ proc save*(self: gen_qimage_types.QImage, device: gen_qiodevice_types.QIODevice)
   fcQImage_saveDevice(self.h, device.h)
 
 proc fromData*(_: type gen_qimage_types.QImage, data: openArray[byte]): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_fromData_QByteArrayView(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  gen_qimage_types.QImage(h: fcQImage_fromData_QByteArrayView(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: true)
 
 proc fromData*(_: type gen_qimage_types.QImage, data: ptr uint8, size: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_fromDataUcharInt(data, size))
+  gen_qimage_types.QImage(h: fcQImage_fromDataUcharInt(data, size), owned: true)
 
 proc fromData2*(_: type gen_qimage_types.QImage, data: openArray[byte]): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_fromData_QByteArray(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  gen_qimage_types.QImage(h: fcQImage_fromData_QByteArray(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: true)
 
 proc cacheKey*(self: gen_qimage_types.QImage): clonglong =
   fcQImage_cacheKey(self.h)
 
 proc paintEngine*(self: gen_qimage_types.QImage): gen_qpaintengine_types.QPaintEngine =
-  gen_qpaintengine_types.QPaintEngine(h: fcQImage_paintEngine(self.h))
+  gen_qpaintengine_types.QPaintEngine(h: fcQImage_paintEngine(self.h), owned: false)
 
 proc dotsPerMeterX*(self: gen_qimage_types.QImage): cint =
   fcQImage_dotsPerMeterX(self.h)
@@ -613,7 +612,7 @@ proc setDotsPerMeterY*(self: gen_qimage_types.QImage, dotsPerMeterY: cint): void
   fcQImage_setDotsPerMeterY(self.h, dotsPerMeterY)
 
 proc offset*(self: gen_qimage_types.QImage): gen_qpoint_types.QPoint =
-  gen_qpoint_types.QPoint(h: fcQImage_offset(self.h))
+  gen_qpoint_types.QPoint(h: fcQImage_offset(self.h), owned: true)
 
 proc setOffset*(self: gen_qimage_types.QImage, offset: gen_qpoint_types.QPoint): void =
   fcQImage_setOffset(self.h, offset.h)
@@ -640,68 +639,68 @@ proc setText*(self: gen_qimage_types.QImage, key: openArray[char], value: openAr
   fcQImage_setText(self.h, struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))), struct_seaqt_string(data: if len(value) > 0: addr value[0] else: nil, len: csize_t(len(value))))
 
 proc pixelFormat*(self: gen_qimage_types.QImage): gen_qpixelformat_types.QPixelFormat =
-  gen_qpixelformat_types.QPixelFormat(h: fcQImage_pixelFormat(self.h))
+  gen_qpixelformat_types.QPixelFormat(h: fcQImage_pixelFormat(self.h), owned: true)
 
 proc toPixelFormat*(_: type gen_qimage_types.QImage, format: cint): gen_qpixelformat_types.QPixelFormat =
-  gen_qpixelformat_types.QPixelFormat(h: fcQImage_toPixelFormat(cint(format)))
+  gen_qpixelformat_types.QPixelFormat(h: fcQImage_toPixelFormat(cint(format)), owned: true)
 
 proc toImageFormat*(_: type gen_qimage_types.QImage, format: gen_qpixelformat_types.QPixelFormat): cint =
   cint(fcQImage_toImageFormat(format.h))
 
 proc copy*(self: gen_qimage_types.QImage, rect: gen_qrect_types.QRect): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_copyRect(self.h, rect.h))
+  gen_qimage_types.QImage(h: fcQImage_copyRect(self.h, rect.h), owned: true)
 
 proc convertToFormat*(self: gen_qimage_types.QImage, f: cint, flags: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_convertToFormatFFlags(self.h, cint(f), cint(flags)))
+  gen_qimage_types.QImage(h: fcQImage_convertToFormatFFlags(self.h, cint(f), cint(flags)), owned: true)
 
 proc convertToFormat*(self: gen_qimage_types.QImage, f: cint, colorTable: openArray[cuint], flags: cint): gen_qimage_types.QImage =
   var colorTable_CArray = newSeq[cuint](len(colorTable))
   for i in 0..<len(colorTable):
     colorTable_CArray[i] = colorTable[i]
 
-  gen_qimage_types.QImage(h: fcQImage_convertToFormatFColorTableFlags(self.h, cint(f), struct_seaqt_array(len: csize_t(len(colorTable)), data: if len(colorTable) == 0: nil else: addr(colorTable_CArray[0])), cint(flags)))
+  gen_qimage_types.QImage(h: fcQImage_convertToFormatFColorTableFlags(self.h, cint(f), struct_seaqt_array(len: csize_t(len(colorTable)), data: if len(colorTable) == 0: nil else: addr(colorTable_CArray[0])), cint(flags)), owned: true)
 
 proc convertedTo*(self: gen_qimage_types.QImage, f: cint, flags: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_convertedToFFlags(self.h, cint(f), cint(flags)))
+  gen_qimage_types.QImage(h: fcQImage_convertedToFFlags(self.h, cint(f), cint(flags)), owned: true)
 
 proc convertTo*(self: gen_qimage_types.QImage, f: cint, flags: cint): void =
   fcQImage_convertToFFlags(self.h, cint(f), cint(flags))
 
 proc createAlphaMask*(self: gen_qimage_types.QImage, flags: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_createAlphaMaskFlags(self.h, cint(flags)))
+  gen_qimage_types.QImage(h: fcQImage_createAlphaMaskFlags(self.h, cint(flags)), owned: true)
 
 proc createHeuristicMask*(self: gen_qimage_types.QImage, clipTight: bool): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_createHeuristicMaskClipTight(self.h, clipTight))
+  gen_qimage_types.QImage(h: fcQImage_createHeuristicMaskClipTight(self.h, clipTight), owned: true)
 
 proc createMaskFromColor*(self: gen_qimage_types.QImage, color: cuint, mode: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_createMaskFromColorColorMode(self.h, color, cint(mode)))
+  gen_qimage_types.QImage(h: fcQImage_createMaskFromColorColorMode(self.h, color, cint(mode)), owned: true)
 
 proc scaled*(self: gen_qimage_types.QImage, w: cint, h: cint, aspectMode: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledWHAspectMode(self.h, w, h, cint(aspectMode)))
+  gen_qimage_types.QImage(h: fcQImage_scaledWHAspectMode(self.h, w, h, cint(aspectMode)), owned: true)
 
 proc scaled*(self: gen_qimage_types.QImage, w: cint, h: cint, aspectMode: cint, mode: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledWHAspectModeMode(self.h, w, h, cint(aspectMode), cint(mode)))
+  gen_qimage_types.QImage(h: fcQImage_scaledWHAspectModeMode(self.h, w, h, cint(aspectMode), cint(mode)), owned: true)
 
 proc scaled*(self: gen_qimage_types.QImage, s: gen_qsize_types.QSize, aspectMode: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledSAspectMode(self.h, s.h, cint(aspectMode)))
+  gen_qimage_types.QImage(h: fcQImage_scaledSAspectMode(self.h, s.h, cint(aspectMode)), owned: true)
 
 proc scaled*(self: gen_qimage_types.QImage, s: gen_qsize_types.QSize, aspectMode: cint, mode: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledSAspectModeMode(self.h, s.h, cint(aspectMode), cint(mode)))
+  gen_qimage_types.QImage(h: fcQImage_scaledSAspectModeMode(self.h, s.h, cint(aspectMode), cint(mode)), owned: true)
 
 proc scaledToWidth*(self: gen_qimage_types.QImage, w: cint, mode: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledToWidthWMode(self.h, w, cint(mode)))
+  gen_qimage_types.QImage(h: fcQImage_scaledToWidthWMode(self.h, w, cint(mode)), owned: true)
 
 proc scaledToHeight*(self: gen_qimage_types.QImage, h: cint, mode: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_scaledToHeightHMode(self.h, h, cint(mode)))
+  gen_qimage_types.QImage(h: fcQImage_scaledToHeightHMode(self.h, h, cint(mode)), owned: true)
 
 proc transformed*(self: gen_qimage_types.QImage, matrix: gen_qtransform_types.QTransform, mode: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_transformedMatrixMode(self.h, matrix.h, cint(mode)))
+  gen_qimage_types.QImage(h: fcQImage_transformedMatrixMode(self.h, matrix.h, cint(mode)), owned: true)
 
 proc mirrored*(self: gen_qimage_types.QImage, horizontally: bool): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_mirroredHorizontally(self.h, horizontally))
+  gen_qimage_types.QImage(h: fcQImage_mirroredHorizontally(self.h, horizontally), owned: true)
 
 proc mirrored*(self: gen_qimage_types.QImage, horizontally: bool, vertically: bool): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_mirroredHorizontallyVertically(self.h, horizontally, vertically))
+  gen_qimage_types.QImage(h: fcQImage_mirroredHorizontallyVertically(self.h, horizontally, vertically), owned: true)
 
 proc mirror*(self: gen_qimage_types.QImage, horizontally: bool): void =
   fcQImage_mirrorHorizontally(self.h, horizontally)
@@ -713,13 +712,13 @@ proc invertPixels*(self: gen_qimage_types.QImage, param1: cint): void =
   fcQImage_invertPixels_QImage_InvertMode(self.h, cint(param1))
 
 proc convertedToColorSpace*(self: gen_qimage_types.QImage, colorSpace: gen_qcolorspace_types.QColorSpace, format: cint, flags: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_convertedToColorSpaceColorSpaceFormatFlags(self.h, colorSpace.h, cint(format), cint(flags)))
+  gen_qimage_types.QImage(h: fcQImage_convertedToColorSpaceColorSpaceFormatFlags(self.h, colorSpace.h, cint(format), cint(flags)), owned: true)
 
 proc convertToColorSpace*(self: gen_qimage_types.QImage, colorSpace: gen_qcolorspace_types.QColorSpace, format: cint, flags: cint): void =
   fcQImage_convertToColorSpaceColorSpaceFormatFlags(self.h, colorSpace.h, cint(format), cint(flags))
 
 proc colorTransformed*(self: gen_qimage_types.QImage, transform: gen_qcolortransform_types.QColorTransform, format: cint, flags: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_colorTransformedTransformFormatFlags(self.h, transform.h, cint(format), cint(flags)))
+  gen_qimage_types.QImage(h: fcQImage_colorTransformedTransformFormatFlags(self.h, transform.h, cint(format), cint(flags)), owned: true)
 
 proc applyColorTransform*(self: gen_qimage_types.QImage, transform: gen_qcolortransform_types.QColorTransform, format: cint, flags: cint): void =
   fcQImage_applyColorTransformTransformFormatFlags(self.h, transform.h, cint(format), cint(flags))
@@ -749,13 +748,13 @@ proc save*(self: gen_qimage_types.QImage, device: gen_qiodevice_types.QIODevice,
   fcQImage_saveDeviceFormatQuality(self.h, device.h, format, quality)
 
 proc fromData*(_: type gen_qimage_types.QImage, data: openArray[byte], format: cstring): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_fromData_QByteArrayViewChar(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))), format))
+  gen_qimage_types.QImage(h: fcQImage_fromData_QByteArrayViewChar(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))), format), owned: true)
 
 proc fromData*(_: type gen_qimage_types.QImage, data: ptr uint8, size: cint, format: cstring): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_fromDataUcharIntChar(data, size, format))
+  gen_qimage_types.QImage(h: fcQImage_fromDataUcharIntChar(data, size, format), owned: true)
 
 proc fromData2*(_: type gen_qimage_types.QImage, data: openArray[byte], format: cstring): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_fromData_QByteArrayChar(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))), format))
+  gen_qimage_types.QImage(h: fcQImage_fromData_QByteArrayChar(struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))), format), owned: true)
 
 proc text*(self: gen_qimage_types.QImage, key: openArray[char]): string =
   let v_ms = fcQImage_textKey(self.h, struct_seaqt_string(data: if len(key) > 0: addr key[0] else: nil, len: csize_t(len(key))))
@@ -769,7 +768,8 @@ type QImagemetricProc* = proc(self: QImage, metric: cint): cint {.raises: [], gc
 type QImageinitPainterProc* = proc(self: QImage, painter: gen_qpainter_types.QPainter): void {.raises: [], gcsafe.}
 type QImageredirectedProc* = proc(self: QImage, offset: gen_qpoint_types.QPoint): gen_qpaintdevice_types.QPaintDevice {.raises: [], gcsafe.}
 type QImagesharedPainterProc* = proc(self: QImage): gen_qpainter_types.QPainter {.raises: [], gcsafe.}
-type QImageVTable* = object
+
+type QImageVTable* {.inheritable, pure.} = object
   vtbl: cQImageVTable
   devType*: QImagedevTypeProc
   paintEngine*: QImagepaintEngineProc
@@ -782,7 +782,7 @@ proc QImagedevType*(self: gen_qimage_types.QImage): cint =
   fcQImage_virtualbase_devType(self.h)
 
 proc QImagepaintEngine*(self: gen_qimage_types.QImage): gen_qpaintengine_types.QPaintEngine =
-  gen_qpaintengine_types.QPaintEngine(h: fcQImage_virtualbase_paintEngine(self.h))
+  gen_qpaintengine_types.QPaintEngine(h: fcQImage_virtualbase_paintEngine(self.h), owned: false)
 
 proc QImagemetric*(self: gen_qimage_types.QImage, metric: cint): cint =
   fcQImage_virtualbase_metric(self.h, cint(metric))
@@ -791,10 +791,10 @@ proc QImageinitPainter*(self: gen_qimage_types.QImage, painter: gen_qpainter_typ
   fcQImage_virtualbase_initPainter(self.h, painter.h)
 
 proc QImageredirected*(self: gen_qimage_types.QImage, offset: gen_qpoint_types.QPoint): gen_qpaintdevice_types.QPaintDevice =
-  gen_qpaintdevice_types.QPaintDevice(h: fcQImage_virtualbase_redirected(self.h, offset.h))
+  gen_qpaintdevice_types.QPaintDevice(h: fcQImage_virtualbase_redirected(self.h, offset.h), owned: false)
 
 proc QImagesharedPainter*(self: gen_qimage_types.QImage): gen_qpainter_types.QPainter =
-  gen_qpainter_types.QPainter(h: fcQImage_virtualbase_sharedPainter(self.h))
+  gen_qpainter_types.QPainter(h: fcQImage_virtualbase_sharedPainter(self.h), owned: false)
 
 
 proc fcQImage_vtable_callback_devType(self: pointer): cint {.cdecl.} =
@@ -807,7 +807,10 @@ proc fcQImage_vtable_callback_paintEngine(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QImageVTable](fcQImage_vdata(self)[])
   let self = QImage(h: self)
   var virtualReturn = vtbl[].paintEngine(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQImage_vtable_callback_metric(self: pointer, metric: cint): cint {.cdecl.} =
   let vtbl = cast[ptr QImageVTable](fcQImage_vdata(self)[])
@@ -819,21 +822,27 @@ proc fcQImage_vtable_callback_metric(self: pointer, metric: cint): cint {.cdecl.
 proc fcQImage_vtable_callback_initPainter(self: pointer, painter: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QImageVTable](fcQImage_vdata(self)[])
   let self = QImage(h: self)
-  let slotval1 = gen_qpainter_types.QPainter(h: painter)
+  let slotval1 = gen_qpainter_types.QPainter(h: painter, owned: false)
   vtbl[].initPainter(self, slotval1)
 
 proc fcQImage_vtable_callback_redirected(self: pointer, offset: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QImageVTable](fcQImage_vdata(self)[])
   let self = QImage(h: self)
-  let slotval1 = gen_qpoint_types.QPoint(h: offset)
+  let slotval1 = gen_qpoint_types.QPoint(h: offset, owned: false)
   var virtualReturn = vtbl[].redirected(self, slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQImage_vtable_callback_sharedPainter(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QImageVTable](fcQImage_vdata(self)[])
   let self = QImage(h: self)
   var virtualReturn = vtbl[].sharedPainter(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 type VirtualQImage* {.inheritable.} = ref object of QImage
   vtbl*: cQImageVTable
@@ -859,7 +868,10 @@ proc fcQImage_method_callback_devType(self: pointer): cint {.cdecl.} =
 proc fcQImage_method_callback_paintEngine(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQImage](fcQImage_vdata(self)[])
   var virtualReturn = inst.paintEngine()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQImage_method_callback_metric(self: pointer, metric: cint): cint {.cdecl.} =
   let inst = cast[VirtualQImage](fcQImage_vdata(self)[])
@@ -869,26 +881,32 @@ proc fcQImage_method_callback_metric(self: pointer, metric: cint): cint {.cdecl.
 
 proc fcQImage_method_callback_initPainter(self: pointer, painter: pointer): void {.cdecl.} =
   let inst = cast[VirtualQImage](fcQImage_vdata(self)[])
-  let slotval1 = gen_qpainter_types.QPainter(h: painter)
+  let slotval1 = gen_qpainter_types.QPainter(h: painter, owned: false)
   inst.initPainter(slotval1)
 
 proc fcQImage_method_callback_redirected(self: pointer, offset: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQImage](fcQImage_vdata(self)[])
-  let slotval1 = gen_qpoint_types.QPoint(h: offset)
+  let slotval1 = gen_qpoint_types.QPoint(h: offset, owned: false)
   var virtualReturn = inst.redirected(slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQImage_method_callback_sharedPainter(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQImage](fcQImage_vdata(self)[])
   var virtualReturn = inst.sharedPainter()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 
 proc mirroredHelper*(self: gen_qimage_types.QImage, horizontal: bool, vertical: bool): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_protectedbase_mirrored_helper(self.h, horizontal, vertical))
+  gen_qimage_types.QImage(h: fcQImage_protectedbase_mirrored_helper(self.h, horizontal, vertical), owned: true)
 
 proc rgbSwappedHelper*(self: gen_qimage_types.QImage): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_protectedbase_rgbSwapped_helper(self.h))
+  gen_qimage_types.QImage(h: fcQImage_protectedbase_rgbSwapped_helper(self.h), owned: true)
 
 proc mirroredInplace*(self: gen_qimage_types.QImage, horizontal: bool, vertical: bool): void =
   fcQImage_protectedbase_mirrored_inplace(self.h, horizontal, vertical)
@@ -897,13 +915,13 @@ proc rgbSwappedInplace*(self: gen_qimage_types.QImage): void =
   fcQImage_protectedbase_rgbSwapped_inplace(self.h)
 
 proc convertToFormatHelper*(self: gen_qimage_types.QImage, format: cint, flags: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_protectedbase_convertToFormat_helper(self.h, cint(format), cint(flags)))
+  gen_qimage_types.QImage(h: fcQImage_protectedbase_convertToFormat_helper(self.h, cint(format), cint(flags)), owned: true)
 
 proc convertToFormatInplace*(self: gen_qimage_types.QImage, format: cint, flags: cint): bool =
   fcQImage_protectedbase_convertToFormat_inplace(self.h, cint(format), cint(flags))
 
 proc smoothScaled*(self: gen_qimage_types.QImage, w: cint, h: cint): gen_qimage_types.QImage =
-  gen_qimage_types.QImage(h: fcQImage_protectedbase_smoothScaled(self.h, w, h))
+  gen_qimage_types.QImage(h: fcQImage_protectedbase_smoothScaled(self.h, w, h), owned: true)
 
 proc detachMetadata*(self: gen_qimage_types.QImage): void =
   fcQImage_protectedbase_detachMetadata(self.h)
@@ -933,7 +951,7 @@ proc create*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qimage_types.QImage,
@@ -956,7 +974,7 @@ proc create*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), size.h, cint(format)))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), size.h, cint(format)), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qimage_types.QImage,
@@ -979,7 +997,7 @@ proc create*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), width, height, cint(format)))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new3(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), width, height, cint(format)), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qimage_types.QImage,
@@ -1002,7 +1020,7 @@ proc create*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), data, width, height, cint(format)))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new4(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), data, width, height, cint(format)), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create2*(T: type gen_qimage_types.QImage,
@@ -1025,7 +1043,7 @@ proc create2*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new5(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), data, width, height, cint(format)))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new5(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), data, width, height, cint(format)), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qimage_types.QImage,
@@ -1048,7 +1066,7 @@ proc create*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new6(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), data, width, height, bytesPerLine, cint(format)))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new6(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), data, width, height, bytesPerLine, cint(format)), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create2*(T: type gen_qimage_types.QImage,
@@ -1071,7 +1089,7 @@ proc create2*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new7(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), data, width, height, bytesPerLine, cint(format)))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new7(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), data, width, height, bytesPerLine, cint(format)), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qimage_types.QImage,
@@ -1094,7 +1112,7 @@ proc create*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new8(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName)))))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new8(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName)))), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qimage_types.QImage,
@@ -1117,7 +1135,7 @@ proc create*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new9(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), fromVal.h))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new9(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), fromVal.h), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qimage_types.QImage,
@@ -1140,13 +1158,14 @@ proc create*(T: type gen_qimage_types.QImage,
     vtbl[].vtbl.redirected = fcQImage_vtable_callback_redirected
   if not isNil(vtbl[].sharedPainter):
     vtbl[].vtbl.sharedPainter = fcQImage_vtable_callback_sharedPainter
-  let tmp = gen_qimage_types.QImage(h: fcQImage_new10(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName))), format))
+  let tmp = gen_qimage_types.QImage(h: fcQImage_new10(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName))), format), owned: true)
   fcQImage_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQImage_mvtbl = cQImageVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQImage()[])](self.fcQImage_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   devType: fcQImage_method_callback_devType,
   paintEngine: fcQImage_method_callback_paintEngine,
@@ -1236,5 +1255,3 @@ proc create*(T: type gen_qimage_types.QImage,
 
 proc staticMetaObject*(_: type gen_qimage_types.QImage): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQImage_staticMetaObject())
-proc delete*(self: gen_qimage_types.QImage) =
-  fcQImage_delete(self.h)

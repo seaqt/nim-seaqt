@@ -74,7 +74,6 @@ type cQQuickRhiItemRenderer*{.exportc: "QQuickRhiItemRenderer", incompleteStruct
 type cQQuickRhiItem*{.exportc: "QQuickRhiItem", incompleteStruct.} = object
 
 proc fcQQuickRhiItemRenderer_protectedbase_update(self: pointer): void {.importc: "QQuickRhiItemRenderer_protectedbase_update".}
-proc fcQQuickRhiItemRenderer_delete(self: pointer) {.importc: "QQuickRhiItemRenderer_delete".}
 proc fcQQuickRhiItem_metaObject(self: pointer): pointer {.importc: "QQuickRhiItem_metaObject".}
 proc fcQQuickRhiItem_metacast(self: pointer, param1: cstring): pointer {.importc: "QQuickRhiItem_metacast".}
 proc fcQQuickRhiItem_metacall(self: pointer, param1: cint, param2: cint, param3: pointer): cint {.importc: "QQuickRhiItem_metacall".}
@@ -220,15 +219,12 @@ proc fcQQuickRhiItem_protectedbase_isSignalConnected(self: pointer, signal: poin
 proc fcQQuickRhiItem_new(vtbl: pointer, vdata: csize_t): ptr cQQuickRhiItem {.importc: "QQuickRhiItem_new".}
 proc fcQQuickRhiItem_new2(vtbl: pointer, vdata: csize_t, parent: pointer): ptr cQQuickRhiItem {.importc: "QQuickRhiItem_new_parent".}
 proc fcQQuickRhiItem_staticMetaObject(): pointer {.importc: "QQuickRhiItem_staticMetaObject".}
-proc fcQQuickRhiItem_delete(self: pointer) {.importc: "QQuickRhiItem_delete".}
 
 proc update*(self: gen_qquickrhiitem_types.QQuickRhiItemRenderer): void =
   fcQQuickRhiItemRenderer_protectedbase_update(self.h)
 
-proc delete*(self: gen_qquickrhiitem_types.QQuickRhiItemRenderer) =
-  fcQQuickRhiItemRenderer_delete(self.h)
 proc metaObject*(self: gen_qquickrhiitem_types.QQuickRhiItem): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQQuickRhiItem_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQQuickRhiItem_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qquickrhiitem_types.QQuickRhiItem, param1: cstring): pointer =
   fcQQuickRhiItem_metacast(self.h, param1)
@@ -279,13 +275,13 @@ proc setFixedColorBufferHeight*(self: gen_qquickrhiitem_types.QQuickRhiItem, hei
   fcQQuickRhiItem_setFixedColorBufferHeight(self.h, height)
 
 proc effectiveColorBufferSize*(self: gen_qquickrhiitem_types.QQuickRhiItem): gen_qsize_types.QSize =
-  gen_qsize_types.QSize(h: fcQQuickRhiItem_effectiveColorBufferSize(self.h))
+  gen_qsize_types.QSize(h: fcQQuickRhiItem_effectiveColorBufferSize(self.h), owned: true)
 
 proc isTextureProvider*(self: gen_qquickrhiitem_types.QQuickRhiItem): bool =
   fcQQuickRhiItem_isTextureProvider(self.h)
 
 proc textureProvider*(self: gen_qquickrhiitem_types.QQuickRhiItem): gen_qsgtextureprovider_types.QSGTextureProvider =
-  gen_qsgtextureprovider_types.QSGTextureProvider(h: fcQQuickRhiItem_textureProvider(self.h))
+  gen_qsgtextureprovider_types.QSGTextureProvider(h: fcQQuickRhiItem_textureProvider(self.h), owned: false)
 
 proc sampleCountChanged*(self: gen_qquickrhiitem_types.QQuickRhiItem): void =
   fcQQuickRhiItem_sampleCountChanged(self.h)
@@ -488,7 +484,8 @@ type QQuickRhiItemchildEventProc* = proc(self: QQuickRhiItem, event: gen_qcoreev
 type QQuickRhiItemcustomEventProc* = proc(self: QQuickRhiItem, event: gen_qcoreevent_types.QEvent): void {.raises: [], gcsafe.}
 type QQuickRhiItemconnectNotifyProc* = proc(self: QQuickRhiItem, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
 type QQuickRhiItemdisconnectNotifyProc* = proc(self: QQuickRhiItem, signal: gen_qmetaobject_types.QMetaMethod): void {.raises: [], gcsafe.}
-type QQuickRhiItemVTable* = object
+
+type QQuickRhiItemVTable* {.inheritable, pure.} = object
   vtbl: cQQuickRhiItemVTable
   metaObject*: QQuickRhiItemmetaObjectProc
   metacast*: QQuickRhiItemmetacastProc
@@ -537,7 +534,7 @@ type QQuickRhiItemVTable* = object
   disconnectNotify*: QQuickRhiItemdisconnectNotifyProc
 
 proc QQuickRhiItemmetaObject*(self: gen_qquickrhiitem_types.QQuickRhiItem): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQQuickRhiItem_virtualbase_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQQuickRhiItem_virtualbase_metaObject(self.h), owned: false)
 
 proc QQuickRhiItemmetacast*(self: gen_qquickrhiitem_types.QQuickRhiItem, param1: cstring): pointer =
   fcQQuickRhiItem_virtualbase_metacast(self.h, param1)
@@ -549,10 +546,10 @@ proc QQuickRhiItemisTextureProvider*(self: gen_qquickrhiitem_types.QQuickRhiItem
   fcQQuickRhiItem_virtualbase_isTextureProvider(self.h)
 
 proc QQuickRhiItemtextureProvider*(self: gen_qquickrhiitem_types.QQuickRhiItem): gen_qsgtextureprovider_types.QSGTextureProvider =
-  gen_qsgtextureprovider_types.QSGTextureProvider(h: fcQQuickRhiItem_virtualbase_textureProvider(self.h))
+  gen_qsgtextureprovider_types.QSGTextureProvider(h: fcQQuickRhiItem_virtualbase_textureProvider(self.h), owned: false)
 
 proc QQuickRhiItemupdatePaintNode*(self: gen_qquickrhiitem_types.QQuickRhiItem, param1: gen_qsgnode_types.QSGNode, param2: gen_qquickitem_types.QQuickItemUpdatePaintNodeData): gen_qsgnode_types.QSGNode =
-  gen_qsgnode_types.QSGNode(h: fcQQuickRhiItem_virtualbase_updatePaintNode(self.h, param1.h, param2.h))
+  gen_qsgnode_types.QSGNode(h: fcQQuickRhiItem_virtualbase_updatePaintNode(self.h, param1.h, param2.h), owned: false)
 
 proc QQuickRhiItemevent*(self: gen_qquickrhiitem_types.QQuickRhiItem, param1: gen_qcoreevent_types.QEvent): bool =
   fcQQuickRhiItem_virtualbase_event(self.h, param1.h)
@@ -564,16 +561,16 @@ proc QQuickRhiItemreleaseResources*(self: gen_qquickrhiitem_types.QQuickRhiItem)
   fcQQuickRhiItem_virtualbase_releaseResources(self.h)
 
 proc QQuickRhiItemboundingRect*(self: gen_qquickrhiitem_types.QQuickRhiItem): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQQuickRhiItem_virtualbase_boundingRect(self.h))
+  gen_qrect_types.QRectF(h: fcQQuickRhiItem_virtualbase_boundingRect(self.h), owned: true)
 
 proc QQuickRhiItemclipRect*(self: gen_qquickrhiitem_types.QQuickRhiItem): gen_qrect_types.QRectF =
-  gen_qrect_types.QRectF(h: fcQQuickRhiItem_virtualbase_clipRect(self.h))
+  gen_qrect_types.QRectF(h: fcQQuickRhiItem_virtualbase_clipRect(self.h), owned: true)
 
 proc QQuickRhiItemcontains*(self: gen_qquickrhiitem_types.QQuickRhiItem, point: gen_qpoint_types.QPointF): bool =
   fcQQuickRhiItem_virtualbase_contains(self.h, point.h)
 
 proc QQuickRhiIteminputMethodQuery*(self: gen_qquickrhiitem_types.QQuickRhiItem, query: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQQuickRhiItem_virtualbase_inputMethodQuery(self.h, cint(query)))
+  gen_qvariant_types.QVariant(h: fcQQuickRhiItem_virtualbase_inputMethodQuery(self.h, cint(query)), owned: true)
 
 proc QQuickRhiItemitemChange*(self: gen_qquickrhiitem_types.QQuickRhiItem, param1: cint, param2: gen_qquickitem_types.QQuickItemItemChangeData): void =
   fcQQuickRhiItem_virtualbase_itemChange(self.h, cint(param1), param2.h)
@@ -673,7 +670,10 @@ proc fcQQuickRhiItem_vtable_callback_metaObject(self: pointer): pointer {.cdecl.
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
   var virtualReturn = vtbl[].metaObject(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_vtable_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
@@ -701,34 +701,43 @@ proc fcQQuickRhiItem_vtable_callback_textureProvider(self: pointer): pointer {.c
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
   var virtualReturn = vtbl[].textureProvider(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_vtable_callback_createRenderer(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
   var virtualReturn = vtbl[].createRenderer(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_vtable_callback_updatePaintNode(self: pointer, param1: pointer, param2: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qsgnode_types.QSGNode(h: param1)
-  let slotval2 = gen_qquickitem_types.QQuickItemUpdatePaintNodeData(h: param2)
+  let slotval1 = gen_qsgnode_types.QSGNode(h: param1, owned: false)
+  let slotval2 = gen_qquickitem_types.QQuickItemUpdatePaintNodeData(h: param2, owned: false)
   var virtualReturn = vtbl[].updatePaintNode(self, slotval1, slotval2)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_vtable_callback_event(self: pointer, param1: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: param1, owned: false)
   var virtualReturn = vtbl[].event(self, slotval1)
   virtualReturn
 
 proc fcQQuickRhiItem_vtable_callback_geometryChange(self: pointer, newGeometry: pointer, oldGeometry: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qrect_types.QRectF(h: newGeometry)
-  let slotval2 = gen_qrect_types.QRectF(h: oldGeometry)
+  let slotval1 = gen_qrect_types.QRectF(h: newGeometry, owned: false)
+  let slotval2 = gen_qrect_types.QRectF(h: oldGeometry, owned: false)
   vtbl[].geometryChange(self, slotval1, slotval2)
 
 proc fcQQuickRhiItem_vtable_callback_releaseResources(self: pointer): void {.cdecl.} =
@@ -740,18 +749,24 @@ proc fcQQuickRhiItem_vtable_callback_boundingRect(self: pointer): pointer {.cdec
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
   var virtualReturn = vtbl[].boundingRect(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_vtable_callback_clipRect(self: pointer): pointer {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
   var virtualReturn = vtbl[].clipRect(self)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_vtable_callback_contains(self: pointer, point: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qpoint_types.QPointF(h: point)
+  let slotval1 = gen_qpoint_types.QPointF(h: point, owned: false)
   var virtualReturn = vtbl[].contains(self, slotval1)
   virtualReturn
 
@@ -760,13 +775,16 @@ proc fcQQuickRhiItem_vtable_callback_inputMethodQuery(self: pointer, query: cint
   let self = QQuickRhiItem(h: self)
   let slotval1 = cint(query)
   var virtualReturn = vtbl[].inputMethodQuery(self, slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_vtable_callback_itemChange(self: pointer, param1: cint, param2: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
   let slotval1 = cint(param1)
-  let slotval2 = gen_qquickitem_types.QQuickItemItemChangeData(h: param2)
+  let slotval2 = gen_qquickitem_types.QQuickItemItemChangeData(h: param2, owned: false)
   vtbl[].itemChange(self, slotval1, slotval2)
 
 proc fcQQuickRhiItem_vtable_callback_classBegin(self: pointer): void {.cdecl.} =
@@ -782,55 +800,55 @@ proc fcQQuickRhiItem_vtable_callback_componentComplete(self: pointer): void {.cd
 proc fcQQuickRhiItem_vtable_callback_keyPressEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QKeyEvent(h: event)
+  let slotval1 = gen_qevent_types.QKeyEvent(h: event, owned: false)
   vtbl[].keyPressEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_keyReleaseEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QKeyEvent(h: event)
+  let slotval1 = gen_qevent_types.QKeyEvent(h: event, owned: false)
   vtbl[].keyReleaseEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_inputMethodEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QInputMethodEvent(h: param1)
+  let slotval1 = gen_qevent_types.QInputMethodEvent(h: param1, owned: false)
   vtbl[].inputMethodEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_focusInEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QFocusEvent(h: param1)
+  let slotval1 = gen_qevent_types.QFocusEvent(h: param1, owned: false)
   vtbl[].focusInEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_focusOutEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QFocusEvent(h: param1)
+  let slotval1 = gen_qevent_types.QFocusEvent(h: param1, owned: false)
   vtbl[].focusOutEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_mousePressEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QMouseEvent(h: event)
+  let slotval1 = gen_qevent_types.QMouseEvent(h: event, owned: false)
   vtbl[].mousePressEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_mouseMoveEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QMouseEvent(h: event)
+  let slotval1 = gen_qevent_types.QMouseEvent(h: event, owned: false)
   vtbl[].mouseMoveEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_mouseReleaseEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QMouseEvent(h: event)
+  let slotval1 = gen_qevent_types.QMouseEvent(h: event, owned: false)
   vtbl[].mouseReleaseEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_mouseDoubleClickEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QMouseEvent(h: event)
+  let slotval1 = gen_qevent_types.QMouseEvent(h: event, owned: false)
   vtbl[].mouseDoubleClickEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_mouseUngrabEvent(self: pointer): void {.cdecl.} =
@@ -846,62 +864,62 @@ proc fcQQuickRhiItem_vtable_callback_touchUngrabEvent(self: pointer): void {.cde
 proc fcQQuickRhiItem_vtable_callback_wheelEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QWheelEvent(h: event)
+  let slotval1 = gen_qevent_types.QWheelEvent(h: event, owned: false)
   vtbl[].wheelEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_touchEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QTouchEvent(h: event)
+  let slotval1 = gen_qevent_types.QTouchEvent(h: event, owned: false)
   vtbl[].touchEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_hoverEnterEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QHoverEvent(h: event)
+  let slotval1 = gen_qevent_types.QHoverEvent(h: event, owned: false)
   vtbl[].hoverEnterEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_hoverMoveEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QHoverEvent(h: event)
+  let slotval1 = gen_qevent_types.QHoverEvent(h: event, owned: false)
   vtbl[].hoverMoveEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_hoverLeaveEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QHoverEvent(h: event)
+  let slotval1 = gen_qevent_types.QHoverEvent(h: event, owned: false)
   vtbl[].hoverLeaveEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_dragEnterEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QDragEnterEvent(h: param1)
+  let slotval1 = gen_qevent_types.QDragEnterEvent(h: param1, owned: false)
   vtbl[].dragEnterEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_dragMoveEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QDragMoveEvent(h: param1)
+  let slotval1 = gen_qevent_types.QDragMoveEvent(h: param1, owned: false)
   vtbl[].dragMoveEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_dragLeaveEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QDragLeaveEvent(h: param1)
+  let slotval1 = gen_qevent_types.QDragLeaveEvent(h: param1, owned: false)
   vtbl[].dragLeaveEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_dropEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qevent_types.QDropEvent(h: param1)
+  let slotval1 = gen_qevent_types.QDropEvent(h: param1, owned: false)
   vtbl[].dropEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_childMouseEventFilter(self: pointer, param1: pointer, param2: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qquickitem_types.QQuickItem(h: param1)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: param2)
+  let slotval1 = gen_qquickitem_types.QQuickItem(h: param1, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: param2, owned: false)
   var virtualReturn = vtbl[].childMouseEventFilter(self, slotval1, slotval2)
   virtualReturn
 
@@ -913,39 +931,39 @@ proc fcQQuickRhiItem_vtable_callback_updatePolish(self: pointer): void {.cdecl.}
 proc fcQQuickRhiItem_vtable_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = vtbl[].eventFilter(self, slotval1, slotval2)
   virtualReturn
 
 proc fcQQuickRhiItem_vtable_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   vtbl[].timerEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   vtbl[].childEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   vtbl[].customEvent(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].connectNotify(self, slotval1)
 
 proc fcQQuickRhiItem_vtable_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let vtbl = cast[ptr QQuickRhiItemVTable](fcQQuickRhiItem_vdata(self)[])
   let self = QQuickRhiItem(h: self)
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   vtbl[].disconnectNotify(self, slotval1)
 
 type VirtualQQuickRhiItem* {.inheritable.} = ref object of QQuickRhiItem
@@ -1045,7 +1063,10 @@ method disconnectNotify*(self: VirtualQQuickRhiItem, signal: gen_qmetaobject_typ
 proc fcQQuickRhiItem_method_callback_metaObject(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
   var virtualReturn = inst.metaObject()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_method_callback_metacast(self: pointer, param1: cstring): pointer {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
@@ -1069,30 +1090,39 @@ proc fcQQuickRhiItem_method_callback_isTextureProvider(self: pointer): bool {.cd
 proc fcQQuickRhiItem_method_callback_textureProvider(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
   var virtualReturn = inst.textureProvider()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_method_callback_createRenderer(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
   var virtualReturn = inst.createRenderer()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_method_callback_updatePaintNode(self: pointer, param1: pointer, param2: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qsgnode_types.QSGNode(h: param1)
-  let slotval2 = gen_qquickitem_types.QQuickItemUpdatePaintNodeData(h: param2)
+  let slotval1 = gen_qsgnode_types.QSGNode(h: param1, owned: false)
+  let slotval2 = gen_qquickitem_types.QQuickItemUpdatePaintNodeData(h: param2, owned: false)
   var virtualReturn = inst.updatePaintNode(slotval1, slotval2)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_method_callback_event(self: pointer, param1: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: param1)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: param1, owned: false)
   var virtualReturn = inst.event(slotval1)
   virtualReturn
 
 proc fcQQuickRhiItem_method_callback_geometryChange(self: pointer, newGeometry: pointer, oldGeometry: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qrect_types.QRectF(h: newGeometry)
-  let slotval2 = gen_qrect_types.QRectF(h: oldGeometry)
+  let slotval1 = gen_qrect_types.QRectF(h: newGeometry, owned: false)
+  let slotval2 = gen_qrect_types.QRectF(h: oldGeometry, owned: false)
   inst.geometryChange(slotval1, slotval2)
 
 proc fcQQuickRhiItem_method_callback_releaseResources(self: pointer): void {.cdecl.} =
@@ -1102,16 +1132,22 @@ proc fcQQuickRhiItem_method_callback_releaseResources(self: pointer): void {.cde
 proc fcQQuickRhiItem_method_callback_boundingRect(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
   var virtualReturn = inst.boundingRect()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_method_callback_clipRect(self: pointer): pointer {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
   var virtualReturn = inst.clipRect()
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_method_callback_contains(self: pointer, point: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qpoint_types.QPointF(h: point)
+  let slotval1 = gen_qpoint_types.QPointF(h: point, owned: false)
   var virtualReturn = inst.contains(slotval1)
   virtualReturn
 
@@ -1119,12 +1155,15 @@ proc fcQQuickRhiItem_method_callback_inputMethodQuery(self: pointer, query: cint
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
   let slotval1 = cint(query)
   var virtualReturn = inst.inputMethodQuery(slotval1)
-  virtualReturn.h
+  virtualReturn.owned = false # TODO move?
+  let virtualReturn_h = virtualReturn.h
+  virtualReturn.h = nil
+  virtualReturn_h
 
 proc fcQQuickRhiItem_method_callback_itemChange(self: pointer, param1: cint, param2: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
   let slotval1 = cint(param1)
-  let slotval2 = gen_qquickitem_types.QQuickItemItemChangeData(h: param2)
+  let slotval2 = gen_qquickitem_types.QQuickItemItemChangeData(h: param2, owned: false)
   inst.itemChange(slotval1, slotval2)
 
 proc fcQQuickRhiItem_method_callback_classBegin(self: pointer): void {.cdecl.} =
@@ -1137,47 +1176,47 @@ proc fcQQuickRhiItem_method_callback_componentComplete(self: pointer): void {.cd
 
 proc fcQQuickRhiItem_method_callback_keyPressEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QKeyEvent(h: event)
+  let slotval1 = gen_qevent_types.QKeyEvent(h: event, owned: false)
   inst.keyPressEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_keyReleaseEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QKeyEvent(h: event)
+  let slotval1 = gen_qevent_types.QKeyEvent(h: event, owned: false)
   inst.keyReleaseEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_inputMethodEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QInputMethodEvent(h: param1)
+  let slotval1 = gen_qevent_types.QInputMethodEvent(h: param1, owned: false)
   inst.inputMethodEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_focusInEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QFocusEvent(h: param1)
+  let slotval1 = gen_qevent_types.QFocusEvent(h: param1, owned: false)
   inst.focusInEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_focusOutEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QFocusEvent(h: param1)
+  let slotval1 = gen_qevent_types.QFocusEvent(h: param1, owned: false)
   inst.focusOutEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_mousePressEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QMouseEvent(h: event)
+  let slotval1 = gen_qevent_types.QMouseEvent(h: event, owned: false)
   inst.mousePressEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_mouseMoveEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QMouseEvent(h: event)
+  let slotval1 = gen_qevent_types.QMouseEvent(h: event, owned: false)
   inst.mouseMoveEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_mouseReleaseEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QMouseEvent(h: event)
+  let slotval1 = gen_qevent_types.QMouseEvent(h: event, owned: false)
   inst.mouseReleaseEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_mouseDoubleClickEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QMouseEvent(h: event)
+  let slotval1 = gen_qevent_types.QMouseEvent(h: event, owned: false)
   inst.mouseDoubleClickEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_mouseUngrabEvent(self: pointer): void {.cdecl.} =
@@ -1190,53 +1229,53 @@ proc fcQQuickRhiItem_method_callback_touchUngrabEvent(self: pointer): void {.cde
 
 proc fcQQuickRhiItem_method_callback_wheelEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QWheelEvent(h: event)
+  let slotval1 = gen_qevent_types.QWheelEvent(h: event, owned: false)
   inst.wheelEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_touchEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QTouchEvent(h: event)
+  let slotval1 = gen_qevent_types.QTouchEvent(h: event, owned: false)
   inst.touchEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_hoverEnterEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QHoverEvent(h: event)
+  let slotval1 = gen_qevent_types.QHoverEvent(h: event, owned: false)
   inst.hoverEnterEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_hoverMoveEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QHoverEvent(h: event)
+  let slotval1 = gen_qevent_types.QHoverEvent(h: event, owned: false)
   inst.hoverMoveEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_hoverLeaveEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QHoverEvent(h: event)
+  let slotval1 = gen_qevent_types.QHoverEvent(h: event, owned: false)
   inst.hoverLeaveEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_dragEnterEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QDragEnterEvent(h: param1)
+  let slotval1 = gen_qevent_types.QDragEnterEvent(h: param1, owned: false)
   inst.dragEnterEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_dragMoveEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QDragMoveEvent(h: param1)
+  let slotval1 = gen_qevent_types.QDragMoveEvent(h: param1, owned: false)
   inst.dragMoveEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_dragLeaveEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QDragLeaveEvent(h: param1)
+  let slotval1 = gen_qevent_types.QDragLeaveEvent(h: param1, owned: false)
   inst.dragLeaveEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_dropEvent(self: pointer, param1: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qevent_types.QDropEvent(h: param1)
+  let slotval1 = gen_qevent_types.QDropEvent(h: param1, owned: false)
   inst.dropEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_childMouseEventFilter(self: pointer, param1: pointer, param2: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qquickitem_types.QQuickItem(h: param1)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: param2)
+  let slotval1 = gen_qquickitem_types.QQuickItem(h: param1, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: param2, owned: false)
   var virtualReturn = inst.childMouseEventFilter(slotval1, slotval2)
   virtualReturn
 
@@ -1246,34 +1285,34 @@ proc fcQQuickRhiItem_method_callback_updatePolish(self: pointer): void {.cdecl.}
 
 proc fcQQuickRhiItem_method_callback_eventFilter(self: pointer, watched: pointer, event: pointer): bool {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qobject_types.QObject(h: watched)
-  let slotval2 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qobject_types.QObject(h: watched, owned: false)
+  let slotval2 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   var virtualReturn = inst.eventFilter(slotval1, slotval2)
   virtualReturn
 
 proc fcQQuickRhiItem_method_callback_timerEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QTimerEvent(h: event, owned: false)
   inst.timerEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_childEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QChildEvent(h: event, owned: false)
   inst.childEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_customEvent(self: pointer, event: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qcoreevent_types.QEvent(h: event)
+  let slotval1 = gen_qcoreevent_types.QEvent(h: event, owned: false)
   inst.customEvent(slotval1)
 
 proc fcQQuickRhiItem_method_callback_connectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.connectNotify(slotval1)
 
 proc fcQQuickRhiItem_method_callback_disconnectNotify(self: pointer, signal: pointer): void {.cdecl.} =
   let inst = cast[VirtualQQuickRhiItem](fcQQuickRhiItem_vdata(self)[])
-  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal)
+  let slotval1 = gen_qmetaobject_types.QMetaMethod(h: signal, owned: false)
   inst.disconnectNotify(slotval1)
 
 
@@ -1299,7 +1338,7 @@ proc setImplicitSize*(self: gen_qquickrhiitem_types.QQuickRhiItem, param1: float
   fcQQuickRhiItem_protectedbase_setImplicitSize(self.h, param1, param2)
 
 proc sender*(self: gen_qquickrhiitem_types.QQuickRhiItem): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQQuickRhiItem_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQQuickRhiItem_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qquickrhiitem_types.QQuickRhiItem): cint =
   fcQQuickRhiItem_protectedbase_senderSignalIndex(self.h)
@@ -1407,7 +1446,7 @@ proc create*(T: type gen_qquickrhiitem_types.QQuickRhiItem,
     vtbl[].vtbl.connectNotify = fcQQuickRhiItem_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQQuickRhiItem_vtable_callback_disconnectNotify
-  let tmp = gen_qquickrhiitem_types.QQuickRhiItem(h: fcQQuickRhiItem_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))))
+  let tmp = gen_qquickrhiitem_types.QQuickRhiItem(h: fcQQuickRhiItem_new(addr(vtbl[].vtbl), csize_t(sizeof(pointer))), owned: true)
   fcQQuickRhiItem_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 proc create*(T: type gen_qquickrhiitem_types.QQuickRhiItem,
@@ -1508,13 +1547,14 @@ proc create*(T: type gen_qquickrhiitem_types.QQuickRhiItem,
     vtbl[].vtbl.connectNotify = fcQQuickRhiItem_vtable_callback_connectNotify
   if not isNil(vtbl[].disconnectNotify):
     vtbl[].vtbl.disconnectNotify = fcQQuickRhiItem_vtable_callback_disconnectNotify
-  let tmp = gen_qquickrhiitem_types.QQuickRhiItem(h: fcQQuickRhiItem_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h))
+  let tmp = gen_qquickrhiitem_types.QQuickRhiItem(h: fcQQuickRhiItem_new2(addr(vtbl[].vtbl), csize_t(sizeof(pointer)), parent.h), owned: true)
   fcQQuickRhiItem_vdata(tmp.h)[] = addr(vtbl[])
   tmp
 const cQQuickRhiItem_mvtbl = cQQuickRhiItemVTable(
   destructor: proc(self: pointer) {.cdecl.} =
     let inst = cast[ptr typeof(VirtualQQuickRhiItem()[])](self.fcQQuickRhiItem_vdata()[])
-    inst[].h = nil,
+    inst[].h = nil
+    inst[].owned = false,
 
   metaObject: fcQQuickRhiItem_method_callback_metaObject,
   metacast: fcQQuickRhiItem_method_callback_metacast,
@@ -1579,5 +1619,3 @@ proc create*(T: type gen_qquickrhiitem_types.QQuickRhiItem,
 
 proc staticMetaObject*(_: type gen_qquickrhiitem_types.QQuickRhiItem): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQQuickRhiItem_staticMetaObject())
-proc delete*(self: gen_qquickrhiitem_types.QQuickRhiItem) =
-  fcQQuickRhiItem_delete(self.h)

@@ -53,7 +53,6 @@ proc fcQColorTransform_mapRgba64(self: pointer, rgba64: pointer): pointer {.impo
 proc fcQColorTransform_mapColor(self: pointer, color: pointer): pointer {.importc: "QColorTransform_map_color".}
 proc fcQColorTransform_new(): ptr cQColorTransform {.importc: "QColorTransform_new".}
 proc fcQColorTransform_new2(fromVal: pointer): ptr cQColorTransform {.importc: "QColorTransform_new_from".}
-proc fcQColorTransform_delete(self: pointer) {.importc: "QColorTransform_delete".}
 
 proc operatorAssign*(self: gen_qcolortransform_types.QColorTransform, fromVal: gen_qcolortransform_types.QColorTransform): void =
   fcQColorTransform_operatorAssign(self.h, fromVal.h)
@@ -68,17 +67,15 @@ proc map*(self: gen_qcolortransform_types.QColorTransform, argb: cuint): cuint =
   fcQColorTransform_mapArgb(self.h, argb)
 
 proc map*(self: gen_qcolortransform_types.QColorTransform, rgba64: gen_qrgba64_types.QRgba64): gen_qrgba64_types.QRgba64 =
-  gen_qrgba64_types.QRgba64(h: fcQColorTransform_mapRgba64(self.h, rgba64.h))
+  gen_qrgba64_types.QRgba64(h: fcQColorTransform_mapRgba64(self.h, rgba64.h), owned: true)
 
 proc map*(self: gen_qcolortransform_types.QColorTransform, color: gen_qcolor_types.QColor): gen_qcolor_types.QColor =
-  gen_qcolor_types.QColor(h: fcQColorTransform_mapColor(self.h, color.h))
+  gen_qcolor_types.QColor(h: fcQColorTransform_mapColor(self.h, color.h), owned: true)
 
 proc create*(T: type gen_qcolortransform_types.QColorTransform): gen_qcolortransform_types.QColorTransform =
-  let tmp = gen_qcolortransform_types.QColorTransform(h: fcQColorTransform_new())
+  let tmp = gen_qcolortransform_types.QColorTransform(h: fcQColorTransform_new(), owned: true)
   tmp
 proc create*(T: type gen_qcolortransform_types.QColorTransform,
     fromVal: gen_qcolortransform_types.QColorTransform): gen_qcolortransform_types.QColorTransform =
-  let tmp = gen_qcolortransform_types.QColorTransform(h: fcQColorTransform_new2(fromVal.h))
+  let tmp = gen_qcolortransform_types.QColorTransform(h: fcQColorTransform_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qcolortransform_types.QColorTransform) =
-  fcQColorTransform_delete(self.h)

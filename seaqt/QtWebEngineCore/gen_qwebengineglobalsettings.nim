@@ -50,7 +50,6 @@ proc fcQWebEngineGlobalSettingsDnsMode_setSecureMode(self: pointer, secureMode: 
 proc fcQWebEngineGlobalSettingsDnsMode_serverTemplates(self: pointer): struct_seaqt_array {.importc: "QWebEngineGlobalSettings__DnsMode_serverTemplates".}
 proc fcQWebEngineGlobalSettingsDnsMode_setServerTemplates(self: pointer, serverTemplates: struct_seaqt_array): void {.importc: "QWebEngineGlobalSettings__DnsMode_setServerTemplates".}
 proc fcQWebEngineGlobalSettingsDnsMode_new(): ptr cQWebEngineGlobalSettingsDnsMode {.importc: "QWebEngineGlobalSettings__DnsMode_new".}
-proc fcQWebEngineGlobalSettingsDnsMode_delete(self: pointer) {.importc: "QWebEngineGlobalSettings__DnsMode_delete".}
 
 proc secureMode*(self: gen_qwebengineglobalsettings_types.QWebEngineGlobalSettingsDnsMode): cint =
   cint(fcQWebEngineGlobalSettingsDnsMode_secureMode(self.h))
@@ -78,7 +77,5 @@ proc setServerTemplates*(self: gen_qwebengineglobalsettings_types.QWebEngineGlob
   fcQWebEngineGlobalSettingsDnsMode_setServerTemplates(self.h, struct_seaqt_array(len: csize_t(len(serverTemplates)), data: if len(serverTemplates) == 0: nil else: addr(serverTemplates_CArray[0])))
 
 proc create*(T: type gen_qwebengineglobalsettings_types.QWebEngineGlobalSettingsDnsMode): gen_qwebengineglobalsettings_types.QWebEngineGlobalSettingsDnsMode =
-  let tmp = gen_qwebengineglobalsettings_types.QWebEngineGlobalSettingsDnsMode(h: fcQWebEngineGlobalSettingsDnsMode_new())
+  let tmp = gen_qwebengineglobalsettings_types.QWebEngineGlobalSettingsDnsMode(h: fcQWebEngineGlobalSettingsDnsMode_new(), owned: true)
   tmp
-proc delete*(self: gen_qwebengineglobalsettings_types.QWebEngineGlobalSettingsDnsMode) =
-  fcQWebEngineGlobalSettingsDnsMode_delete(self.h)

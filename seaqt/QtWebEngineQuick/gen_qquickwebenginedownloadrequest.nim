@@ -68,10 +68,9 @@ proc fcQQuickWebEngineDownloadRequest_protectedbase_senderSignalIndex(self: poin
 proc fcQQuickWebEngineDownloadRequest_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QQuickWebEngineDownloadRequest_protectedbase_receivers".}
 proc fcQQuickWebEngineDownloadRequest_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QQuickWebEngineDownloadRequest_protectedbase_isSignalConnected".}
 proc fcQQuickWebEngineDownloadRequest_staticMetaObject(): pointer {.importc: "QQuickWebEngineDownloadRequest_staticMetaObject".}
-proc fcQQuickWebEngineDownloadRequest_delete(self: pointer) {.importc: "QQuickWebEngineDownloadRequest_delete".}
 
 proc metaObject*(self: gen_qquickwebenginedownloadrequest_types.QQuickWebEngineDownloadRequest): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQQuickWebEngineDownloadRequest_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQQuickWebEngineDownloadRequest_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qquickwebenginedownloadrequest_types.QQuickWebEngineDownloadRequest, param1: cstring): pointer =
   fcQQuickWebEngineDownloadRequest_metacast(self.h, param1)
@@ -101,7 +100,7 @@ proc tr*(_: type gen_qquickwebenginedownloadrequest_types.QQuickWebEngineDownloa
   vx_ret
 
 proc sender*(self: gen_qquickwebenginedownloadrequest_types.QQuickWebEngineDownloadRequest): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQQuickWebEngineDownloadRequest_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQQuickWebEngineDownloadRequest_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qquickwebenginedownloadrequest_types.QQuickWebEngineDownloadRequest): cint =
   fcQQuickWebEngineDownloadRequest_protectedbase_senderSignalIndex(self.h)
@@ -114,5 +113,3 @@ proc isSignalConnected*(self: gen_qquickwebenginedownloadrequest_types.QQuickWeb
 
 proc staticMetaObject*(_: type gen_qquickwebenginedownloadrequest_types.QQuickWebEngineDownloadRequest): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQQuickWebEngineDownloadRequest_staticMetaObject())
-proc delete*(self: gen_qquickwebenginedownloadrequest_types.QQuickWebEngineDownloadRequest) =
-  fcQQuickWebEngineDownloadRequest_delete(self.h)

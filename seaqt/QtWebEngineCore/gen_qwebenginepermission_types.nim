@@ -1,4 +1,4 @@
-type QWebEnginePermission* {.inheritable, pure.} = object
+type QWebEnginePermission* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

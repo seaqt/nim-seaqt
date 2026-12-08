@@ -64,53 +64,47 @@ proc fcQFormDataPartBuilder_setBodyDeviceBodyFileName(self: pointer, body: point
 proc fcQFormDataPartBuilder_setBodyDeviceBodyFileNameMimeType(self: pointer, body: pointer, fileName: struct_seaqt_string, mimeType: struct_seaqt_string): pointer {.importc: "QFormDataPartBuilder_setBodyDevice_body_fileName_mimeType".}
 proc fcQFormDataPartBuilder_new(): ptr cQFormDataPartBuilder {.importc: "QFormDataPartBuilder_new".}
 proc fcQFormDataPartBuilder_new2(fromVal: pointer): ptr cQFormDataPartBuilder {.importc: "QFormDataPartBuilder_new_from".}
-proc fcQFormDataPartBuilder_delete(self: pointer) {.importc: "QFormDataPartBuilder_delete".}
 proc fcQFormDataBuilder_swap(self: pointer, other: pointer): void {.importc: "QFormDataBuilder_swap".}
 proc fcQFormDataBuilder_part(self: pointer, name: struct_seaqt_string): pointer {.importc: "QFormDataBuilder_part".}
 proc fcQFormDataBuilder_new(): ptr cQFormDataBuilder {.importc: "QFormDataBuilder_new".}
-proc fcQFormDataBuilder_delete(self: pointer) {.importc: "QFormDataBuilder_delete".}
 
 proc swap*(self: gen_qformdatabuilder_types.QFormDataPartBuilder, other: gen_qformdatabuilder_types.QFormDataPartBuilder): void =
   fcQFormDataPartBuilder_swap(self.h, other.h)
 
 proc setBody*(self: gen_qformdatabuilder_types.QFormDataPartBuilder, data: openArray[byte]): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyData(self.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))))
+  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyData(self.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data)))), owned: true)
 
 proc setBodyDevice*(self: gen_qformdatabuilder_types.QFormDataPartBuilder, body: gen_qiodevice_types.QIODevice): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDeviceBody(self.h, body.h))
+  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDeviceBody(self.h, body.h), owned: true)
 
 proc setHeaders*(self: gen_qformdatabuilder_types.QFormDataPartBuilder, headers: gen_qhttpheaders_types.QHttpHeaders): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setHeaders(self.h, headers.h))
+  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setHeaders(self.h, headers.h), owned: true)
 
 proc setBody*(self: gen_qformdatabuilder_types.QFormDataPartBuilder, data: openArray[byte], fileName: openArray[char]): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDataFileName(self.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))), struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName)))))
+  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDataFileName(self.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))), struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName)))), owned: true)
 
 proc setBody*(self: gen_qformdatabuilder_types.QFormDataPartBuilder, data: openArray[byte], fileName: openArray[char], mimeType: openArray[char]): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDataFileNameMimeType(self.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))), struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName))), struct_seaqt_string(data: if len(mimeType) > 0: addr mimeType[0] else: nil, len: csize_t(len(mimeType)))))
+  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDataFileNameMimeType(self.h, struct_seaqt_string(data: if len(data) > 0: addr data[0] else: nil, len: csize_t(len(data))), struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName))), struct_seaqt_string(data: if len(mimeType) > 0: addr mimeType[0] else: nil, len: csize_t(len(mimeType)))), owned: true)
 
 proc setBodyDevice*(self: gen_qformdatabuilder_types.QFormDataPartBuilder, body: gen_qiodevice_types.QIODevice, fileName: openArray[char]): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDeviceBodyFileName(self.h, body.h, struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName)))))
+  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDeviceBodyFileName(self.h, body.h, struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName)))), owned: true)
 
 proc setBodyDevice*(self: gen_qformdatabuilder_types.QFormDataPartBuilder, body: gen_qiodevice_types.QIODevice, fileName: openArray[char], mimeType: openArray[char]): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDeviceBodyFileNameMimeType(self.h, body.h, struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName))), struct_seaqt_string(data: if len(mimeType) > 0: addr mimeType[0] else: nil, len: csize_t(len(mimeType)))))
+  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_setBodyDeviceBodyFileNameMimeType(self.h, body.h, struct_seaqt_string(data: if len(fileName) > 0: addr fileName[0] else: nil, len: csize_t(len(fileName))), struct_seaqt_string(data: if len(mimeType) > 0: addr mimeType[0] else: nil, len: csize_t(len(mimeType)))), owned: true)
 
 proc create*(T: type gen_qformdatabuilder_types.QFormDataPartBuilder): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  let tmp = gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_new())
+  let tmp = gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_new(), owned: true)
   tmp
 proc create*(T: type gen_qformdatabuilder_types.QFormDataPartBuilder,
     fromVal: gen_qformdatabuilder_types.QFormDataPartBuilder): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  let tmp = gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_new2(fromVal.h))
+  let tmp = gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataPartBuilder_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qformdatabuilder_types.QFormDataPartBuilder) =
-  fcQFormDataPartBuilder_delete(self.h)
 proc swap*(self: gen_qformdatabuilder_types.QFormDataBuilder, other: gen_qformdatabuilder_types.QFormDataBuilder): void =
   fcQFormDataBuilder_swap(self.h, other.h)
 
 proc part*(self: gen_qformdatabuilder_types.QFormDataBuilder, name: openArray[char]): gen_qformdatabuilder_types.QFormDataPartBuilder =
-  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataBuilder_part(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))))
+  gen_qformdatabuilder_types.QFormDataPartBuilder(h: fcQFormDataBuilder_part(self.h, struct_seaqt_string(data: if len(name) > 0: addr name[0] else: nil, len: csize_t(len(name)))), owned: true)
 
 proc create*(T: type gen_qformdatabuilder_types.QFormDataBuilder): gen_qformdatabuilder_types.QFormDataBuilder =
-  let tmp = gen_qformdatabuilder_types.QFormDataBuilder(h: fcQFormDataBuilder_new())
+  let tmp = gen_qformdatabuilder_types.QFormDataBuilder(h: fcQFormDataBuilder_new(), owned: true)
   tmp
-proc delete*(self: gen_qformdatabuilder_types.QFormDataBuilder) =
-  fcQFormDataBuilder_delete(self.h)

@@ -1,4 +1,4 @@
-type QJSListIndexClamp* {.inheritable, pure.} = object
+type QJSListIndexClamp* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink QJSListIndexClamp) =
   wasMoved(self)
   fcQJSListIndexClamp_delete(h)
 
-type QJSListForInIterator* {.inheritable, pure.} = object
+type QJSListForInIterator* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -42,7 +42,7 @@ proc delete*(self: sink QJSListForInIterator) =
   wasMoved(self)
   fcQJSListForInIterator_delete(h)
 
-type QJSListForOfIterator* {.inheritable, pure.} = object
+type QJSListForOfIterator* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

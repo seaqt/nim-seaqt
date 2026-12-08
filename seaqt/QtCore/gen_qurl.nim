@@ -171,7 +171,6 @@ proc fcQUrl_new(): ptr cQUrl {.importc: "QUrl_new".}
 proc fcQUrl_new2(fromVal: pointer): ptr cQUrl {.importc: "QUrl_new_from".}
 proc fcQUrl_new3(url: struct_seaqt_string): ptr cQUrl {.importc: "QUrl_new_url".}
 proc fcQUrl_new4(url: struct_seaqt_string, mode: cint): ptr cQUrl {.importc: "QUrl_new_url_mode".}
-proc fcQUrl_delete(self: pointer) {.importc: "QUrl_delete".}
 
 proc operatorAssign*(self: gen_qurl_types.QUrl, fromVal: gen_qurl_types.QUrl): void =
   fcQUrl_operatorAssignFrom(self.h, fromVal.h)
@@ -210,10 +209,10 @@ proc toEncoded*(self: gen_qurl_types.QUrl): seq[byte] =
   vx_ret
 
 proc fromEncoded*(_: type gen_qurl_types.QUrl, input: openArray[byte]): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQUrl_fromEncodedInput(struct_seaqt_string(data: if len(input) > 0: addr input[0] else: nil, len: csize_t(len(input)))))
+  gen_qurl_types.QUrl(h: fcQUrl_fromEncodedInput(struct_seaqt_string(data: if len(input) > 0: addr input[0] else: nil, len: csize_t(len(input)))), owned: true)
 
 proc fromUserInput*(_: type gen_qurl_types.QUrl, userInput: openArray[char]): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQUrl_fromUserInputUserInput(struct_seaqt_string(data: if len(userInput) > 0: addr userInput[0] else: nil, len: csize_t(len(userInput)))))
+  gen_qurl_types.QUrl(h: fcQUrl_fromUserInputUserInput(struct_seaqt_string(data: if len(userInput) > 0: addr userInput[0] else: nil, len: csize_t(len(userInput)))), owned: true)
 
 proc isValid*(self: gen_qurl_types.QUrl): bool =
   fcQUrl_isValid(self.h)
@@ -333,7 +332,7 @@ proc setFragment*(self: gen_qurl_types.QUrl, fragment: openArray[char]): void =
   fcQUrl_setFragmentFragment(self.h, struct_seaqt_string(data: if len(fragment) > 0: addr fragment[0] else: nil, len: csize_t(len(fragment))))
 
 proc resolved*(self: gen_qurl_types.QUrl, relative: gen_qurl_types.QUrl): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQUrl_resolved(self.h, relative.h))
+  gen_qurl_types.QUrl(h: fcQUrl_resolved(self.h, relative.h), owned: true)
 
 proc isRelative*(self: gen_qurl_types.QUrl): bool =
   fcQUrl_isRelative(self.h)
@@ -345,7 +344,7 @@ proc isLocalFile*(self: gen_qurl_types.QUrl): bool =
   fcQUrl_isLocalFile(self.h)
 
 proc fromLocalFile*(_: type gen_qurl_types.QUrl, localfile: openArray[char]): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQUrl_fromLocalFile(struct_seaqt_string(data: if len(localfile) > 0: addr localfile[0] else: nil, len: csize_t(len(localfile)))))
+  gen_qurl_types.QUrl(h: fcQUrl_fromLocalFile(struct_seaqt_string(data: if len(localfile) > 0: addr localfile[0] else: nil, len: csize_t(len(localfile)))), owned: true)
 
 proc toLocalFile*(self: gen_qurl_types.QUrl): string =
   let v_ms = fcQUrl_toLocalFile(self.h)
@@ -420,7 +419,7 @@ proc fromStringList*(_: type gen_qurl_types.QUrl, uris: openArray[string]): seq[
   var vx_ret = newSeq[gen_qurl_types.QUrl](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qurl_types.QUrl(h: v_outCast[i])
+    vx_ret[i] = gen_qurl_types.QUrl(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -435,13 +434,13 @@ proc setUrl*(self: gen_qurl_types.QUrl, url: openArray[char], mode: cint): void 
   fcQUrl_setUrlUrlMode(self.h, struct_seaqt_string(data: if len(url) > 0: addr url[0] else: nil, len: csize_t(len(url))), cint(mode))
 
 proc fromEncoded*(_: type gen_qurl_types.QUrl, input: openArray[byte], mode: cint): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQUrl_fromEncodedInputMode(struct_seaqt_string(data: if len(input) > 0: addr input[0] else: nil, len: csize_t(len(input))), cint(mode)))
+  gen_qurl_types.QUrl(h: fcQUrl_fromEncodedInputMode(struct_seaqt_string(data: if len(input) > 0: addr input[0] else: nil, len: csize_t(len(input))), cint(mode)), owned: true)
 
 proc fromUserInput*(_: type gen_qurl_types.QUrl, userInput: openArray[char], workingDirectory: openArray[char]): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQUrl_fromUserInputUserInputWorkingDirectory(struct_seaqt_string(data: if len(userInput) > 0: addr userInput[0] else: nil, len: csize_t(len(userInput))), struct_seaqt_string(data: if len(workingDirectory) > 0: addr workingDirectory[0] else: nil, len: csize_t(len(workingDirectory)))))
+  gen_qurl_types.QUrl(h: fcQUrl_fromUserInputUserInputWorkingDirectory(struct_seaqt_string(data: if len(userInput) > 0: addr userInput[0] else: nil, len: csize_t(len(userInput))), struct_seaqt_string(data: if len(workingDirectory) > 0: addr workingDirectory[0] else: nil, len: csize_t(len(workingDirectory)))), owned: true)
 
 proc fromUserInput*(_: type gen_qurl_types.QUrl, userInput: openArray[char], workingDirectory: openArray[char], options: cint): gen_qurl_types.QUrl =
-  gen_qurl_types.QUrl(h: fcQUrl_fromUserInputUserInputWorkingDirectoryOptions(struct_seaqt_string(data: if len(userInput) > 0: addr userInput[0] else: nil, len: csize_t(len(userInput))), struct_seaqt_string(data: if len(workingDirectory) > 0: addr workingDirectory[0] else: nil, len: csize_t(len(workingDirectory))), cint(options)))
+  gen_qurl_types.QUrl(h: fcQUrl_fromUserInputUserInputWorkingDirectoryOptions(struct_seaqt_string(data: if len(userInput) > 0: addr userInput[0] else: nil, len: csize_t(len(userInput))), struct_seaqt_string(data: if len(workingDirectory) > 0: addr workingDirectory[0] else: nil, len: csize_t(len(workingDirectory))), cint(options)), owned: true)
 
 proc setAuthority*(self: gen_qurl_types.QUrl, authority: openArray[char], mode: cint): void =
   fcQUrl_setAuthorityAuthorityMode(self.h, struct_seaqt_string(data: if len(authority) > 0: addr authority[0] else: nil, len: csize_t(len(authority))), cint(mode))
@@ -557,24 +556,22 @@ proc fromStringList*(_: type gen_qurl_types.QUrl, uris: openArray[string], mode:
   var vx_ret = newSeq[gen_qurl_types.QUrl](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qurl_types.QUrl(h: v_outCast[i])
+    vx_ret[i] = gen_qurl_types.QUrl(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
 proc create*(T: type gen_qurl_types.QUrl): gen_qurl_types.QUrl =
-  let tmp = gen_qurl_types.QUrl(h: fcQUrl_new())
+  let tmp = gen_qurl_types.QUrl(h: fcQUrl_new(), owned: true)
   tmp
 proc create*(T: type gen_qurl_types.QUrl,
     fromVal: gen_qurl_types.QUrl): gen_qurl_types.QUrl =
-  let tmp = gen_qurl_types.QUrl(h: fcQUrl_new2(fromVal.h))
+  let tmp = gen_qurl_types.QUrl(h: fcQUrl_new2(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qurl_types.QUrl,
     url: openArray[char]): gen_qurl_types.QUrl =
-  let tmp = gen_qurl_types.QUrl(h: fcQUrl_new3(struct_seaqt_string(data: if len(url) > 0: addr url[0] else: nil, len: csize_t(len(url)))))
+  let tmp = gen_qurl_types.QUrl(h: fcQUrl_new3(struct_seaqt_string(data: if len(url) > 0: addr url[0] else: nil, len: csize_t(len(url)))), owned: true)
   tmp
 proc create*(T: type gen_qurl_types.QUrl,
     url: openArray[char], mode: cint): gen_qurl_types.QUrl =
-  let tmp = gen_qurl_types.QUrl(h: fcQUrl_new4(struct_seaqt_string(data: if len(url) > 0: addr url[0] else: nil, len: csize_t(len(url))), cint(mode)))
+  let tmp = gen_qurl_types.QUrl(h: fcQUrl_new4(struct_seaqt_string(data: if len(url) > 0: addr url[0] else: nil, len: csize_t(len(url))), cint(mode)), owned: true)
   tmp
-proc delete*(self: gen_qurl_types.QUrl) =
-  fcQUrl_delete(self.h)

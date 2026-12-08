@@ -72,10 +72,9 @@ proc fcQRemoteObjectDynamicReplica_protectedbase_sender(self: pointer): pointer 
 proc fcQRemoteObjectDynamicReplica_protectedbase_senderSignalIndex(self: pointer): cint {.importc: "QRemoteObjectDynamicReplica_protectedbase_senderSignalIndex".}
 proc fcQRemoteObjectDynamicReplica_protectedbase_receivers(self: pointer, signal: cstring): cint {.importc: "QRemoteObjectDynamicReplica_protectedbase_receivers".}
 proc fcQRemoteObjectDynamicReplica_protectedbase_isSignalConnected(self: pointer, signal: pointer): bool {.importc: "QRemoteObjectDynamicReplica_protectedbase_isSignalConnected".}
-proc fcQRemoteObjectDynamicReplica_delete(self: pointer) {.importc: "QRemoteObjectDynamicReplica_delete".}
 
 proc metaObject*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica): gen_qobjectdefs_types.QMetaObject =
-  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectDynamicReplica_metaObject(self.h))
+  gen_qobjectdefs_types.QMetaObject(h: fcQRemoteObjectDynamicReplica_metaObject(self.h), owned: false)
 
 proc metacast*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica, name: cstring): pointer =
   fcQRemoteObjectDynamicReplica_metacast(self.h, name)
@@ -95,13 +94,13 @@ proc sendWithReply*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDyn
   for i in 0..<len(args):
     args_CArray[i] = args[i].h
 
-  gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectDynamicReplica_protectedbase_sendWithReply(self.h, cint(call), index, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))))
+  gen_qremoteobjectpendingcall_types.QRemoteObjectPendingCall(h: fcQRemoteObjectDynamicReplica_protectedbase_sendWithReply(self.h, cint(call), index, struct_seaqt_array(len: csize_t(len(args)), data: if len(args) == 0: nil else: addr(args_CArray[0]))), owned: true)
 
 proc setChild*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica, i: cint, param2: gen_qvariant_types.QVariant): void =
   fcQRemoteObjectDynamicReplica_protectedbase_setChild(self.h, i, param2.h)
 
 proc propAsVariant*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica, i: cint): gen_qvariant_types.QVariant =
-  gen_qvariant_types.QVariant(h: fcQRemoteObjectDynamicReplica_protectedbase_propAsVariant(self.h, i))
+  gen_qvariant_types.QVariant(h: fcQRemoteObjectDynamicReplica_protectedbase_propAsVariant(self.h, i), owned: true)
 
 proc persistProperties*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica, repName: openArray[char], repSig: openArray[byte], props: openArray[gen_qvariant_types.QVariant]): void =
   var props_CArray = newSeq[pointer](len(props))
@@ -115,7 +114,7 @@ proc retrieveProperties*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObje
   var vx_ret = newSeq[gen_qvariant_types.QVariant](int(v_ma.len))
   let v_outCast = cast[ptr UncheckedArray[pointer]](v_ma.data)
   for i in 0 ..< v_ma.len:
-    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i])
+    vx_ret[i] = gen_qvariant_types.QVariant(h: v_outCast[i], owned: true)
   c_free(v_ma.data)
   vx_ret
 
@@ -123,7 +122,7 @@ proc initializeNode*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDy
   fcQRemoteObjectDynamicReplica_protectedbase_initializeNode_node(self.h, node.h)
 
 proc sender*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica): gen_qobject_types.QObject =
-  gen_qobject_types.QObject(h: fcQRemoteObjectDynamicReplica_protectedbase_sender(self.h))
+  gen_qobject_types.QObject(h: fcQRemoteObjectDynamicReplica_protectedbase_sender(self.h), owned: false)
 
 proc senderSignalIndex*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica): cint =
   fcQRemoteObjectDynamicReplica_protectedbase_senderSignalIndex(self.h)
@@ -134,5 +133,3 @@ proc receivers*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamic
 proc isSignalConnected*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica, signal: gen_qmetaobject_types.QMetaMethod): bool =
   fcQRemoteObjectDynamicReplica_protectedbase_isSignalConnected(self.h, signal.h)
 
-proc delete*(self: gen_qremoteobjectdynamicreplica_types.QRemoteObjectDynamicReplica) =
-  fcQRemoteObjectDynamicReplica_delete(self.h)

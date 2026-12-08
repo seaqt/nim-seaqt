@@ -66,7 +66,6 @@ type cQHostAddress*{.exportc: "QHostAddress", incompleteStruct.} = object
 proc fcQIPv6Address_operatorSubscript(self: pointer, index: cint): uint8 {.importc: "QIPv6Address_operatorSubscript".}
 proc fcQIPv6Address_new(): ptr cQIPv6Address {.importc: "QIPv6Address_new".}
 proc fcQIPv6Address_new2(fromVal: pointer): ptr cQIPv6Address {.importc: "QIPv6Address_new_from".}
-proc fcQIPv6Address_delete(self: pointer) {.importc: "QIPv6Address_delete".}
 proc fcQHostAddress_operatorAssignFrom(self: pointer, fromVal: pointer): void {.importc: "QHostAddress_operatorAssign_from".}
 proc fcQHostAddress_operatorAssignAddress(self: pointer, address: cint): void {.importc: "QHostAddress_operatorAssign_address".}
 proc fcQHostAddress_swap(self: pointer, other: pointer): void {.importc: "QHostAddress_swap".}
@@ -109,20 +108,17 @@ proc fcQHostAddress_new5(address: struct_seaqt_string): ptr cQHostAddress {.impo
 proc fcQHostAddress_new6(fromVal: pointer): ptr cQHostAddress {.importc: "QHostAddress_new_QHostAddress".}
 proc fcQHostAddress_new7(address: cint): ptr cQHostAddress {.importc: "QHostAddress_new_QHostAddress_SpecialAddress".}
 proc fcQHostAddress_staticMetaObject(): pointer {.importc: "QHostAddress_staticMetaObject".}
-proc fcQHostAddress_delete(self: pointer) {.importc: "QHostAddress_delete".}
 
 proc operatorSubscript*(self: gen_qhostaddress_types.QIPv6Address, index: cint): uint8 =
   fcQIPv6Address_operatorSubscript(self.h, index)
 
 proc create*(T: type gen_qhostaddress_types.QIPv6Address): gen_qhostaddress_types.QIPv6Address =
-  let tmp = gen_qhostaddress_types.QIPv6Address(h: fcQIPv6Address_new())
+  let tmp = gen_qhostaddress_types.QIPv6Address(h: fcQIPv6Address_new(), owned: true)
   tmp
 proc create*(T: type gen_qhostaddress_types.QIPv6Address,
     fromVal: gen_qhostaddress_types.QIPv6Address): gen_qhostaddress_types.QIPv6Address =
-  let tmp = gen_qhostaddress_types.QIPv6Address(h: fcQIPv6Address_new2(fromVal.h))
+  let tmp = gen_qhostaddress_types.QIPv6Address(h: fcQIPv6Address_new2(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qhostaddress_types.QIPv6Address) =
-  fcQIPv6Address_delete(self.h)
 proc operatorAssign*(self: gen_qhostaddress_types.QHostAddress, fromVal: gen_qhostaddress_types.QHostAddress): void =
   fcQHostAddress_operatorAssignFrom(self.h, fromVal.h)
 
@@ -154,7 +150,7 @@ proc toIPv4Address*(self: gen_qhostaddress_types.QHostAddress): cuint =
   fcQHostAddress_toIPv4Address(self.h)
 
 proc toIPv6Address*(self: gen_qhostaddress_types.QHostAddress): gen_qhostaddress_types.QIPv6Address =
-  gen_qhostaddress_types.QIPv6Address(h: fcQHostAddress_toIPv6Address(self.h))
+  gen_qhostaddress_types.QIPv6Address(h: fcQHostAddress_toIPv6Address(self.h), owned: true)
 
 proc toString*(self: gen_qhostaddress_types.QHostAddress): string =
   let v_ms = fcQHostAddress_toString(self.h)
@@ -230,7 +226,7 @@ proc parseSubnet*(_: type gen_qhostaddress_types.QHostAddress, subnet: openArray
   var v_mm = fcQHostAddress_parseSubnet(struct_seaqt_string(data: if len(subnet) > 0: addr subnet[0] else: nil, len: csize_t(len(subnet))))
   var v_First_CArray = cast[ptr UncheckedArray[pointer]](v_mm.keys)
   var v_Second_CArray = cast[ptr UncheckedArray[cint]](v_mm.values)
-  var v_entry_First = gen_qhostaddress_types.QHostAddress(h: v_First_CArray[0])
+  var v_entry_First = gen_qhostaddress_types.QHostAddress(h: v_First_CArray[0], owned: true)
 
   var v_entry_Second = v_Second_CArray[0]
 
@@ -245,33 +241,31 @@ proc isEqual*(self: gen_qhostaddress_types.QHostAddress, address: gen_qhostaddre
   fcQHostAddress_isEqualAddressMode(self.h, address.h, cint(mode))
 
 proc create*(T: type gen_qhostaddress_types.QHostAddress): gen_qhostaddress_types.QHostAddress =
-  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new())
+  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new(), owned: true)
   tmp
 proc create*(T: type gen_qhostaddress_types.QHostAddress,
     ip4Addr: cuint): gen_qhostaddress_types.QHostAddress =
-  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new2(ip4Addr))
+  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new2(ip4Addr), owned: true)
   tmp
 proc create*(T: type gen_qhostaddress_types.QHostAddress,
     ip6Addr: ptr uint8): gen_qhostaddress_types.QHostAddress =
-  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new3(ip6Addr))
+  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new3(ip6Addr), owned: true)
   tmp
 proc create*(T: type gen_qhostaddress_types.QHostAddress,
     ip6Addr: gen_qhostaddress_types.QIPv6Address): gen_qhostaddress_types.QHostAddress =
-  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new4(ip6Addr.h))
+  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new4(ip6Addr.h), owned: true)
   tmp
 proc create*(T: type gen_qhostaddress_types.QHostAddress,
     address: openArray[char]): gen_qhostaddress_types.QHostAddress =
-  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new5(struct_seaqt_string(data: if len(address) > 0: addr address[0] else: nil, len: csize_t(len(address)))))
+  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new5(struct_seaqt_string(data: if len(address) > 0: addr address[0] else: nil, len: csize_t(len(address)))), owned: true)
   tmp
 proc create*(T: type gen_qhostaddress_types.QHostAddress,
     fromVal: gen_qhostaddress_types.QHostAddress): gen_qhostaddress_types.QHostAddress =
-  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new6(fromVal.h))
+  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new6(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qhostaddress_types.QHostAddress,
     address: cint): gen_qhostaddress_types.QHostAddress =
-  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new7(cint(address)))
+  let tmp = gen_qhostaddress_types.QHostAddress(h: fcQHostAddress_new7(cint(address)), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qhostaddress_types.QHostAddress): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQHostAddress_staticMetaObject())
-proc delete*(self: gen_qhostaddress_types.QHostAddress) =
-  fcQHostAddress_delete(self.h)

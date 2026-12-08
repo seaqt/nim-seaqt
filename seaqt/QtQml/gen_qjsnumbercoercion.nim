@@ -47,7 +47,6 @@ proc fcQJSNumberCoercion_toInteger(d: float64): cint {.importc: "QJSNumberCoerci
 proc fcQJSNumberCoercion_equals(lhs: float64, rhs: float64): bool {.importc: "QJSNumberCoercion_equals".}
 proc fcQJSNumberCoercion_roundTowards0(d: float64): float64 {.importc: "QJSNumberCoercion_roundTowards0".}
 proc fcQJSNumberCoercion_new(fromVal: pointer): ptr cQJSNumberCoercion {.importc: "QJSNumberCoercion_new".}
-proc fcQJSNumberCoercion_delete(self: pointer) {.importc: "QJSNumberCoercion_delete".}
 
 proc isInteger*(_: type gen_qjsnumbercoercion_types.QJSNumberCoercion, d: float64): bool =
   fcQJSNumberCoercion_isInteger(d)
@@ -72,7 +71,5 @@ proc roundTowards0*(_: type gen_qjsnumbercoercion_types.QJSNumberCoercion, d: fl
 
 proc create*(T: type gen_qjsnumbercoercion_types.QJSNumberCoercion,
     fromVal: gen_qjsnumbercoercion_types.QJSNumberCoercion): gen_qjsnumbercoercion_types.QJSNumberCoercion =
-  let tmp = gen_qjsnumbercoercion_types.QJSNumberCoercion(h: fcQJSNumberCoercion_new(fromVal.h))
+  let tmp = gen_qjsnumbercoercion_types.QJSNumberCoercion(h: fcQJSNumberCoercion_new(fromVal.h), owned: true)
   tmp
-proc delete*(self: gen_qjsnumbercoercion_types.QJSNumberCoercion) =
-  fcQJSNumberCoercion_delete(self.h)

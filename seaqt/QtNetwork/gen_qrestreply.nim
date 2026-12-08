@@ -54,13 +54,12 @@ proc fcQRestReply_hasError(self: pointer): bool {.importc: "QRestReply_hasError"
 proc fcQRestReply_error(self: pointer): cint {.importc: "QRestReply_error".}
 proc fcQRestReply_errorString(self: pointer): struct_seaqt_string {.importc: "QRestReply_errorString".}
 proc fcQRestReply_new(reply: pointer): ptr cQRestReply {.importc: "QRestReply_new".}
-proc fcQRestReply_delete(self: pointer) {.importc: "QRestReply_delete".}
 
 proc swap*(self: gen_qrestreply_types.QRestReply, other: gen_qrestreply_types.QRestReply): void =
   fcQRestReply_swap(self.h, other.h)
 
 proc networkReply*(self: gen_qrestreply_types.QRestReply): gen_qnetworkreply_types.QNetworkReply =
-  gen_qnetworkreply_types.QNetworkReply(h: fcQRestReply_networkReply(self.h))
+  gen_qnetworkreply_types.QNetworkReply(h: fcQRestReply_networkReply(self.h), owned: false)
 
 proc readBody*(self: gen_qrestreply_types.QRestReply): seq[byte] =
   var v_bytearray = fcQRestReply_readBody(self.h)
@@ -97,7 +96,5 @@ proc errorString*(self: gen_qrestreply_types.QRestReply): string =
 
 proc create*(T: type gen_qrestreply_types.QRestReply,
     reply: gen_qnetworkreply_types.QNetworkReply): gen_qrestreply_types.QRestReply =
-  let tmp = gen_qrestreply_types.QRestReply(h: fcQRestReply_new(reply.h))
+  let tmp = gen_qrestreply_types.QRestReply(h: fcQRestReply_new(reply.h), owned: true)
   tmp
-proc delete*(self: gen_qrestreply_types.QRestReply) =
-  fcQRestReply_delete(self.h)

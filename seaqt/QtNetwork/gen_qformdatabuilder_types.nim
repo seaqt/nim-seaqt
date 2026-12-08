@@ -1,4 +1,4 @@
-type QFormDataPartBuilder* {.inheritable, pure.} = object
+type QFormDataPartBuilder* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink QFormDataPartBuilder) =
   wasMoved(self)
   fcQFormDataPartBuilder_delete(h)
 
-type QFormDataBuilder* {.inheritable, pure.} = object
+type QFormDataBuilder* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

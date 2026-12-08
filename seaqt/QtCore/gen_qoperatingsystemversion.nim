@@ -81,12 +81,10 @@ proc fcQOperatingSystemVersionBase_new(osType: cint, vmajor: cint): ptr cQOperat
 proc fcQOperatingSystemVersionBase_new2(fromVal: pointer): ptr cQOperatingSystemVersionBase {.importc: "QOperatingSystemVersionBase_new_from".}
 proc fcQOperatingSystemVersionBase_new3(osType: cint, vmajor: cint, vminor: cint): ptr cQOperatingSystemVersionBase {.importc: "QOperatingSystemVersionBase_new_osType_vmajor_vminor".}
 proc fcQOperatingSystemVersionBase_new4(osType: cint, vmajor: cint, vminor: cint, vmicro: cint): ptr cQOperatingSystemVersionBase {.importc: "QOperatingSystemVersionBase_new_osType_vmajor_vminor_vmicro".}
-proc fcQOperatingSystemVersionBase_delete(self: pointer) {.importc: "QOperatingSystemVersionBase_delete".}
 proc fcQOperatingSystemVersionUnexported_new(other: pointer): ptr cQOperatingSystemVersionUnexported {.importc: "QOperatingSystemVersionUnexported_new_QOperatingSystemVersionBase".}
 proc fcQOperatingSystemVersionUnexported_new2(): ptr cQOperatingSystemVersionUnexported {.importc: "QOperatingSystemVersionUnexported_new".}
 proc fcQOperatingSystemVersionUnexported_new3(fromVal: pointer): ptr cQOperatingSystemVersionUnexported {.importc: "QOperatingSystemVersionUnexported_new_QOperatingSystemVersionUnexported".}
 proc fcQOperatingSystemVersionUnexported_new4(param1: cint, param2: cint, param3: cint, param4: cint): ptr cQOperatingSystemVersionUnexported {.importc: "QOperatingSystemVersionUnexported_new_QOperatingSystemVersionBase_OSType_int_int_int".}
-proc fcQOperatingSystemVersionUnexported_delete(self: pointer) {.importc: "QOperatingSystemVersionUnexported_delete".}
 proc fcQOperatingSystemVersion_currentType(): cint {.importc: "QOperatingSystemVersion_currentType".}
 proc fcQOperatingSystemVersion_typeX(self: pointer): cint {.importc: "QOperatingSystemVersion_type".}
 proc fcQOperatingSystemVersion_new(osversion: pointer): ptr cQOperatingSystemVersion {.importc: "QOperatingSystemVersion_new_osversion".}
@@ -94,10 +92,9 @@ proc fcQOperatingSystemVersion_new2(osType: cint, vmajor: cint): ptr cQOperating
 proc fcQOperatingSystemVersion_new3(fromVal: pointer): ptr cQOperatingSystemVersion {.importc: "QOperatingSystemVersion_new_from".}
 proc fcQOperatingSystemVersion_new4(osType: cint, vmajor: cint, vminor: cint): ptr cQOperatingSystemVersion {.importc: "QOperatingSystemVersion_new_osType_vmajor_vminor".}
 proc fcQOperatingSystemVersion_new5(osType: cint, vmajor: cint, vminor: cint, vmicro: cint): ptr cQOperatingSystemVersion {.importc: "QOperatingSystemVersion_new_osType_vmajor_vminor_vmicro".}
-proc fcQOperatingSystemVersion_delete(self: pointer) {.importc: "QOperatingSystemVersion_delete".}
 
 proc current*(_: type gen_qoperatingsystemversion_types.QOperatingSystemVersionBase): gen_qoperatingsystemversion_types.QOperatingSystemVersionBase =
-  gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_current())
+  gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_current(), owned: true)
 
 proc name*(_: type gen_qoperatingsystemversion_types.QOperatingSystemVersionBase, osversion: gen_qoperatingsystemversion_types.QOperatingSystemVersionBase): string =
   let v_ms = fcQOperatingSystemVersionBase_nameOsversion(osversion.h)
@@ -109,7 +106,7 @@ proc currentType*(_: type gen_qoperatingsystemversion_types.QOperatingSystemVers
   cint(fcQOperatingSystemVersionBase_currentType())
 
 proc version*(self: gen_qoperatingsystemversion_types.QOperatingSystemVersionBase): gen_qversionnumber_types.QVersionNumber =
-  gen_qversionnumber_types.QVersionNumber(h: fcQOperatingSystemVersionBase_version(self.h))
+  gen_qversionnumber_types.QVersionNumber(h: fcQOperatingSystemVersionBase_version(self.h), owned: true)
 
 proc majorVersion*(self: gen_qoperatingsystemversion_types.QOperatingSystemVersionBase): cint =
   fcQOperatingSystemVersionBase_majorVersion(self.h)
@@ -134,39 +131,35 @@ proc name*(self: gen_qoperatingsystemversion_types.QOperatingSystemVersionBase):
 
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersionBase,
     osType: cint, vmajor: cint): gen_qoperatingsystemversion_types.QOperatingSystemVersionBase =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_new(cint(osType), vmajor))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_new(cint(osType), vmajor), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersionBase,
     fromVal: gen_qoperatingsystemversion_types.QOperatingSystemVersionBase): gen_qoperatingsystemversion_types.QOperatingSystemVersionBase =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_new2(fromVal.h))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_new2(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersionBase,
     osType: cint, vmajor: cint, vminor: cint): gen_qoperatingsystemversion_types.QOperatingSystemVersionBase =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_new3(cint(osType), vmajor, vminor))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_new3(cint(osType), vmajor, vminor), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersionBase,
     osType: cint, vmajor: cint, vminor: cint, vmicro: cint): gen_qoperatingsystemversion_types.QOperatingSystemVersionBase =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_new4(cint(osType), vmajor, vminor, vmicro))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionBase(h: fcQOperatingSystemVersionBase_new4(cint(osType), vmajor, vminor, vmicro), owned: true)
   tmp
-proc delete*(self: gen_qoperatingsystemversion_types.QOperatingSystemVersionBase) =
-  fcQOperatingSystemVersionBase_delete(self.h)
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported,
     other: gen_qoperatingsystemversion_types.QOperatingSystemVersionBase): gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported(h: fcQOperatingSystemVersionUnexported_new(other.h))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported(h: fcQOperatingSystemVersionUnexported_new(other.h), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported): gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported(h: fcQOperatingSystemVersionUnexported_new2())
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported(h: fcQOperatingSystemVersionUnexported_new2(), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported,
     fromVal: gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported): gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported(h: fcQOperatingSystemVersionUnexported_new3(fromVal.h))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported(h: fcQOperatingSystemVersionUnexported_new3(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported,
     param1: cint, param2: cint, param3: cint, param4: cint): gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported(h: fcQOperatingSystemVersionUnexported_new4(cint(param1), param2, param3, param4))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported(h: fcQOperatingSystemVersionUnexported_new4(cint(param1), param2, param3, param4), owned: true)
   tmp
-proc delete*(self: gen_qoperatingsystemversion_types.QOperatingSystemVersionUnexported) =
-  fcQOperatingSystemVersionUnexported_delete(self.h)
 proc currentType*(_: type gen_qoperatingsystemversion_types.QOperatingSystemVersion): cint =
   cint(fcQOperatingSystemVersion_currentType())
 
@@ -175,23 +168,21 @@ proc typeX*(self: gen_qoperatingsystemversion_types.QOperatingSystemVersion): ci
 
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersion,
     osversion: gen_qoperatingsystemversion_types.QOperatingSystemVersionBase): gen_qoperatingsystemversion_types.QOperatingSystemVersion =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new(osversion.h))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new(osversion.h), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersion,
     osType: cint, vmajor: cint): gen_qoperatingsystemversion_types.QOperatingSystemVersion =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new2(cint(osType), vmajor))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new2(cint(osType), vmajor), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersion,
     fromVal: gen_qoperatingsystemversion_types.QOperatingSystemVersion): gen_qoperatingsystemversion_types.QOperatingSystemVersion =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new3(fromVal.h))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new3(fromVal.h), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersion,
     osType: cint, vmajor: cint, vminor: cint): gen_qoperatingsystemversion_types.QOperatingSystemVersion =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new4(cint(osType), vmajor, vminor))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new4(cint(osType), vmajor, vminor), owned: true)
   tmp
 proc create*(T: type gen_qoperatingsystemversion_types.QOperatingSystemVersion,
     osType: cint, vmajor: cint, vminor: cint, vmicro: cint): gen_qoperatingsystemversion_types.QOperatingSystemVersion =
-  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new5(cint(osType), vmajor, vminor, vmicro))
+  let tmp = gen_qoperatingsystemversion_types.QOperatingSystemVersion(h: fcQOperatingSystemVersion_new5(cint(osType), vmajor, vminor, vmicro), owned: true)
   tmp
-proc delete*(self: gen_qoperatingsystemversion_types.QOperatingSystemVersion) =
-  fcQOperatingSystemVersion_delete(self.h)

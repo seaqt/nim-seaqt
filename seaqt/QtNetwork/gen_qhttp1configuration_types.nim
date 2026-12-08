@@ -1,4 +1,4 @@
-type QHttp1Configuration* {.inheritable, pure.} = object
+type QHttp1Configuration* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

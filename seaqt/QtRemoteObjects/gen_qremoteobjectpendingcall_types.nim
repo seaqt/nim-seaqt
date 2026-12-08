@@ -1,4 +1,4 @@
-type QRemoteObjectPendingCall* {.inheritable, pure.} = object
+type QRemoteObjectPendingCall* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

@@ -329,7 +329,7 @@ proc `=sink`(dest: var QChildWindowEvent, source: QChildWindowEvent) =
   dest.h = source.h
   dest.owned = source.owned
 
-type QInputMethodEventAttribute* {.inheritable, pure.} = object
+type QInputMethodEventAttribute* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

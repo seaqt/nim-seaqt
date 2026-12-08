@@ -124,7 +124,6 @@ proc fcQWebEngineSettings_resetUnknownUrlSchemePolicy(self: pointer): void {.imp
 proc fcQWebEngineSettings_setImageAnimationPolicy(self: pointer, policy: cint): void {.importc: "QWebEngineSettings_setImageAnimationPolicy".}
 proc fcQWebEngineSettings_imageAnimationPolicy(self: pointer): cint {.importc: "QWebEngineSettings_imageAnimationPolicy".}
 proc fcQWebEngineSettings_resetImageAnimationPolicy(self: pointer): void {.importc: "QWebEngineSettings_resetImageAnimationPolicy".}
-proc fcQWebEngineSettings_delete(self: pointer) {.importc: "QWebEngineSettings_delete".}
 
 proc setFontFamily*(self: gen_qwebenginesettings_types.QWebEngineSettings, which: cint, family: openArray[char]): void =
   fcQWebEngineSettings_setFontFamily(self.h, cint(which), struct_seaqt_string(data: if len(family) > 0: addr family[0] else: nil, len: csize_t(len(family))))
@@ -183,5 +182,3 @@ proc imageAnimationPolicy*(self: gen_qwebenginesettings_types.QWebEngineSettings
 proc resetImageAnimationPolicy*(self: gen_qwebenginesettings_types.QWebEngineSettings): void =
   fcQWebEngineSettings_resetImageAnimationPolicy(self.h)
 
-proc delete*(self: gen_qwebenginesettings_types.QWebEngineSettings) =
-  fcQWebEngineSettings_delete(self.h)

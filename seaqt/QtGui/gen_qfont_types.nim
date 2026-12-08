@@ -1,4 +1,4 @@
-type QFont* {.inheritable, pure.} = object
+type QFont* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
@@ -22,7 +22,7 @@ proc delete*(self: sink QFont) =
   wasMoved(self)
   fcQFont_delete(h)
 
-type QFontTag* {.inheritable, pure.} = object
+type QFontTag* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

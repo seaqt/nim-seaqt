@@ -1,4 +1,4 @@
-type QNetworkRequestFactory* {.inheritable, pure.} = object
+type QNetworkRequestFactory* {.inheritable.} = object
   h*: pointer
   owned*: bool
 

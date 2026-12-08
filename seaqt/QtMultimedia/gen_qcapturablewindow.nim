@@ -50,7 +50,6 @@ proc fcQCapturableWindow_description(self: pointer): struct_seaqt_string {.impor
 proc fcQCapturableWindow_new(): ptr cQCapturableWindow {.importc: "QCapturableWindow_new".}
 proc fcQCapturableWindow_new2(fromVal: pointer): ptr cQCapturableWindow {.importc: "QCapturableWindow_new_from".}
 proc fcQCapturableWindow_staticMetaObject(): pointer {.importc: "QCapturableWindow_staticMetaObject".}
-proc fcQCapturableWindow_delete(self: pointer) {.importc: "QCapturableWindow_delete".}
 
 proc operatorAssign*(self: gen_qcapturablewindow_types.QCapturableWindow, fromVal: gen_qcapturablewindow_types.QCapturableWindow): void =
   fcQCapturableWindow_operatorAssign(self.h, fromVal.h)
@@ -68,13 +67,11 @@ proc description*(self: gen_qcapturablewindow_types.QCapturableWindow): string =
   vx_ret
 
 proc create*(T: type gen_qcapturablewindow_types.QCapturableWindow): gen_qcapturablewindow_types.QCapturableWindow =
-  let tmp = gen_qcapturablewindow_types.QCapturableWindow(h: fcQCapturableWindow_new())
+  let tmp = gen_qcapturablewindow_types.QCapturableWindow(h: fcQCapturableWindow_new(), owned: true)
   tmp
 proc create*(T: type gen_qcapturablewindow_types.QCapturableWindow,
     fromVal: gen_qcapturablewindow_types.QCapturableWindow): gen_qcapturablewindow_types.QCapturableWindow =
-  let tmp = gen_qcapturablewindow_types.QCapturableWindow(h: fcQCapturableWindow_new2(fromVal.h))
+  let tmp = gen_qcapturablewindow_types.QCapturableWindow(h: fcQCapturableWindow_new2(fromVal.h), owned: true)
   tmp
 proc staticMetaObject*(_: type gen_qcapturablewindow_types.QCapturableWindow): gen_qobjectdefs_types.QMetaObject =
   gen_qobjectdefs_types.QMetaObject(h: fcQCapturableWindow_staticMetaObject())
-proc delete*(self: gen_qcapturablewindow_types.QCapturableWindow) =
-  fcQCapturableWindow_delete(self.h)

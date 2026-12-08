@@ -1,4 +1,4 @@
-type QRestReply* {.inheritable, pure.} = object
+type QRestReply* {.inheritable.} = object
   h*: pointer
   owned*: bool
 
